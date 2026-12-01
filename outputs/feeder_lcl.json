@@ -1,0 +1,227 @@
+{
+  "source": "Tindemans, S. (2023). Low Carbon London smart meter data (refactored). 4TU.ResearchData. https://doi.org/10.4121/fbbe775b-48d8-469f-a39b-b64488bfd6fd.v1 · CC BY 4.0 · data released by UK Power Networks",
+  "protocol": "(written before the first run, not changed afterwards):\n\n* Hourly kW = sum of the two half-hour kWh readings of a clock hour (both must exist). Timestamps are\n  GMT and are converted to London local time; the two daylight-saving change days are excluded.\n* Homes: households with at least 90 % valid hourly values in 2013. They are shuffled with seed 2026; the\n  first 1,000 form 10 \"feeders\" of 100 homes each (a feeder here is a group of homes, not a mapped\n  network).\n* Forecast: the same frozen 7-day same-hour median used everywhere else (>= 4 valid values per hour).\n* Appliance: 1 kW x 2 h, allowed 18-24, usual start 18.00 (the scenario used in France and Germany).\n  Each home uses it on a random 4 of every 7 days (independent draws, seed 7); the same draws are used\n  for every plan.\n* Plans: usual 18.00; fixed 22.00 timer; GridPredict flexibility rule (unchanged); two random-staggering\n  baselines that need no forecast: start drawn uniformly from 18-22 (\"random_all\") and from 21-22\n  (\"random_late\"), seed 11, independent per home-day.\n* A feeder-day counts if at least 90 of its 100 homes have a complete day and a complete forecast; only\n  those homes are summed, identically for every plan.\n* Measure: the feeder's daily peak of the summed hourly load (kW). Differences between plans are\n  averaged over feeder-days with a 95 % bootstrap interval over days (2,000 resamples, seed 3).",
+  "homes": 1000,
+  "feeders": 10,
+  "homes_per_feeder": 100,
+  "feeder_days": 3559,
+  "mean_homes_per_feeder_day": 99.35150323124473,
+  "mean_appliance_runs_per_feeder_day": 56.71087384096656,
+  "plans": {
+    "usual": {
+      "mean_feeder_peak_kw": 120.13852880075864,
+      "mean_shifted_kwh_per_feeder_day": 0.0,
+      "peak_hour_counts": {
+        "18": 1447,
+        "19": 2112
+      }
+    },
+    "timer": {
+      "mean_feeder_peak_kw": 108.07331076122506,
+      "mean_shifted_kwh_per_feeder_day": 113.42174768193313,
+      "peak_hour_counts": {
+        "22": 3545,
+        "23": 14
+      }
+    },
+    "random_all": {
+      "mean_feeder_peak_kw": 88.33572857667886,
+      "mean_shifted_kwh_per_feeder_day": 34.27816802472605,
+      "peak_hour_counts": {
+        "13": 1,
+        "18": 44,
+        "19": 1595,
+        "20": 930,
+        "21": 751,
+        "22": 238
+      }
+    },
+    "random_late": {
+      "mean_feeder_peak_kw": 108.07083197552684,
+      "mean_shifted_kwh_per_feeder_day": 85.12419218881708,
+      "peak_hour_counts": {
+        "21": 5,
+        "22": 3554
+      }
+    },
+    "flexibility": {
+      "mean_feeder_peak_kw": 91.24840573259343,
+      "mean_shifted_kwh_per_feeder_day": 77.35796572070807,
+      "peak_hour_counts": {
+        "17": 1,
+        "18": 60,
+        "19": 366,
+        "22": 3121,
+        "23": 11
+      }
+    }
+  },
+  "others_minus_flexibility": {
+    "usual": {
+      "mean_kw": 28.890123068165217,
+      "ci95_low_kw": 28.68452604304861,
+      "ci95_high_kw": 29.089238683408965,
+      "feeder_days_flexibility_lower": 3559,
+      "feeder_days_flexibility_higher": 0,
+      "feeders_flexibility_lower_on_average": 10
+    },
+    "timer": {
+      "mean_kw": 16.82490502863164,
+      "ci95_low_kw": 16.583629698716635,
+      "ci95_high_kw": 17.07720505703779,
+      "feeder_days_flexibility_lower": 3559,
+      "feeder_days_flexibility_higher": 0,
+      "feeders_flexibility_lower_on_average": 10
+    },
+    "random_all": {
+      "mean_kw": -2.9126771559145825,
+      "ci95_low_kw": -3.1186023732396735,
+      "ci95_high_kw": -2.7212381816163247,
+      "feeder_days_flexibility_lower": 1115,
+      "feeder_days_flexibility_higher": 2423,
+      "feeders_flexibility_lower_on_average": 0
+    },
+    "random_late": {
+      "mean_kw": 16.82242624293341,
+      "ci95_low_kw": 16.58482776765805,
+      "ci95_high_kw": 17.05917146773391,
+      "feeder_days_flexibility_lower": 3559,
+      "feeder_days_flexibility_higher": 0,
+      "feeders_flexibility_lower_on_average": 10
+    }
+  },
+  "eligible_households": 4071,
+  "raw_sha256": "bce91566326674d82ad3afd1b8cf73f5852f4fdbc0a1bbbfc5120b0ecf22b919",
+  "mean_feeder_profile_kw": {
+    "usual": [
+      32.22832846369765,
+      26.206444226468182,
+      23.653967127170603,
+      22.611119416437226,
+      22.16051896538349,
+      24.466103959202037,
+      30.406934531582014,
+      39.33834138971627,
+      42.372651587946,
+      42.67979207420618,
+      42.44834166479344,
+      41.87235908909799,
+      42.50495813270585,
+      42.18903062452926,
+      41.09286344383257,
+      42.14791430019673,
+      47.9545639213262,
+      54.93035262762021,
+      117.41053919584174,
+      118.6547038488616,
+      60.89939533394209,
+      58.200709747260305,
+      51.355905872492116,
+      40.73427816723795
+    ],
+    "timer": [
+      32.22832846369765,
+      26.206444226468182,
+      23.653967127170603,
+      22.611119416437226,
+      22.16051896538349,
+      24.466103959202037,
+      30.406934531582014,
+      39.33834138971627,
+      42.372651587946,
+      42.67979207420618,
+      42.44834166479344,
+      41.87235908909799,
+      42.50495813270585,
+      42.18903062452926,
+      41.09286344383257,
+      42.14791430019673,
+      47.9545639213262,
+      54.93035262762021,
+      60.69966535487494,
+      61.94383000789556,
+      60.89939533394209,
+      58.200709747260305,
+      108.06677971345881,
+      97.44515200820454
+    ],
+    "random_all": [
+      32.22832846369765,
+      26.206444226468182,
+      23.653967127170603,
+      22.611119416437226,
+      22.16051896538349,
+      24.466103959202037,
+      30.406934531582014,
+      39.33834138971627,
+      42.372651587946,
+      42.67979207420618,
+      42.44834166479344,
+      41.87235908909799,
+      42.50495813270585,
+      42.18903062452926,
+      41.09286344383257,
+      42.14791430019673,
+      47.9545639213262,
+      54.93035262762021,
+      72.00312138184881,
+      84.50747148021911,
+      83.4397156486372,
+      80.9368715904749,
+      74.22300337178991,
+      52.1453486926663
+    ],
+    "random_late": [
+      32.22832846369765,
+      26.206444226468182,
+      23.653967127170603,
+      22.611119416437226,
+      22.16051896538349,
+      24.466103959202037,
+      30.406934531582014,
+      39.33834138971627,
+      42.372651587946,
+      42.67979207420618,
+      42.44834166479344,
+      41.87235908909799,
+      42.50495813270585,
+      42.18903062452926,
+      41.09286344383257,
+      42.14791430019673,
+      47.9545639213262,
+      54.93035262762021,
+      60.69966535487494,
+      61.94383000789556,
+      60.89939533394209,
+      86.49826524037665,
+      108.06677971345881,
+      69.14759651508832
+    ],
+    "flexibility": [
+      32.22832846369765,
+      26.206444226468182,
+      23.653967127170603,
+      22.611119416437226,
+      22.16051896538349,
+      24.466103959202037,
+      30.406934531582014,
+      39.33834138971627,
+      42.372651587946,
+      42.67979207420618,
+      42.44834166479344,
+      41.87235908909799,
+      42.50495813270585,
+      42.18903062452926,
+      41.09286344383257,
+      42.14791430019673,
+      47.9545639213262,
+      54.93035262762021,
+      74.44425653217195,
+      78.00929783593718,
+      64.5785186831974,
+      60.77530935389143,
+      90.64306518690638,
+      78.8050845735317
+    ]
+  }
+}

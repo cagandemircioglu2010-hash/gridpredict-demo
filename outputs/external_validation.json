@@ -1,0 +1,361 @@
+{
+  "source": "Open Power System Data 2020. Data Package Household Data, 2020-04-15 (CoSSMic); CC BY",
+  "source_url": "https://data.open-power-system-data.org/household_data/2020-04-15/",
+  "raw_sha256": "b9e8639d1567e40003e3d18a02ec35915d79df6535dc239ff84a99ad9c212879",
+  "unit": "Hourly grid import kW (difference of cumulative kWh). May differ from total demand with PV.",
+  "period": "2017-01-08 through 2017-12-31 (local clock), 7 days of warm-up; 23/25-hour days excluded",
+  "rule": "Frozen seven-day median (>=4), busy window = tariff peak period (puant) 17–22, 18–24 permission",
+  "counts": {
+    "1": {
+      "scorable_days": 62,
+      "valid_hourly_import": 1678,
+      "missing_hourly_import": 7104
+    },
+    "2": {
+      "scorable_days": 24,
+      "valid_hourly_import": 735,
+      "missing_hourly_import": 8047
+    },
+    "3": {
+      "scorable_days": 179,
+      "valid_hourly_import": 4482,
+      "missing_hourly_import": 4300
+    },
+    "4": {
+      "scorable_days": 340,
+      "valid_hourly_import": 8656,
+      "missing_hourly_import": 126
+    },
+    "5": {
+      "scorable_days": 354,
+      "valid_hourly_import": 8712,
+      "missing_hourly_import": 70
+    },
+    "6": {
+      "scorable_days": 354,
+      "valid_hourly_import": 8712,
+      "missing_hourly_import": 70
+    }
+  },
+  "households": {
+    "1": {
+      "days": 62,
+      "median_mae_kw": 0.1698267126310464,
+      "yesterday_mae_kw": 0.21365061118950182,
+      "timer": {
+        "shifted_kwh": 124.0,
+        "mean_peak_improvement_kw": 0.2798324090322533,
+        "days_worsened": 3,
+        "days_improved": 51
+      },
+      "peak": {
+        "shifted_kwh": 119.0,
+        "mean_peak_improvement_kw": 0.2728389612903342,
+        "days_worsened": 3,
+        "days_improved": 51
+      },
+      "flexibility": {
+        "shifted_kwh": 124.0,
+        "mean_peak_improvement_kw": 0.2798324090322533,
+        "days_worsened": 3,
+        "days_improved": 51
+      }
+    },
+    "2": {
+      "days": 24,
+      "median_mae_kw": 0.20657560541665435,
+      "yesterday_mae_kw": 0.27358245847220214,
+      "timer": {
+        "shifted_kwh": 48.0,
+        "mean_peak_improvement_kw": 0.3814798987499823,
+        "days_worsened": 0,
+        "days_improved": 16
+      },
+      "peak": {
+        "shifted_kwh": 38.0,
+        "mean_peak_improvement_kw": 0.37836710583330085,
+        "days_worsened": 0,
+        "days_improved": 16
+      },
+      "flexibility": {
+        "shifted_kwh": 48.0,
+        "mean_peak_improvement_kw": 0.3814798987499823,
+        "days_worsened": 0,
+        "days_improved": 16
+      }
+    },
+    "3": {
+      "days": 179,
+      "median_mae_kw": 0.1944597884578688,
+      "yesterday_mae_kw": 0.24992225683891967,
+      "timer": {
+        "shifted_kwh": 358.0,
+        "mean_peak_improvement_kw": 0.06120337195529803,
+        "days_worsened": 78,
+        "days_improved": 94
+      },
+      "peak": {
+        "shifted_kwh": 183.0,
+        "mean_peak_improvement_kw": 0.13146040642458395,
+        "days_worsened": 26,
+        "days_improved": 69
+      },
+      "flexibility": {
+        "shifted_kwh": 202.0,
+        "mean_peak_improvement_kw": 0.1406277277653657,
+        "days_worsened": 25,
+        "days_improved": 71
+      }
+    },
+    "4": {
+      "days": 340,
+      "median_mae_kw": 0.1773725924375062,
+      "yesterday_mae_kw": 0.23156413089338368,
+      "timer": {
+        "shifted_kwh": 680.0,
+        "mean_peak_improvement_kw": 0.0834884577941787,
+        "days_worsened": 123,
+        "days_improved": 157
+      },
+      "peak": {
+        "shifted_kwh": 279.0,
+        "mean_peak_improvement_kw": 0.06363010220589678,
+        "days_worsened": 63,
+        "days_improved": 98
+      },
+      "flexibility": {
+        "shifted_kwh": 456.0,
+        "mean_peak_improvement_kw": 0.07681228370589879,
+        "days_worsened": 61,
+        "days_improved": 114
+      }
+    },
+    "5": {
+      "days": 354,
+      "median_mae_kw": 0.14098840989465616,
+      "yesterday_mae_kw": 0.17812355693502954,
+      "timer": {
+        "shifted_kwh": 708.0,
+        "mean_peak_improvement_kw": 0.005305402005674783,
+        "days_worsened": 172,
+        "days_improved": 174
+      },
+      "peak": {
+        "shifted_kwh": 228.0,
+        "mean_peak_improvement_kw": -0.004380359943508336,
+        "days_worsened": 75,
+        "days_improved": 73
+      },
+      "flexibility": {
+        "shifted_kwh": 272.0,
+        "mean_peak_improvement_kw": -0.002607236892655972,
+        "days_worsened": 70,
+        "days_improved": 79
+      }
+    },
+    "6": {
+      "days": 354,
+      "median_mae_kw": 0.11408391016421249,
+      "yesterday_mae_kw": 0.14332164646539688,
+      "timer": {
+        "shifted_kwh": 708.0,
+        "mean_peak_improvement_kw": -0.01631414564968447,
+        "days_worsened": 108,
+        "days_improved": 179
+      },
+      "peak": {
+        "shifted_kwh": 160.0,
+        "mean_peak_improvement_kw": 0.023251291129946176,
+        "days_worsened": 59,
+        "days_improved": 90
+      },
+      "flexibility": {
+        "shifted_kwh": 540.0,
+        "mean_peak_improvement_kw": 0.011058915000039582,
+        "days_worsened": 72,
+        "days_improved": 159
+      }
+    }
+  },
+  "pooled_household_days": {
+    "days": 1313,
+    "median_mae_kw": 0.15300659221376597,
+    "yesterday_mae_kw": 0.1957896476608911,
+    "timer": {
+      "shifted_kwh": 2626.0,
+      "mean_peak_improvement_kw": 0.047181653396830885,
+      "days_worsened": 484,
+      "days_improved": 671
+    },
+    "peak": {
+      "shifted_kwh": 1007.0,
+      "mean_peak_improvement_kw": 0.05928620204113052,
+      "days_worsened": 226,
+      "days_improved": 397
+    },
+    "flexibility": {
+      "shifted_kwh": 1642.0,
+      "mean_peak_improvement_kw": 0.06152746436406636,
+      "days_worsened": 231,
+      "days_improved": 490
+    }
+  },
+  "aggregate": {
+    "note": "Sum of the homes measured on each day (a small group, not a real feeder); same appliance in every home; metric added after the per-home results were known, rule unchanged.",
+    "min_homes": 3,
+    "days": 354,
+    "mean_homes": 3.709039548022599,
+    "plans": {
+      "usual": {
+        "mean_peak_kw": 5.888769296271109,
+        "peak_hour_counts": {
+          "18": 139,
+          "19": 215
+        },
+        "mean_profile_kw": [
+          1.319966525903921,
+          1.1459878906215004,
+          1.072526974350314,
+          1.0466702968079327,
+          1.0686044666384125,
+          1.3053002778531453,
+          1.5806152540677987,
+          1.2587558158756993,
+          0.9452345863559507,
+          0.778994969237266,
+          0.8195675219774189,
+          0.9487834847739842,
+          1.0198778633333472,
+          0.9017508129660986,
+          0.9400207042937431,
+          1.1822124534746135,
+          1.412827620282497,
+          1.7952174214123964,
+          5.5835280748870275,
+          5.6820082137852586,
+          2.140309720480271,
+          2.1194091286722903,
+          1.9061204197457369,
+          1.5612007706214586
+        ]
+      },
+      "timer": {
+        "mean_peak_kw": 5.6654078496892195,
+        "peak_hour_counts": {
+          "22": 280,
+          "23": 74
+        },
+        "mean_profile_kw": [
+          1.319966525903921,
+          1.1459878906215004,
+          1.072526974350314,
+          1.0466702968079327,
+          1.0686044666384125,
+          1.3053002778531453,
+          1.5806152540677987,
+          1.2587558158756993,
+          0.9452345863559507,
+          0.778994969237266,
+          0.8195675219774189,
+          0.9487834847739842,
+          1.0198778633333472,
+          0.9017508129660986,
+          0.9400207042937431,
+          1.1822124534746135,
+          1.412827620282497,
+          1.7952174214123964,
+          1.8744885268644285,
+          1.9729686657626593,
+          2.140309720480271,
+          2.1194091286722903,
+          5.615159967768336,
+          5.270240318644057
+        ]
+      },
+      "peak": {
+        "mean_peak_kw": 4.683531757853081,
+        "peak_hour_counts": {
+          "16": 1,
+          "17": 3,
+          "18": 43,
+          "19": 166,
+          "20": 14,
+          "21": 9,
+          "22": 104,
+          "23": 14
+        },
+        "mean_profile_kw": [
+          1.319966525903921,
+          1.1459878906215004,
+          1.072526974350314,
+          1.0466702968079327,
+          1.0686044666384125,
+          1.3053002778531453,
+          1.5806152540677987,
+          1.2587558158756993,
+          0.9452345863559507,
+          0.778994969237266,
+          0.8195675219774189,
+          0.9487834847739842,
+          1.0198778633333472,
+          0.9017508129660986,
+          0.9400207042937431,
+          1.1822124534746135,
+          1.412827620282497,
+          1.7952174214123964,
+          3.498782312175163,
+          3.9814432420338455,
+          2.682682601836203,
+          2.5177142134180532,
+          3.448493301101669,
+          2.863460657627108
+        ]
+      },
+      "flexibility": {
+        "mean_peak_kw": 4.718839555847403,
+        "peak_hour_counts": {
+          "15": 2,
+          "16": 1,
+          "17": 1,
+          "18": 32,
+          "19": 80,
+          "20": 4,
+          "21": 1,
+          "22": 194,
+          "23": 39
+        },
+        "mean_profile_kw": [
+          1.319966525903921,
+          1.1459878906215004,
+          1.072526974350314,
+          1.0466702968079327,
+          1.0686044666384125,
+          1.3053002778531453,
+          1.5806152540677987,
+          1.2587558158756993,
+          0.9452345863559507,
+          0.778994969237266,
+          0.8195675219774189,
+          0.9487834847739842,
+          1.0198778633333472,
+          0.9017508129660986,
+          0.9400207042937431,
+          1.1822124534746135,
+          1.412827620282497,
+          1.7952174214123964,
+          3.1259009562429596,
+          3.292177705310682,
+          2.2335300594633214,
+          2.2352283377118383,
+          4.270527199406754,
+          3.8352120700564867
+        ]
+      }
+    },
+    "timer_minus_flexibility_kw": 0.9465682938418164,
+    "ci95_low_kw": 0.8669043189477348,
+    "ci95_high_kw": 1.0199718402324216,
+    "days_flexibility_lower": 270,
+    "days_flexibility_higher": 9
+  }
+}

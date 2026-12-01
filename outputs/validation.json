@@ -1,0 +1,62 @@
+{
+  "selection_metric": "validation MAE (kW)",
+  "random_forest": {
+    "candidates": [
+      {
+        "max_depth": 8,
+        "validation_mae_kw": 0.490221
+      },
+      {
+        "max_depth": 16,
+        "validation_mae_kw": 0.497225
+      }
+    ],
+    "selected_depth": 8
+  },
+  "random_forest_plus": {
+    "candidates": [
+      {
+        "max_depth": 8,
+        "validation_mae_kw": 0.478701
+      },
+      {
+        "max_depth": 16,
+        "validation_mae_kw": 0.477594
+      }
+    ],
+    "selected_depth": 16
+  },
+  "baselines_validation_mae_kw": {
+    "previous_day": 0.665812,
+    "previous_week": 0.59842
+  },
+  "refit_on_train_plus_validation": true,
+  "conformal_level": 0.8,
+  "conformal_halfwidth_kw_by_hour": {
+    "0": 0.529977,
+    "1": 0.412575,
+    "2": 0.30279,
+    "3": 0.254183,
+    "4": 0.25157,
+    "5": 0.263513,
+    "6": 0.492792,
+    "7": 0.9124,
+    "8": 0.807722,
+    "9": 0.62021,
+    "10": 0.690436,
+    "11": 0.871125,
+    "12": 0.895228,
+    "13": 1.011762,
+    "14": 0.939982,
+    "15": 0.908364,
+    "16": 0.869963,
+    "17": 1.042354,
+    "18": 1.134793,
+    "19": 1.125669,
+    "20": 1.152911,
+    "21": 1.108792,
+    "22": 1.014039,
+    "23": 0.714054
+  },
+  "validation_rows": 4905
+}

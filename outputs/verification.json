@@ -1,0 +1,111 @@
+{
+  "all_passed": true,
+  "selected_depth": 8,
+  "checks": [
+    {
+      "check": "Geçerli her saatte tam 60 geçerli dakika var",
+      "passed": true,
+      "evidence": "34085 geçerli saat, hepsi 60/60 dakika; 523 saat eksik olarak bırakıldı"
+    },
+    {
+      "check": "Saatlik indeks kesintisiz, her gün 24 satır",
+      "passed": true,
+      "evidence": "34608 saat = 1442 gün × 24"
+    },
+    {
+      "check": "Bölmeler çakışmıyor ve zaman sırasında",
+      "passed": true,
+      "evidence": "eğitim 2006-12-23..2009-09-10, doğrulama 2009-09-11..2010-04-13, test 2010-04-14..2010-11-26"
+    },
+    {
+      "check": "Bölme tarihleri kayıtlı splits.json ile aynı",
+      "passed": true,
+      "evidence": "yeniden hesaplanan bölme bilgisi kayıtlı dosyayla birebir aynı"
+    },
+    {
+      "check": "lag_24h ve lag_168h tam 24 ve 168 saat önceki değeri okuyor",
+      "passed": true,
+      "evidence": "2.000 rastgele saat doğrudan zaman damgasıyla karşılaştırıldı"
+    },
+    {
+      "check": "Örnek: Çarşamba 14.04.2010 19.00, Salı 19.00'u kullanıyor (Çarşamba 18.00'i değil)",
+      "passed": true,
+      "evidence": "lag_24h = 1.5782 kW = 13.04.2010 19.00 değeri"
+    },
+    {
+      "check": "Gece 00.00'da kesilen geçmişten yeniden hesaplanan girdiler tabloyla aynı",
+      "passed": true,
+      "evidence": "186 test günü, RF girdileri + 7 günlük medyan karşılaştırıldı, 0 uyuşmazlık"
+    },
+    {
+      "check": "Yeniden eğitim kayıtlı Random Forest tahminlerini aynen üretiyor",
+      "passed": true,
+      "evidence": "4960 test saati, en büyük fark 5.00e-07 kW"
+    },
+    {
+      "check": "Hedef günün (ve sonrasının) ölçümlerini değiştirmek hiçbir şeyi değiştirmiyor",
+      "passed": true,
+      "evidence": "20 gün 0–8 kW rastgele değerlerle bozuldu; 0 tahmin veya önerilen saat değişti"
+    },
+    {
+      "check": "Varsayılan cihaz 16.00'dan sonra başlayamıyor",
+      "passed": true,
+      "evidence": "geçerli başlangıçlar [10, 11, 12, 13, 14, 15, 16]; 17.00 reddediliyor"
+    },
+    {
+      "check": "Her plan tam 2 kWh ekliyor",
+      "passed": true,
+      "evidence": "başlangıç başına enerji [2.0] kWh; daily_test.csv değerleri [2.0]"
+    },
+    {
+      "check": "Tüm önerilen başlangıçlar geçerli",
+      "passed": true,
+      "evidence": "kullanılan başlangıçlar: [10, 11, 12, 13, 14, 15, 16]"
+    },
+    {
+      "check": "Demo hesapları metrics.json'u aynen üretiyor (5 yöntem × 2 öneri kuralı)",
+      "passed": true,
+      "evidence": "MAE / isabet / ortalama düşüş / fırsat ve istek sayılarında en büyük fark: 4.62e-07"
+    },
+    {
+      "check": "Varsayılan demo günü ilk tam test günü",
+      "passed": true,
+      "evidence": "2010-04-14: test döneminin ilk takvim günü ve ilk tam günü"
+    },
+    {
+      "check": "Hane kuralı 14.04.2010'da her zamanki 16.00'yı koruyor (kabul testi)",
+      "passed": true,
+      "evidence": "hane kuralı 16.00, yayımlanan kural 14.00; tahmini tepe 14.00 = 1.9894 kW, 16.00 = 1.9894 kW; 14.00'e kaymak gerçekleşen tepeyi 0.869 kW yükseltirdi"
+    },
+    {
+      "check": "Beş yöntem de aynı uygun saatlerde değerlendiriliyor",
+      "passed": true,
+      "evidence": "4904 uygun test saati; dünün/geçen haftanın aynı saati, 7 gün ortalaması/medyanı ve RF'de eksik yok"
+    },
+    {
+      "check": "Takvim, tahmin ve puan günleri ayrı ve tutarlı sayılıyor",
+      "passed": true,
+      "evidence": "227 takvim günü = 186 tam + 8 yalnızca tahmin + 33 geçmişi eksik; 194 gün tahmin edilebilir"
+    },
+    {
+      "check": "Fırsat ve istek sayıları paydalarına eşit",
+      "passed": true,
+      "evidence": "household: fırsat 60 (24/29/7), fırsatsız 126 (113/13), istek 92 (24/48/20); published: fırsat 60 (28/21/11), fırsatsız 126 (100/26), istek 138 (28/73/37)"
+    },
+    {
+      "check": "Akşam zamanlayıcısı yalnızca doğrulama döneminden seçildi",
+      "passed": true,
+      "evidence": "174 doğrulama gününde en düşük ortalama tepe 22.00 (3.157 kW); metrics.json: 22.00"
+    },
+    {
+      "check": "Gece yarısı ekranı ve CSV'si günün ölçümlerini içermiyor",
+      "passed": true,
+      "evidence": "açıklamadan önceki CSV'de ölçüm sütunu yok; günün ölçümleri 99 kW yapılınca tavsiye ve CSV birebir aynı"
+    },
+    {
+      "check": "Esneklik senaryosu ortak günleri ve tahmin kısıtını koruyor",
+      "passed": true,
+      "evidence": "186 ortak gün; 216 kWh yoğun pencere dışında; önerilen başlangıçların tahmini ev tepesi her zamanki saatten yüksek değil"
+    }
+  ]
+}

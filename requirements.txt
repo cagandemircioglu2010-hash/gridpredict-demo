@@ -1,0 +1,9 @@
+# Tested with Python 3.11 on macOS (Apple Silicon, 8 GB RAM).
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+streamlit==1.67.0
+altair==6.3.0
+pillow==13.0.0
+certifi==2026.11.20

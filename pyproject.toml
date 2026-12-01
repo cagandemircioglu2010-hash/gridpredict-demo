@@ -1,0 +1,37 @@
+[project]
+name = "gridpredict"
+version = "1.5.0"
+description = "Evlerde elektrik talebi tahmini ve cihaz planlama (UCI household power, Random Forest, Streamlit)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy", "pandas", "scikit-learn", "matplotlib", "streamlit", "altair",
+    "python-pptx", "pillow", "lxml", "certifi",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff==0.17.6"]
+
+[project.scripts]
+gridpredict = "gridpredict.__main__:main"
+
+[tool.setuptools]
+packages = ["gridpredict"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 135
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "PD002", "PD003"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"gridpredict/plots.py" = ["E402"]
+# Turkish prose templates and number tables: long lines are clearer than broken sentences.
+"gridpredict/texts.py" = ["E501"]
+"gridpredict/report.py" = ["E501"]

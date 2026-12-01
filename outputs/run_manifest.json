@@ -1,0 +1,16 @@
+{
+  "gridpredict_version": "1.5.0",
+  "run_seconds": 36.1,
+  "python": "3.11.6",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit_learn": "1.9.1",
+  "seed": 42,
+  "n_trees": 100,
+  "candidate_depths": [
+    8,
+    16
+  ],
+  "data_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff"
+}

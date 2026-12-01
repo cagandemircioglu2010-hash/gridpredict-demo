@@ -1,0 +1,43 @@
+{
+  "download": {
+    "path": "data/raw/uci_household_power.zip",
+    "source": "existing file",
+    "sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+    "sha256_matches_expected": true
+  },
+  "raw": {
+    "raw_rows": 2075259,
+    "rows_with_missing_marker": 25979,
+    "rows_with_unparseable_power": 0,
+    "rows_with_unparseable_timestamp": 0,
+    "source_was_sorted": true,
+    "duplicate_timestamp_rows": 0,
+    "duplicate_timestamps_with_conflicting_values": 0,
+    "timestamps_not_on_minute_grid": 0,
+    "first_timestamp": "2006-12-16 17:24:00",
+    "last_timestamp": "2010-11-26 21:02:00",
+    "expected_minutes_between_first_and_last": 2075259,
+    "minute_grid_is_gap_free": true,
+    "valid_minute_readings": 2049280
+  },
+  "hourly": {
+    "hours_on_index": 34608,
+    "calendar_days_on_index": 1442,
+    "valid_hourly_targets": 34085,
+    "excluded_hours_total": 523,
+    "excluded_hours_inside_recording": 504,
+    "excluded_hours_outside_recording_padding": 19,
+    "excluded_hours_with_zero_valid_minutes": 421,
+    "excluded_hours_partially_valid": 83,
+    "days_with_24_valid_hours": 1358,
+    "first_hour": "2006-12-16 00:00:00",
+    "last_hour": "2010-11-26 23:00:00",
+    "mean_hourly_power_kw": 1.0903613036037358,
+    "max_hourly_power_kw": 6.560533333333333,
+    "max_minute_power_kw": 11.122
+  },
+  "rules": {
+    "minutes_per_valid_hour": 60,
+    "mean7_min_valid_days": 4
+  }
+}

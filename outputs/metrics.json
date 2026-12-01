@@ -1,0 +1,1146 @@
+{
+  "flexibility_exploratory": {
+    "note": "Retrospective illustrative demand response; assumed busy interval, not observed grid demand.",
+    "window": [
+      17,
+      22
+    ],
+    "appliance_window": [
+      18,
+      24
+    ],
+    "power_kw": 1.0,
+    "duration_h": 2,
+    "usual_start": 18,
+    "timer_start": 22,
+    "cycle_energy_kwh": 2.0,
+    "plans": {
+      "flexibility": {
+        "n_days": 186,
+        "shifted_kwh": 216.0,
+        "mean_shifted_kwh": 1.16129,
+        "mean_peak_improvement_kw": 0.086512,
+        "ci95_low_kw": 0.03218,
+        "ci95_high_kw": 0.144256,
+        "days_worsened": 35,
+        "days_improved": 55,
+        "days_unchanged": 96,
+        "days_moved": 122
+      },
+      "peak": {
+        "n_days": 186,
+        "shifted_kwh": 201.0,
+        "mean_shifted_kwh": 1.080645,
+        "mean_peak_improvement_kw": 0.087798,
+        "ci95_low_kw": 0.034553,
+        "ci95_high_kw": 0.143046,
+        "days_worsened": 34,
+        "days_improved": 54,
+        "days_unchanged": 98,
+        "days_moved": 121
+      },
+      "timer": {
+        "n_days": 186,
+        "shifted_kwh": 372.0,
+        "mean_shifted_kwh": 2.0,
+        "mean_peak_improvement_kw": 0.037761,
+        "ci95_low_kw": -0.034801,
+        "ci95_high_kw": 0.114461,
+        "days_worsened": 67,
+        "days_improved": 77,
+        "days_unchanged": 42,
+        "days_moved": 186
+      },
+      "usual": {
+        "n_days": 186,
+        "shifted_kwh": 0.0,
+        "mean_shifted_kwh": 0.0,
+        "mean_peak_improvement_kw": 0.0,
+        "ci95_low_kw": 0.0,
+        "ci95_high_kw": 0.0,
+        "days_worsened": 0,
+        "days_improved": 0,
+        "days_unchanged": 186,
+        "days_moved": 0
+      }
+    },
+    "flex_vs_timer_mean_peak_improvement_kw": 0.048751,
+    "flex_vs_timer_ci95_low_kw": -0.000371,
+    "flex_vs_timer_ci95_high_kw": 0.09585
+  },
+  "project": "GridPredict",
+  "dataset": "Hebrail, G. & Berard, A. (2006). Individual Household Electric Power Consumption [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54",
+  "forecast_issue_time": "00:00 of the target date; all 24 hours forecast together",
+  "primary_method": "random_forest",
+  "test_period": {
+    "first_date": "2010-04-14",
+    "last_date": "2010-11-26"
+  },
+  "coverage": {
+    "test_hours_on_index": 5448,
+    "test_hours_with_valid_target": 5230,
+    "eligible_test_hours": 4904,
+    "eligible_share_of_index": 0.900147,
+    "eligible_share_of_valid_targets": 0.937667,
+    "complete_test_days": 186,
+    "test_calendar_days": 227,
+    "forecastable_test_days": 194,
+    "forecast_only_test_days": 8,
+    "insufficient_history_test_days": 33,
+    "identical_timestamps_for_all_methods": true
+  },
+  "forecast": {
+    "previous_day": {
+      "mae_kw": 0.509356,
+      "mean_error_kw": -0.000957,
+      "rmse_kw": 0.756123,
+      "mae_on_complete_days_kw": 0.498543,
+      "peak_hour_hits": 52,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 27.956989,
+      "exact_peak_hour_rate_pct": 12.903226,
+      "peak_magnitude_mae_kw": 0.583743
+    },
+    "previous_week": {
+      "mae_kw": 0.548554,
+      "mean_error_kw": -0.013387,
+      "rmse_kw": 0.793729,
+      "mae_on_complete_days_kw": 0.543638,
+      "peak_hour_hits": 40,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 21.505376,
+      "exact_peak_hour_rate_pct": 10.215054,
+      "peak_magnitude_mae_kw": 0.557452
+    },
+    "random_forest": {
+      "mae_kw": 0.423328,
+      "mean_error_kw": -0.036077,
+      "rmse_kw": 0.578207,
+      "mae_on_complete_days_kw": 0.421366,
+      "peak_hour_hits": 68,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 36.55914,
+      "exact_peak_hour_rate_pct": 14.516129,
+      "peak_magnitude_mae_kw": 0.657086
+    },
+    "same_hour_mean_7d": {
+      "mae_kw": 0.430529,
+      "mean_error_kw": -0.008815,
+      "rmse_kw": 0.600197,
+      "mae_on_complete_days_kw": 0.426069,
+      "peak_hour_hits": 62,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 33.333333,
+      "exact_peak_hour_rate_pct": 12.365591,
+      "peak_magnitude_mae_kw": 0.645652
+    },
+    "same_hour_median_7d": {
+      "mae_kw": 0.423378,
+      "mean_error_kw": 0.071341,
+      "rmse_kw": 0.629746,
+      "mae_on_complete_days_kw": 0.417455,
+      "peak_hour_hits": 61,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 32.795699,
+      "exact_peak_hour_rate_pct": 13.978495,
+      "peak_magnitude_mae_kw": 0.583258
+    },
+    "random_forest_plus": {
+      "mae_kw": 0.409112,
+      "mean_error_kw": -0.034738,
+      "rmse_kw": 0.571637,
+      "mae_on_complete_days_kw": 0.406338,
+      "peak_hour_hits": 62,
+      "peak_hour_days": 186,
+      "peak_hour_hit_rate_pct": 33.333333,
+      "exact_peak_hour_rate_pct": 20.967742,
+      "peak_magnitude_mae_kw": 0.607228
+    },
+    "random_forest_train_only": {
+      "mae_kw": 0.423271,
+      "mean_error_kw": -0.028661,
+      "rmse_kw": 0.57707,
+      "mae_on_complete_days_kw": 0.421429
+    }
+  },
+  "best_main_method_by_mae": "random_forest",
+  "best_baseline_by_mae": "previous_day",
+  "selected_depth": 8,
+  "selected_depth_plus": 16,
+  "interval": {
+    "nominal_level": 0.8,
+    "empirical_test_coverage": 0.858279,
+    "mean_width_kw": 1.477269
+  },
+  "bootstrap": {
+    "mae_diff_random_forest_minus_previous_day_kw": {
+      "estimate": -0.086028,
+      "ci95_low": -0.10932,
+      "ci95_high": -0.062891,
+      "share_of_resamples_below_zero": 1.0,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mae_diff_random_forest_minus_previous_week_kw": {
+      "estimate": -0.125226,
+      "ci95_low": -0.14597,
+      "ci95_high": -0.105697,
+      "share_of_resamples_below_zero": 1.0,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mae_diff_random_forest_minus_same_hour_median_7d_kw": {
+      "estimate": -5e-05,
+      "ci95_low": -0.012325,
+      "ci95_high": 0.01256,
+      "share_of_resamples_below_zero": 0.493,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mae_diff_random_forest_minus_same_hour_mean_7d_kw": {
+      "estimate": -0.007201,
+      "ci95_low": -0.015534,
+      "ci95_high": 0.001203,
+      "share_of_resamples_below_zero": 0.9555,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mae_diff_same_hour_median_7d_minus_previous_day_kw": {
+      "estimate": -0.085978,
+      "ci95_low": -0.106868,
+      "ci95_high": -0.06527,
+      "share_of_resamples_below_zero": 1.0,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mae_diff_random_forest_plus_minus_random_forest_kw": {
+      "estimate": -0.014216,
+      "ci95_low": -0.022107,
+      "ci95_high": -0.006474,
+      "share_of_resamples_below_zero": 1.0,
+      "n_days": 211,
+      "n_resamples": 2000
+    },
+    "mean_schedule_improvement_random_forest_kw": {
+      "estimate": -0.018981,
+      "ci95_low": -0.067598,
+      "ci95_high": 0.026857,
+      "share_of_resamples_below_zero": 0.7935,
+      "n_days": 186,
+      "n_resamples": 2000
+    },
+    "hit_rate_diff_random_forest_minus_previous_day_pct": {
+      "estimate": 8.602151,
+      "ci95_low": 1.075269,
+      "ci95_high": 16.129032,
+      "share_of_resamples_below_zero": 0.0115,
+      "n_days": 186,
+      "n_resamples": 2000
+    },
+    "hit_rate_diff_random_forest_minus_previous_week_pct": {
+      "estimate": 15.053763,
+      "ci95_low": 7.526882,
+      "ci95_high": 22.594086,
+      "share_of_resamples_below_zero": 0.0,
+      "n_days": 186,
+      "n_resamples": 2000
+    },
+    "mean_schedule_improvement_household_random_forest_kw": {
+      "estimate": 0.015508,
+      "ci95_low": -0.020828,
+      "ci95_high": 0.049876,
+      "share_of_resamples_below_zero": 0.2,
+      "n_days": 186,
+      "n_resamples": 2000
+    }
+  },
+  "scenario": {
+    "power_kw": 1.0,
+    "duration_h": 2,
+    "window_start": 10,
+    "window_end": 18,
+    "fixed_start": 16,
+    "valid_starts": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "energy_kwh": 2.0
+  },
+  "scheduling": {
+    "previous_day": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.022558,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 44,
+      "days_unchanged": 81,
+      "days_worsened": 61,
+      "pct_improved": 23.655914,
+      "pct_unchanged": 43.548387,
+      "pct_worsened": 32.795699,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.557594,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.147964,
+      "days_recommended_equals_fixed": 12,
+      "days_forecast_all_starts_equal": 42,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 91,
+        "11": 19,
+        "12": 24,
+        "13": 12,
+        "14": 19,
+        "15": 9,
+        "16": 12
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 44,
+          "unchanged": 4,
+          "worsened": 12,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 77,
+          "worsened": 49,
+          "n": 126
+        },
+        "moved_days": 174,
+        "kept_usual_days": 12,
+        "when_moved": {
+          "improved": 44,
+          "unchanged": 69,
+          "worsened": 61,
+          "n": 174
+        },
+        "mean_improvement_kw": -0.022558
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 17,
+          "unchanged": 38,
+          "worsened": 5,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 109,
+          "worsened": 17,
+          "n": 126
+        },
+        "moved_days": 58,
+        "kept_usual_days": 128,
+        "when_moved": {
+          "improved": 17,
+          "unchanged": 19,
+          "worsened": 22,
+          "n": 58
+        },
+        "mean_improvement_kw": 0.003365
+      }
+    },
+    "previous_week": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.036597,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 43,
+      "days_unchanged": 82,
+      "days_worsened": 61,
+      "pct_improved": 23.11828,
+      "pct_unchanged": 44.086022,
+      "pct_worsened": 32.795699,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.571633,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.240054,
+      "days_recommended_equals_fixed": 9,
+      "days_forecast_all_starts_equal": 44,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 93,
+        "11": 18,
+        "12": 24,
+        "13": 12,
+        "14": 19,
+        "15": 11,
+        "16": 9
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 43,
+          "unchanged": 3,
+          "worsened": 14,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 79,
+          "worsened": 47,
+          "n": 126
+        },
+        "moved_days": 177,
+        "kept_usual_days": 9,
+        "when_moved": {
+          "improved": 43,
+          "unchanged": 73,
+          "worsened": 61,
+          "n": 177
+        },
+        "mean_improvement_kw": -0.036597
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 18,
+          "unchanged": 33,
+          "worsened": 9,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 113,
+          "worsened": 13,
+          "n": 126
+        },
+        "moved_days": 57,
+        "kept_usual_days": 129,
+        "when_moved": {
+          "improved": 18,
+          "unchanged": 17,
+          "worsened": 22,
+          "n": 57
+        },
+        "mean_improvement_kw": -0.002827
+      }
+    },
+    "random_forest": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.018981,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 28,
+      "days_unchanged": 121,
+      "days_worsened": 37,
+      "pct_improved": 15.053763,
+      "pct_unchanged": 65.053763,
+      "pct_worsened": 19.892473,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.554017,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.124503,
+      "days_recommended_equals_fixed": 48,
+      "days_forecast_all_starts_equal": 9,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 31,
+        "11": 13,
+        "12": 15,
+        "13": 25,
+        "14": 20,
+        "15": 34,
+        "16": 48
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 28,
+          "unchanged": 21,
+          "worsened": 11,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 100,
+          "worsened": 26,
+          "n": 126
+        },
+        "moved_days": 138,
+        "kept_usual_days": 48,
+        "when_moved": {
+          "improved": 28,
+          "unchanged": 73,
+          "worsened": 37,
+          "n": 138
+        },
+        "mean_improvement_kw": -0.018981
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 24,
+          "unchanged": 29,
+          "worsened": 7,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 113,
+          "worsened": 13,
+          "n": 126
+        },
+        "moved_days": 92,
+        "kept_usual_days": 94,
+        "when_moved": {
+          "improved": 24,
+          "unchanged": 48,
+          "worsened": 20,
+          "n": 92
+        },
+        "mean_improvement_kw": 0.015508
+      }
+    },
+    "same_hour_mean_7d": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.007488,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 29,
+      "days_unchanged": 113,
+      "days_worsened": 44,
+      "pct_improved": 15.591398,
+      "pct_unchanged": 60.752688,
+      "pct_worsened": 23.655914,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.542524,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.049118,
+      "days_recommended_equals_fixed": 42,
+      "days_forecast_all_starts_equal": 10,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 36,
+        "11": 14,
+        "12": 16,
+        "13": 21,
+        "14": 21,
+        "15": 36,
+        "16": 42
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 29,
+          "unchanged": 19,
+          "worsened": 12,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 94,
+          "worsened": 32,
+          "n": 126
+        },
+        "moved_days": 144,
+        "kept_usual_days": 42,
+        "when_moved": {
+          "improved": 29,
+          "unchanged": 71,
+          "worsened": 44,
+          "n": 144
+        },
+        "mean_improvement_kw": -0.007488
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 24,
+          "unchanged": 30,
+          "worsened": 6,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 109,
+          "worsened": 17,
+          "n": 126
+        },
+        "moved_days": 87,
+        "kept_usual_days": 99,
+        "when_moved": {
+          "improved": 24,
+          "unchanged": 40,
+          "worsened": 23,
+          "n": 87
+        },
+        "mean_improvement_kw": 0.014764
+      }
+    },
+    "same_hour_median_7d": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.020213,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 33,
+      "days_unchanged": 108,
+      "days_worsened": 45,
+      "pct_improved": 17.741935,
+      "pct_unchanged": 58.064516,
+      "pct_worsened": 24.193548,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.55525,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.132588,
+      "days_recommended_equals_fixed": 37,
+      "days_forecast_all_starts_equal": 21,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 57,
+        "11": 13,
+        "12": 15,
+        "13": 14,
+        "14": 20,
+        "15": 30,
+        "16": 37
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 33,
+          "unchanged": 18,
+          "worsened": 9,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 90,
+          "worsened": 36,
+          "n": 126
+        },
+        "moved_days": 149,
+        "kept_usual_days": 37,
+        "when_moved": {
+          "improved": 33,
+          "unchanged": 71,
+          "worsened": 45,
+          "n": 149
+        },
+        "mean_improvement_kw": -0.020213
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 18,
+          "unchanged": 38,
+          "worsened": 4,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 110,
+          "worsened": 16,
+          "n": 126
+        },
+        "moved_days": 68,
+        "kept_usual_days": 118,
+        "when_moved": {
+          "improved": 18,
+          "unchanged": 30,
+          "worsened": 20,
+          "n": 68
+        },
+        "mean_improvement_kw": 0.006982
+      }
+    },
+    "random_forest_plus": {
+      "n_days": 186,
+      "mean_improvement_kw": -0.016366,
+      "median_improvement_kw": 0.0,
+      "max_improvement_kw": 1.0,
+      "min_improvement_kw": -1.0,
+      "days_improved": 34,
+      "days_unchanged": 110,
+      "days_worsened": 42,
+      "pct_improved": 18.27957,
+      "pct_unchanged": 59.139785,
+      "pct_worsened": 22.580645,
+      "mean_actual_peak_fixed_kw": 2.535036,
+      "mean_actual_peak_recommended_kw": 2.551402,
+      "mean_oracle_improvement_kw": 0.152453,
+      "share_of_oracle_improvement": -0.107349,
+      "days_recommended_equals_fixed": 38,
+      "days_forecast_all_starts_equal": 10,
+      "days_actual_all_starts_equal": 43,
+      "recommended_start_counts": {
+        "10": 29,
+        "11": 16,
+        "12": 11,
+        "13": 30,
+        "14": 26,
+        "15": 36,
+        "16": 38
+      },
+      "added_energy_kwh_values": [
+        2.0
+      ],
+      "published_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 34,
+          "unchanged": 14,
+          "worsened": 12,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 96,
+          "worsened": 30,
+          "n": 126
+        },
+        "moved_days": 148,
+        "kept_usual_days": 38,
+        "when_moved": {
+          "improved": 34,
+          "unchanged": 72,
+          "worsened": 42,
+          "n": 148
+        },
+        "mean_improvement_kw": -0.016366
+      },
+      "household_breakdown": {
+        "n_days": 186,
+        "opportunity_days": 60,
+        "no_opportunity_days": 126,
+        "on_opportunity_days": {
+          "improved": 23,
+          "unchanged": 29,
+          "worsened": 8,
+          "n": 60
+        },
+        "on_no_opportunity_days": {
+          "improved": 0,
+          "unchanged": 110,
+          "worsened": 16,
+          "n": 126
+        },
+        "moved_days": 85,
+        "kept_usual_days": 101,
+        "when_moved": {
+          "improved": 23,
+          "unchanged": 38,
+          "worsened": 24,
+          "n": 85
+        },
+        "mean_improvement_kw": -0.003462
+      }
+    }
+  },
+  "decision_rules": {
+    "note": "Exploratory: designed after the pre-declared result; parameters chosen on validation only.",
+    "threshold_tuning_on_validation": [
+      {
+        "delta_kw": 0.0,
+        "validation_mean_improvement_kw": 0.041418
+      },
+      {
+        "delta_kw": 0.05,
+        "validation_mean_improvement_kw": 0.039549
+      },
+      {
+        "delta_kw": 0.1,
+        "validation_mean_improvement_kw": 0.033062
+      },
+      {
+        "delta_kw": 0.2,
+        "validation_mean_improvement_kw": 0.036238
+      },
+      {
+        "delta_kw": 0.3,
+        "validation_mean_improvement_kw": 0.027524
+      },
+      {
+        "delta_kw": 0.5,
+        "validation_mean_improvement_kw": 0.010693
+      },
+      {
+        "delta_kw": 0.75,
+        "validation_mean_improvement_kw": 0.0
+      },
+      {
+        "delta_kw": 1.0,
+        "validation_mean_improvement_kw": 0.0
+      }
+    ],
+    "validation_mean_improvement_default_rule_kw": 0.055361,
+    "selected_delta_kw": 0.0,
+    "residual_scenario_days_from_validation": 174,
+    "test": {
+      "default_rule": {
+        "mean_improvement_kw": -0.018981,
+        "days_improved": 28,
+        "days_unchanged": 121,
+        "days_worsened": 37,
+        "days_moved_from_fixed": 138,
+        "bootstrap": {
+          "estimate": -0.018981,
+          "ci95_low": -0.067598,
+          "ci95_high": 0.026857,
+          "share_of_resamples_below_zero": 0.7935,
+          "n_days": 186,
+          "n_resamples": 2000
+        }
+      },
+      "threshold_rule": {
+        "mean_improvement_kw": 0.015508,
+        "days_improved": 24,
+        "days_unchanged": 142,
+        "days_worsened": 20,
+        "days_moved_from_fixed": 92,
+        "bootstrap": {
+          "estimate": 0.015508,
+          "ci95_low": -0.020828,
+          "ci95_high": 0.049876,
+          "share_of_resamples_below_zero": 0.2,
+          "n_days": 186,
+          "n_resamples": 2000
+        }
+      },
+      "scenario_rule": {
+        "mean_improvement_kw": 0.001997,
+        "days_improved": 38,
+        "days_unchanged": 93,
+        "days_worsened": 55,
+        "days_moved_from_fixed": 167,
+        "bootstrap": {
+          "estimate": 0.001997,
+          "ci95_low": -0.053158,
+          "ci95_high": 0.057322,
+          "share_of_resamples_below_zero": 0.455,
+          "n_days": 186,
+          "n_resamples": 2000
+        }
+      },
+      "oracle": {
+        "mean_improvement_kw": 0.152453,
+        "days_improved": 60,
+        "days_unchanged": 126,
+        "days_worsened": 0,
+        "days_moved_from_fixed": 175,
+        "bootstrap": {
+          "estimate": 0.152453,
+          "ci95_low": 0.112924,
+          "ci95_high": 0.194683,
+          "share_of_resamples_below_zero": 0.0,
+          "n_days": 186,
+          "n_resamples": 2000
+        }
+      }
+    }
+  },
+  "household_policy": {
+    "note": "Household-facing advice (v1.2): keep the usual start when it ties for the lowest forecast peak. Requests are simulated; the dataset records no household acceptance or refusal.",
+    "random_forest": {
+      "n_days": 186,
+      "opportunity_days": 60,
+      "no_opportunity_days": 126,
+      "on_opportunity_days": {
+        "improved": 24,
+        "unchanged": 29,
+        "worsened": 7,
+        "n": 60
+      },
+      "on_no_opportunity_days": {
+        "improved": 0,
+        "unchanged": 113,
+        "worsened": 13,
+        "n": 126
+      },
+      "moved_days": 92,
+      "kept_usual_days": 94,
+      "when_moved": {
+        "improved": 24,
+        "unchanged": 48,
+        "worsened": 20,
+        "n": 92
+      },
+      "mean_improvement_kw": 0.015508
+    },
+    "bootstrap": {
+      "estimate": 0.015508,
+      "ci95_low": -0.020828,
+      "ci95_high": 0.049876,
+      "share_of_resamples_below_zero": 0.2,
+      "n_days": 186,
+      "n_resamples": 2000
+    }
+  },
+  "evening_timer_exploratory": {
+    "1.0": {
+      "validation_days": 174,
+      "validation_mean_peak_by_start_kw": {
+        "18": 3.409136,
+        "19": 3.60335,
+        "20": 3.575654,
+        "21": 3.372874,
+        "22": 3.156518
+      },
+      "timer_start": 22,
+      "usual_start": 18,
+      "n_test_days": 186,
+      "household": {
+        "vs_usual": {
+          "reference_start": 18,
+          "mean_improvement_kw": 0.087798,
+          "ci95_low_kw": 0.034553,
+          "ci95_high_kw": 0.143046,
+          "p_bootstrap": 0.0016,
+          "days_improved": 54,
+          "days_unchanged": 98,
+          "days_worsened": 34
+        },
+        "vs_timer": {
+          "reference_start": 22,
+          "mean_improvement_kw": 0.050038,
+          "ci95_low_kw": -0.000548,
+          "ci95_high_kw": 0.100057,
+          "p_bootstrap": 0.0446,
+          "days_improved": 41,
+          "days_unchanged": 115,
+          "days_worsened": 30
+        }
+      },
+      "published": {
+        "vs_usual": {
+          "reference_start": 18,
+          "mean_improvement_kw": 0.087798,
+          "ci95_low_kw": 0.034553,
+          "ci95_high_kw": 0.143046,
+          "p_bootstrap": 0.0016,
+          "days_improved": 54,
+          "days_unchanged": 98,
+          "days_worsened": 34
+        },
+        "vs_timer": {
+          "reference_start": 22,
+          "mean_improvement_kw": 0.050038,
+          "ci95_low_kw": -0.000548,
+          "ci95_high_kw": 0.100057,
+          "p_bootstrap": 0.0446,
+          "days_improved": 41,
+          "days_unchanged": 115,
+          "days_worsened": 30
+        }
+      },
+      "timer_vs_usual_mean_kw": 0.037761
+    },
+    "2.0": {
+      "validation_days": 174,
+      "validation_mean_peak_by_start_kw": {
+        "18": 4.193649,
+        "19": 4.505149,
+        "20": 4.458488,
+        "21": 4.152048,
+        "22": 3.683712
+      },
+      "timer_start": 22,
+      "usual_start": 18,
+      "n_test_days": 186,
+      "household": {
+        "vs_usual": {
+          "reference_start": 18,
+          "mean_improvement_kw": 0.173016,
+          "ci95_low_kw": 0.077469,
+          "ci95_high_kw": 0.269703,
+          "p_bootstrap": 0.0002,
+          "days_improved": 68,
+          "days_unchanged": 68,
+          "days_worsened": 50
+        },
+        "vs_timer": {
+          "reference_start": 22,
+          "mean_improvement_kw": 0.057553,
+          "ci95_low_kw": -0.011901,
+          "ci95_high_kw": 0.131518,
+          "p_bootstrap": 0.119,
+          "days_improved": 46,
+          "days_unchanged": 103,
+          "days_worsened": 37
+        }
+      },
+      "published": {
+        "vs_usual": {
+          "reference_start": 18,
+          "mean_improvement_kw": 0.173016,
+          "ci95_low_kw": 0.077469,
+          "ci95_high_kw": 0.269703,
+          "p_bootstrap": 0.0002,
+          "days_improved": 68,
+          "days_unchanged": 68,
+          "days_worsened": 50
+        },
+        "vs_timer": {
+          "reference_start": 22,
+          "mean_improvement_kw": 0.057553,
+          "ci95_low_kw": -0.011901,
+          "ci95_high_kw": 0.131518,
+          "p_bootstrap": 0.119,
+          "days_improved": 46,
+          "days_unchanged": 103,
+          "days_worsened": 37
+        }
+      },
+      "timer_vs_usual_mean_kw": 0.115463
+    }
+  },
+  "walk_forward": {
+    "n_folds": 12,
+    "first_fold": "2008-01-01",
+    "last_fold_end": "2010-11-26",
+    "total_eligible_hours": 24400,
+    "total_complete_days": 894,
+    "pooled_mae_kw": {
+      "previous_day": 0.604724,
+      "previous_week": 0.592891,
+      "random_forest": 0.484226
+    },
+    "folds_rf_beats_previous_day": 11,
+    "folds_rf_beats_previous_week": 12,
+    "pooled_schedule_improvement_rf_kw": -0.000967,
+    "pooled_schedule_improvement_oracle_kw": 0.133916,
+    "folds_rf_schedule_positive": 5,
+    "best_fold_schedule_rf": "2009 Ç4",
+    "worst_fold_schedule_rf": "2010 Ç4"
+  },
+  "quantile_scheduling": {
+    "note": "Exploratory; quantile chosen on validation by scheduling improvement.",
+    "model": "HistGradientBoostingRegressor(loss='quantile', max_iter=300, learning_rate=0.05)",
+    "tuning_on_validation": [
+      {
+        "quantile": 0.5,
+        "validation_mean_improvement_kw": 0.011855,
+        "validation_coverage": 0.465847
+      },
+      {
+        "quantile": 0.6,
+        "validation_mean_improvement_kw": 0.027949,
+        "validation_coverage": 0.587145
+      },
+      {
+        "quantile": 0.7,
+        "validation_mean_improvement_kw": 0.028086,
+        "validation_coverage": 0.697562
+      },
+      {
+        "quantile": 0.8,
+        "validation_mean_improvement_kw": 0.03701,
+        "validation_coverage": 0.803546
+      },
+      {
+        "quantile": 0.9,
+        "validation_mean_improvement_kw": 0.029967,
+        "validation_coverage": 0.90268
+      }
+    ],
+    "selected_quantile": 0.8,
+    "test_mean_improvement_kw": -0.010166,
+    "test_ci95_low_kw": -0.063208,
+    "test_ci95_high_kw": 0.04838,
+    "test_p_value": 0.7176,
+    "days_improved": 34,
+    "days_unchanged": 106,
+    "days_worsened": 46,
+    "test_coverage_of_quantile": 0.804649,
+    "median_model_test_mae_kw": 0.394906,
+    "n_days": 186
+  },
+  "sensitivity_multiple_testing": {
+    "n_comparisons": 28,
+    "significant_after_holm": [
+      {
+        "power_kw": 1.0,
+        "duration_h": 2,
+        "window": "18-24",
+        "method": "random_forest",
+        "mean_improvement_kw": 0.087798,
+        "p_holm": 0.0432
+      },
+      {
+        "power_kw": 2.0,
+        "duration_h": 2,
+        "window": "18-24",
+        "method": "random_forest",
+        "mean_improvement_kw": 0.173016,
+        "p_holm": 0.0056
+      }
+    ]
+  },
+  "evening_window_exploratory": {
+    "1.0": {
+      "mean_improvement_kw": 0.087798,
+      "ci95_low_kw": 0.034553,
+      "ci95_high_kw": 0.143046,
+      "p_bootstrap": 0.0016,
+      "pct_improved": 29.032258,
+      "pct_worsened": 18.27957,
+      "oracle_mean_improvement_kw": 0.225528,
+      "share_of_oracle": 0.389301,
+      "p_holm": 0.0432
+    },
+    "2.0": {
+      "mean_improvement_kw": 0.173016,
+      "ci95_low_kw": 0.077469,
+      "ci95_high_kw": 0.269703,
+      "p_bootstrap": 0.0002,
+      "pct_improved": 36.55914,
+      "pct_worsened": 26.88172,
+      "oracle_mean_improvement_kw": 0.430343,
+      "share_of_oracle": 0.402042,
+      "p_holm": 0.0056
+    }
+  },
+  "default_demo_date": "2010-04-14",
+  "tie_tolerance_kw": 1e-06,
+  "peak_hit_window_h": 1
+}

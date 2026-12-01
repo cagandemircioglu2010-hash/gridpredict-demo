@@ -1,0 +1,69 @@
+{
+  "note": "Örnek hesap, ölçülmüş tasarruf değil. Cihaz her planda aynı enerjiyi tüketir; fark yalnızca çok zamanlı tarifedeki hanelerin faturasında oluşur. Karbon hesaplanmadı (saatlik üretim karışımı gerekir).",
+  "source": {
+    "publisher": "EPDK (Enerji Piyasası Düzenleme Kurumu)",
+    "title": "4 Nisan 2026 Tarihinden İtibaren Geçerli Tarife Tablosu",
+    "decision": "Kurul Kararı 14461 (02.04.2026); Resmî Gazete 04.04.2026, sayı 33214",
+    "page": "https://www.epdk.gov.tr/Detay/Icerik/3-1327/elektrik-faturalarina-esas-tarife-tablolari",
+    "file_sha256": "0d5c58cdb831cd85fb8c32dedf13801909ef94f0c2ee5d153b1534517897fe43",
+    "row": "Dağıtım Sistemi Kullanıcıları · AG Tek Terim · Mesken",
+    "note": "Vergiler hariç perakende satış tarifesi = enerji bedeli + dağıtım bedeli (tablonun kendi notu)."
+  },
+  "prices_tl_per_kwh": {
+    "gunduz": 4.37554,
+    "puant": 6.172451000000001,
+    "gece": 2.9385559999999997
+  },
+  "single_time_tl_per_kwh": {
+    "8_kwh_gun_ve_alti": 2.918965,
+    "8_kwh_gun_ustu": 4.320708
+  },
+  "bands": {
+    "gunduz": "06-17",
+    "puant": "17-22",
+    "gece": "22-06"
+  },
+  "puant_minus_gece_tl_per_kwh": 3.233895000000001,
+  "cycle_cost_tl": {
+    "usual_18": 12.344902000000001,
+    "timer_22": 5.8771119999999994,
+    "day_scenario_16": 10.547991,
+    "day_scenario_14": 8.75108
+  },
+  "tl_per_household_day": {
+    "france": {
+      "timer": 6.467790000000002,
+      "peak": 3.494692983870969,
+      "flexibility": 3.7554909677419364
+    },
+    "germany": {
+      "timer": 6.467790000000002,
+      "peak": 2.4802225932977917,
+      "flexibility": 4.044215986290938
+    }
+  },
+  "scenario_1000_homes": [
+    {
+      "homes": 1000,
+      "acceptance": 0.1,
+      "shifted_kwh_per_day": 125.05712109672507,
+      "mean_puant_reduction_kw": 25.011424219345013,
+      "tl_per_day": 404.4215986290938
+    },
+    {
+      "homes": 1000,
+      "acceptance": 0.3,
+      "shifted_kwh_per_day": 375.1713632901752,
+      "mean_puant_reduction_kw": 75.03427265803504,
+      "tl_per_day": 1213.2647958872815
+    },
+    {
+      "homes": 1000,
+      "acceptance": 0.5,
+      "shifted_kwh_per_day": 625.2856054836253,
+      "mean_puant_reduction_kw": 125.05712109672507,
+      "tl_per_day": 2022.107993145469
+    }
+  ],
+  "scenario_assumptions": "Almanya'daki esneklik kuralının hane-günü başına ortalama kaydırması (1.251 kWh); öneri kabul edilen her hanede günde bir çevrim; puant 5 saat. Kabul oranı bilinmiyor."
+}

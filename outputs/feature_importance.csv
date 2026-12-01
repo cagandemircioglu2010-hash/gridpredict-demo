@@ -1,0 +1,7 @@
+feature,permutation_mae_increase_kw,permutation_std_kw,impurity_importance
+mean_same_hour_7d,0.150814,0.003491,0.751404
+hour,0.072711,0.001848,0.079542
+day_of_week,0.020493,0.001755,0.039837
+lag_168h,0.016386,0.001650,0.051123
+lag_24h,0.013240,0.001370,0.050125
+month,0.002545,0.000814,0.027968

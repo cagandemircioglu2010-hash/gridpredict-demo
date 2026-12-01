@@ -1,0 +1,38 @@
+{
+  "usable_days_total": 1405,
+  "train": {
+    "first_date": "2006-12-23",
+    "last_date": "2009-09-10",
+    "calendar_days": 1000,
+    "days_with_eligible_rows": 983,
+    "hours_on_index": 24000,
+    "hours_with_valid_target": 23794,
+    "eligible_hours": 23324,
+    "complete_days": 843
+  },
+  "validation": {
+    "first_date": "2009-09-11",
+    "last_date": "2010-04-13",
+    "calendar_days": 215,
+    "days_with_eligible_rows": 211,
+    "hours_on_index": 5160,
+    "hours_with_valid_target": 5061,
+    "eligible_hours": 4905,
+    "complete_days": 174
+  },
+  "test": {
+    "first_date": "2010-04-14",
+    "last_date": "2010-11-26",
+    "calendar_days": 227,
+    "days_with_eligible_rows": 211,
+    "hours_on_index": 5448,
+    "hours_with_valid_target": 5230,
+    "eligible_hours": 4904,
+    "complete_days": 186
+  },
+  "fractions_of_usable_days": {
+    "train": 0.6996,
+    "validation": 0.1502,
+    "test": 0.1502
+  }
+}
