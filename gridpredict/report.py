@@ -430,6 +430,25 @@ def numbers() -> Numbers:
         N.add("sv_c_days", tr_int(sv["base"]["combined_1000"]["days"]), src, "variants.base.combined_1000.days")
         N.add("sv_perhome_kw", tr_num(sv["varied_usual"]["combined_1000"]["plans"]["coordinated"]["mean_drop_vs_usual_kw"]
                                       / 1000, 2), src, "variants.varied_usual.combined_1000 coordinated drop / 1,000 homes")
+    carbon_path = config.OUTPUT_DIR / "turkey_carbon.json"
+    if carbon_path.exists():
+        cb = json.loads(carbon_path.read_text(encoding="utf-8"))
+        src, w = "turkey_carbon.json", cb["windows_g_per_kwh"]
+        for key, name in (("puant", "puant_17_22"), ("gece", "gece_22_24"), ("gunduz", "gunduz_10_16")):
+            N.add(f"co2_{key}", tr_int(round(w[name])), src, f"windows_g_per_kwh.{name}")
+        N.add("co2_delta", tr_num(cb["puant_to_gece_delta_g_per_kwh"], 1, signed=True), src, "puant_to_gece_delta_g_per_kwh")
+        N.add("co2_delta_pct", tr_num(cb["puant_to_gece_delta_pct"], 1, signed=True), src, "puant_to_gece_delta_pct")
+        N.add("co2_delta_heavy", tr_num(cb["puant_to_gece_delta_g_per_kwh_coal_heavy"], 1, signed=True), src,
+              "puant_to_gece_delta_g_per_kwh_coal_heavy")
+        N.add("co2_months_dirtier", str(cb["months_gece_dirtier"]), src, "months_gece_dirtier")
+        sc = cb["scale_1000_homes"]["varied_usual"]
+        N.add("co2_kg_day", tr_num(sc["kg_co2e_per_day"], 1, signed=True), src, "scale_1000_homes.varied_usual.kg_co2e_per_day")
+        N.add("co2_t_year", tr_num(sc["t_co2e_per_year"], 1, signed=True), src, "scale_1000_homes.varied_usual.t_co2e_per_year")
+        N.add("co2_hyd_puant", tr_int(round(100 * cb["generation_share_by_window"]["puant_17_22"]["hyd"])), src,
+              "generation_share_by_window.puant_17_22.hyd")
+        N.add("co2_sun_gunduz", tr_num(100 * cb["generation_share_by_window"]["gunduz_10_16"]["sun"], 0), src,
+              "generation_share_by_window.gunduz_10_16.sun")
+        N.add("co2_hours", tr_int(cb["hours"]), src, "hours")
     timing_path = config.OUTPUT_DIR / "timing.json"
     if timing_path.exists():
         tm = json.loads(timing_path.read_text(encoding="utf-8"))
@@ -476,7 +495,7 @@ def numbers() -> Numbers:
 FINGERPRINT_FILES = ("metrics.json", "verification.json", "splits.json", "validation.json", "data_quality.json",
                      "daily_test.csv", "test_days.csv", "sensitivity.csv", "walk_forward.csv", "flexibility_test.csv", "external_validation.json",
                      "turkey_demand_monthly.json", "tariff_illustration.json",
-                     "feeder_lcl.json", "feeder_coord.json", "feeder_sensitivity.json")
+                     "feeder_lcl.json", "feeder_coord.json", "feeder_sensitivity.json", "turkey_carbon.json")
 
 
 def outputs_fingerprint() -> str:

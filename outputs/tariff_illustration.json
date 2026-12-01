@@ -1,5 +1,5 @@
 {
-  "note": "Örnek hesap, ölçülmüş tasarruf değil. Cihaz her planda aynı enerjiyi tüketir; fark yalnızca çok zamanlı tarifedeki hanelerin faturasında oluşur. Karbon hesaplanmadı (saatlik üretim karışımı gerekir).",
+  "note": "Örnek hesap, ölçülmüş tasarruf değil. Cihaz her planda aynı enerjiyi tüketir; fark yalnızca çok zamanlı tarifedeki hanelerin faturasında oluşur. Karbon ayrı hesaplandı: outputs/turkey_carbon.json.",
   "source": {
     "publisher": "EPDK (Enerji Piyasası Düzenleme Kurumu)",
     "title": "4 Nisan 2026 Tarihinden İtibaren Geçerli Tarife Tablosu",

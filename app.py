@@ -280,6 +280,9 @@ with tab_grid:
         else:
             st.caption("Duyarlılık analizi: aynı evler, sonuçlar görüldükten sonra eklendi; kurallar değişmedi "
                        "(gridpredict/feeder_sensitivity.py). Katılmayan evler her zamanki saatinde kalır.")
+        st.caption("Karbon: EPİAŞ'ın bir yıllık saatlik üretim verisinde (IPCC yaşam döngüsü katsayıları) puant 338, "
+                   "22.00–24.00 342 g CO₂e/kWh; puanttan geceye kaydırmak iklim için pratikte nötr. Değer şebeke "
+                   "tepesinde (gridpredict/carbon.py).")
         st.caption("Kaynak: Tindemans (2023), Low Carbon London smart meter data, 4TU, CC BY 4.0 (UK Power Networks). "
                    "Grup, haritalanmış bir dağıtım hattı değildir. Cihaz her planda aynı enerjiyi tüketir; simülasyon.")
 

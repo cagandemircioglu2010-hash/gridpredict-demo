@@ -872,6 +872,66 @@ def flexibility_france(m: dict, name="flexibility_france.png", figsize=(11, 3.6)
     _save(fig, name)
 
 
+def turkey_carbon(name="turkey_carbon.png", figsize=(11, 4.4), title=True):
+    """Average carbon intensity of licensed generation by hour (EPİAŞ, 12 months) and generation shares by window."""
+    path = config.OUTPUT_DIR / "turkey_carbon.json"
+    if not path.exists():
+        return
+    cb = json.loads(path.read_text(encoding="utf-8"))
+    hourly = cb["hourly_g_per_kwh"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=figsize, gridspec_kw={"width_ratios": [2.1, 1]})
+    for (a, b), col, lab in (((17, 22), COLORS["previous_day"], "puant 17–22"), ((22, 24), COLORS["random_forest"],
+                                                                                   "22–24"),
+                             ((10, 16), COLORS["same_hour_mean_7d"], "gündüz 10–16")):
+        ax1.axvspan(a - 0.5, b - 0.5, color=col, alpha=0.12, lw=0)
+        ax1.text((a + b - 1) / 2, 0.02, lab, transform=ax1.get_xaxis_transform(), ha="center", va="bottom", fontsize=9,
+                 color=col, fontweight="bold")
+    ax1.plot(range(24), hourly, color=INK, lw=2.4, marker="o", ms=4)
+    ax1.set_xticks(range(0, 24, 3), [hhmm(h) for h in range(0, 24, 3)])
+    ax1.set_xlim(-0.5, 23.5)
+    lo, hi = min(hourly), max(hourly)
+    ax1.set_ylim(lo - 0.35 * (hi - lo), hi + 0.25 * (hi - lo))
+    ax1.set_ylabel("g CO₂e / kWh (ortalama)")
+    ax1.set_xlabel("Saat")
+    w = cb["windows_g_per_kwh"]
+    ax1.set_title(f"Puant {tr_num(w['puant_17_22'], 0)} · 22–24 {tr_num(w['gece_22_24'], 0)} · gündüz "
+                  f"{tr_num(w['gunduz_10_16'], 0)} g/kWh", fontsize=11)
+    share = cb["generation_share_by_window"]
+    groups = [("Kömür ve linyit", ("lig", "coal"), "#5b5a56"), ("Doğal gaz", ("gas", "oil"), COLORS["previous_day"]),
+              ("Hidro", ("hyd",), COLORS["random_forest"]), ("Rüzgâr, güneş, diğer", ("wnd", "sun", "geo", "bio", "wh"),
+                                                             COLORS["same_hour_median_7d"])]
+    wins = [("puant_17_22", "Puant"), ("gece_22_24", "22–24"), ("gunduz_10_16", "Gündüz")]
+    left = np.zeros(len(wins))
+    for lab, keys, col in groups:
+        vals = np.array([100 * sum(share[k][x] for x in keys) for k, _ in wins])
+        ax2.barh(range(len(wins)), vals, left=left, color=col, height=0.6, label=lab, edgecolor=SURFACE, linewidth=1)
+        for i, v in enumerate(vals):
+            if v >= 9:
+                ax2.text(left[i] + v / 2, i, f"%{tr_num(v, 0)}", ha="center", va="center", fontsize=8.5, color="white")
+        left += vals
+    ax2.set_yticks(range(len(wins)), [lab for _, lab in wins])
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, 100)
+    ax2.set_xlabel("Lisanslı üretimdeki pay (%)")
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=8, frameon=False)
+    ax2.grid(axis="y", visible=False)
+    if title:
+        pct = cb["puant_to_gece_delta_pct"]
+        sign = "+" if pct >= 0 else "−"
+        fig.suptitle(f"Türkiye, {tr_int_plain(cb['hours'])} saat (Aralık 2025 – Kasım 2026): puanttan 22.00'ye "
+                     f"kaydırmanın karbon etkisi {sign}%{tr_num(abs(pct), 1)}", x=0.01, ha="left", fontsize=12,
+                     fontweight="bold", color=INK)
+    fig.text(0.01, -0.05, "Veri: EPİAŞ Şeffaflık, Gerçek Zamanlı Üretim (TEİAŞ); yalnızca lisanslı üretim, lisanssız güneş "
+             "yok. Katsayılar: IPCC AR5 yaşam döngüsü medyanları. Ortalama yoğunluk, marjinal değil.", fontsize=8,
+             color=MUTED)
+    fig.tight_layout()
+    _save(fig, name)
+
+
+def tr_int_plain(n: int) -> str:
+    return f"{int(n):,}".replace(",", ".")
+
+
 def make_all_figures() -> None:
     pred, daily, m = _load()
     pred["date"] = pred["date"].astype(str)
@@ -913,4 +973,6 @@ def make_all_figures() -> None:
     feeder_lcl(name="slide_feeder_lcl.png", figsize=(12.4, 4.3), title=False)
     aggregate_profile(name="slide_aggregate_profile.png", figsize=(8.6, 4.2), title=False)
     turkey_monthly(name="slide_turkey_monthly.png", figsize=(6.7, 4.25), title=False, note=False, fs=1.3)
+    turkey_carbon()
+    turkey_carbon(name="slide_turkey_carbon.png", figsize=(12.4, 4.2), title=False)
     print(f"[gridpredict] figures written to {config.FIGURE_DIR}")

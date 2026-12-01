@@ -59,8 +59,7 @@ def build(out_dir: Path = config.OUTPUT_DIR) -> dict:
         per_day[name] = {key: plans[key]["shifted_kwh"] * diff / days for key in ("timer", "peak", "flexibility")}
     out = {
         "note": "Örnek hesap, ölçülmüş tasarruf değil. Cihaz her planda aynı enerjiyi tüketir; fark yalnızca çok "
-                "zamanlı tarifedeki hanelerin faturasında oluşur. Karbon hesaplanmadı (saatlik üretim karışımı "
-                "gerekir).",
+                "zamanlı tarifedeki hanelerin faturasında oluşur. Karbon ayrı hesaplandı: outputs/turkey_carbon.json.",
         "source": SOURCE,
         "prices_tl_per_kwh": {b: (ENERGY_KR[b] + DISTRIBUTION_KR) / 100 for b in ENERGY_KR},
         "single_time_tl_per_kwh": {k: (v + DISTRIBUTION_KR) / 100 for k, v in SINGLE_TIME_ENERGY_KR.items()},

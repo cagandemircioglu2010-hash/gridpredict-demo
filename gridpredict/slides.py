@@ -630,6 +630,7 @@ def pitch_business(prs, N):
         f"Az katılımda herhangi bir kaydırma işe yarar; katılım arttıkça herkesin aynı saati yeni bir tepe yaratır, "
         f"koordinasyon gerekir. %100 katılımda günde ~{N['sv_varied_usual_kwh1000_coordinated']} kWh puanttan "
         f"kayar (çok zamanlı tarifede ~{N['sv_varied_usual_tl1000_coordinated']} TL/gün).",
+        f"Karbon etkisi pratikte sıfır: puant {N['co2_puant']}, 22.00–24.00 {N['co2_gece']} g CO₂e/kWh (Ek 11). "
         f"Önceden yazılmış testin senaryosunda (herkes 18.00'de, %100 katılım; 1.000 evin toplamı sonradan hesaplandı) "
         "tepe koordineli öneriyle "
         f"{N['sv_base_c_peak_coordinated']} kW, herkes 22.00'de {N['sv_base_c_peak_timer']} kW. Katılım ve saat varyantları "
@@ -650,7 +651,7 @@ def pitch_business(prs, N):
         "Sonra: gerçek bir dağıtım hattında koordineli saat dağıtımı.",
     ], fill=NAVY_2, size=12.5, color=WHITE, name="Pilot", space_after=4)
     footer(s, 6, dark=True, note="Londra akıllı sayaçları, yeni 1.000 ev · tepe = 1.000 evin toplam yükünün günlük tepesi · "
-                                 "EPDK tarifesi 4 Nisan 2026, vergiler hariç · ayrıntı: Ek 9–10")
+                                 "EPDK tarifesi 4 Nisan 2026, vergiler hariç · ayrıntı: Ek 9–11")
     s.notes_slide.notes_text_frame.text = (
         "Dağıtım şirketi için asıl soru: kaç ev katılırsa ne değişir? Evlerin her zamanki saatleri farklıyken, bin evde "
         f"yüzde elli katılımla akşam tepesi bugünden yaklaşık {N['sv_varied_accept_50_drop1000_coordinated']} kilovat düşük; "
@@ -678,7 +679,7 @@ def appendix_flexibility(prs, N):
           f"{_t(fx['flex_vs_timer_ci95_high_kw'], 3)}] (sıfırı kapsıyor). Geriye dönük keşif; ölçülmüş şebeke yükü değil.",
           {})],
     ], size=13, name="Esneklik okuma notu", space_after=4)
-    footer(s, 7, label="Ek 7/13")
+    footer(s, 7, label="Ek 7/14")
     s.notes_slide.notes_text_frame.text = (
         "Fransa'daki hanede aynı akşam senaryosu: makine 18.00 ile 24.00 arasında çalışabilir, her zamanki saat 18.00. "
         "Sabit 22.00 zamanlayıcısı en çok enerjiyi puanttan çıkarır ama evin tepesini en sık yükseltir. Esneklik kuralı, "
@@ -715,7 +716,7 @@ def appendix_grid(prs, N):
     for k, (head, body) in enumerate(steps, 1):
         _numbered(s, 8.45, y, str(k), head, body, color=BLUE, text_color=INK, w=3.75)
         y += 1.02
-    footer(s, 8, label="Ek 8/13", note="OPSD Household Data v2020-04-15 (CoSSMic), CC BY · simülasyon; ölçülmüş şebeke "
+    footer(s, 8, label="Ek 8/14", note="OPSD Household Data v2020-04-15 (CoSSMic), CC BY · simülasyon; ölçülmüş şebeke "
                                      "yükü değil")
     s.notes_slide.notes_text_frame.text = (
         "Bir dağıtım şirketi tek bir evin tepesine değil, evlerin toplamına bakar. Almanya'daki evleri her gün topladık. "
@@ -762,17 +763,18 @@ def appendix_tariff(prs, N):
           f"toplar (toplam tepe {N['agg_timer']} kW; kuralla {N['agg_flex']} kW).", {})],
         [("Sınır: ", {"bold": True, "color": AMBER_DARK}),
          (f"az tüketen hane için tek zamanlı tarife ({N['tl_single_low']}) gece fiyatından bile ucuz; fark yalnızca çok "
-          "zamanlı tarifedeki hanede oluşur. Asıl değer dağıtım şirketinde. Karbon hesaplanmadı; kabul oranı bilinmiyor.",
+          "zamanlı tarifedeki hanede oluşur. Asıl değer dağıtım şirketinde. Karbon etkisi pratikte sıfır (Ek 11); kabul oranı "
+          "bilinmiyor.",
           {})],
     ], fill=CARD, size=11.5, name="Okuma", space_after=4)
-    footer(s, 9, label="Ek 9/13", note="EPDK, Elektrik Faturalarına Esas Tarife Tabloları (4 Nisan 2026) · ölçek: Londra, yeni "
+    footer(s, 9, label="Ek 9/14", note="EPDK, Elektrik Faturalarına Esas Tarife Tabloları (4 Nisan 2026) · ölçek: Londra, yeni "
                                      "1.000 ev, makine haftada ~4 gün, tepe = 1.000 evin toplam yükünün günlük tepesi · TL "
                                      "yuvarlanmamış fiyatlarla hesaplandı")
     s.notes_slide.notes_text_frame.text = (
         f"'Bunun parasal karşılığı ne?' sorusuna: çok zamanlı tarifede puant {N['tl_puant']}, gece {N['tl_gece']} "
         f"lira. Puanttan geceye kayan her kilovatsaat {N['tl_diff']} lira daha ucuz. Almanya simülasyonunda kural hane-günü "
         f"başına ortalama {N['tl_de_flex']} lira eder; sabit zamanlayıcı {N['tl_de_timer']} lira eder ama bütün evleri aynı "
-        "saate toplar. Bu bir örnek hesap; ölçülmüş tasarruf değil ve karbonu hesaplamadık.")
+        "saate toplar. Bu bir örnek hesap; ölçülmüş tasarruf değil. Karbon etkisi Ek 11'de: pratikte sıfır.")
 
 
 def appendix_sensitivity(prs, N):
@@ -807,13 +809,42 @@ def appendix_sensitivity(prs, N):
          ("katılım düşükken (%30; herkes 18.00'deyse %50) katılanları 22.00'ye almak eşit ya da daha iyi; "
           "koordinasyonun değeri katılımla büyür.", {})],
     ], fill=BLUE_TINT, size=12, name="Okuma", space_after=2)
-    footer(s, 10, label="Ek 10/13", note="gridpredict/feeder_sensitivity.py · outputs/feeder_sensitivity.json · Tindemans "
+    footer(s, 10, label="Ek 10/14", note="gridpredict/feeder_sensitivity.py · outputs/feeder_sensitivity.json · Tindemans "
                                        "(2023), Low Carbon London, CC BY 4.0 · simülasyon")
     s.notes_slide.notes_text_frame.text = (
         "Ana test tek bir varsayım setiydi: herkes 18.00'de, herkes katılıyor. Burada varsayımları tek tek değiştirdik. "
         "Hanenin yarın çalıştıracağını bildirmesi gerekmiyor. Evlerin saatleri farklıyken sabit zamanlayıcı tepeyi "
         "bugünden yükseltiyor ve koordinasyon en iyi sonucu veriyor. Ama katılım düşükken basit kaydırma da aynı işi "
         "görüyor; bunu açıkça söylüyoruz.")
+
+
+def appendix_carbon(prs, N):
+    s = prs.slides.add_slide(prs.slide_layouts[5])
+    title(s, "Ek 11 · Karbon: puanttan 22.00'ye kaydırmak iklim için nötr", size=28)
+    text(s, 0.6, 1.15, 12.13, 0.4, f"EPİAŞ Şeffaflık, Gerçek Zamanlı Üretim (TEİAŞ) · {N['co2_hours']} saat, Aralık 2025 – "
+         "Kasım 2026 · IPCC AR5 yaşam döngüsü medyanları · ortalama yoğunluk, marjinal değil", size=12.5, color=INK_2)
+    picture(s, FIG / "slide_turkey_carbon.png", 0.6, 1.62, 12.13, 4.1, name="Karbon grafiği")
+    cards = [
+        (BLUE_TINT, "Sonuç", f"Puant {N['co2_puant']}, 22.00–24.00 {N['co2_gece']} g CO₂e/kWh: kaydırılan her kWh "
+                             f"{N['co2_delta']} g ({N['co2_delta_pct'].replace('+', '+%')}). 1.000 evde günde "
+                             f"{N['co2_kg_day']} kg; pratikte sıfır."),
+        (CARD, "Neden", f"Akşam puantında barajlı hidro devrede (lisanslı üretimin %{N['co2_hyd_puant']}'sı); gece kömür ve "
+                       f"linyit payı biraz artıyor. {N['co2_months_dirtier']}/12 ayda gece daha kirli."),
+        (AMBER_TINT, "Sınır", "Yalnızca lisanslı üretim: lisanssız güneş tabloda yok, gündüz olduğundan kirli görünüyor. "
+                              f"Kömür ağırlıklı katsayılarla fark {N['co2_delta_heavy']} g/kWh."),
+    ]
+    w = (12.13 - 2 * 0.22) / 3
+    for i, (fill, head, body) in enumerate(cards):
+        card_text(s, 0.6 + i * (w + 0.22), 5.85, w, 1.02, [[(head + ": ", {"bold": True}), (body, {})]], fill=fill,
+                  size=11.5, name=head, pad=0.12)
+    footer(s, 11, label="Ek 11/14", note="gridpredict/carbon.py · samples/epias_uretim_ozeti_2025-12_2026-11.csv · "
+                                       "outputs/turkey_carbon.json · katsayılar: IPCC AR5 WGIII Annex III, Tablo A.III.2")
+    s.notes_slide.notes_text_frame.text = (
+        "Karbonu sorarlarsa: hesapladık ve olumlu çıkmadı. EPİAŞ'ın bir yıllık saatlik üretim verisinde akşam puantının "
+        f"ortalama yoğunluğu {N['co2_puant']}, gece 22 ile 24 arası {N['co2_gece']} gram. Yani puanttan geceye kaydırmak "
+        "iklim için nötr, hatta biraz olumsuz. Çünkü akşam puantını büyük ölçüde barajlar karşılıyor. GridPredict'in değeri "
+        "karbon değil, şebeke tepesi ve hat kaybı. Sinyal değiştirilebilir; ama hangi saatin gerçekten temiz olduğunu "
+        "göstermek için lisanssız güneşi de içeren saatlik veri gerekir.")
 
 
 def slide_external(prs, N):
@@ -908,7 +939,7 @@ def appendix_data(prs, N):
          (f"saatlik ortalama kısa tepeleri gizler. En yüksek dakika {N['max_minute_kw']} kW, "
           f"en yüksek saatlik ortalama {N['max_hour_kw']} kW.", {})],
     ], size=14, color=INK, space_after=7)
-    footer(s, 1, label="Ek 1/13")
+    footer(s, 1, label="Ek 1/14")
     s.notes_slide.notes_text_frame.text = (
         f"Veri UCI'den: Paris yakınındaki Sceaux'da tek bir hanenin {N['first_ts']} ile {N['last_ts']} arasındaki "
         f"dakikalık ölçümleri, {N['raw_rows']} satır. Ham veriyi saatlik ortalama güce çevirdik ama bir kural koyduk: "
@@ -981,7 +1012,7 @@ def appendix_method(prs, N):
          f"saat aynı kaldı. {N['test_days']}/{N['test_days']} günde girdiler, gece yarısında kesilmiş geçmişten aynen "
          "yeniden üretildi.", {})]],
         size=12, name="Sızıntı testi")
-    footer(s, 2, label="Ek 2/13")
+    footer(s, 2, label="Ek 2/14")
     s.notes_slide.notes_text_frame.text = (
         "Tahmini gerçek hayattaki gibi kurduk: hedef günün 24 saatini gece 00.00'da, tek seferde tahmin ediyoruz. "
         "Bu yüzden modelin gördüğü en yeni bilgi dünün aynı saati. Örneğin Salı akşam 7'yi tahmin ederken Pazartesi "
@@ -1015,7 +1046,7 @@ def appendix_forecast(prs, N):
           f"bandı. Testte gerçekleşen kapsama %{N['interval_cov']}; biçimsel bir garanti taşımaz.", {})],
         [("Hata ", {"bold": True}), ("en çok akşam saatlerinde büyüyor; tepe saatleri en zor kısım.", {})],
     ], size=13, space_after=6)
-    footer(s, 3, label="Ek 3/13")
+    footer(s, 3, label="Ek 3/14")
     s.notes_slide.notes_text_frame.text = (
         "Beş yöntemin hepsi aynı 4.904 saatte değerlendirildi. Random Forest ve son 7 günün medyanı pratikte aynı. "
         "Güven aralıkları günler eşleştirilerek hesaplandı. Mavi bant bir garanti değil; yüzde 80 kapsamayı hedefleyen "
@@ -1042,7 +1073,7 @@ def appendix_robustness(prs, N):
         [("Sonuç: ", {"bold": True}),
          ("Tahmin kazancı da planlama boşluğu da tek bir test dönemine bağlı görünmüyor.", {})],
     ], size=14, space_after=10)
-    footer(s, 4, label="Ek 4/13")
+    footer(s, 4, label="Ek 4/14")
     s.notes_slide.notes_text_frame.text = (
         "'Belki test dönemi şanslıydı' denebilir. Bunu yanıtlamak için 2008'den itibaren her çeyrekte modeli "
         f"o ana kadarki veriyle yeniden eğittik. Random Forest {N['wf_folds']} çeyreğin {N['wf_rf_wins_pd']}'inde dünün "
@@ -1084,7 +1115,7 @@ def appendix_attempts(prs, N):
          (f"Medyanı hedefleyen gradyan artırma testte MAE {N['hgb_mae']} kW verdi (RF {N['mae_random_forest']}). "
           "Önceden seçilmediği için ana sonuç değil; sonraki sürüm için aday.", {})],
     ], size=13, color=INK_2)
-    footer(s, 5, label="Ek 5/13")
+    footer(s, 5, label="Ek 5/14")
     s.notes_slide.notes_text_frame.text = (
         "Planlamanın neden işe yaramadığını anladıktan sonra üç düzeltme denedik: eşikli kural, hata senaryoları ve "
         "üst kantil tahmin. Hiçbiri öğleden sonra penceresinde anlamlı kazanç sağlamadı. Pencere akşama kaydığında "
@@ -1105,7 +1136,7 @@ def appendix_checks(prs, N):
     text(s, 0.6, 6.32, 12.13, 0.4, [[("Komut: ", {"bold": True}),
                                     (".venv/bin/python -m gridpredict verify · ayrıca otomatik birim ve demo testleri; "
                                      "temiz kurulumda metrikler birebir aynı", {})]], size=13, color=INK_2)
-    footer(s, 6, label="Ek 6/13")
+    footer(s, 6, label="Ek 6/14")
     s.notes_slide.notes_text_frame.text = (
         "Bu kontroller her çalıştırmada gerçek veri üzerinde tekrar ediliyor. En önemlisi bozma testi: test gününün ve "
         "sonrasının ölçümlerini rastgele sayılarla değiştirdik, 20 günün hiçbirinde tahmin ya da önerilen saat değişmedi.")
@@ -1170,7 +1201,8 @@ def build_deck() -> None:
                   appendix_checks, appendix_flexibility, appendix_grid, appendix_tariff):
         build(extra, N)
     appendix_sensitivity(extra, N)
-    for n, build in ((11, slide_interaction), (12, slide_forecast), (13, slide_external)):
+    appendix_carbon(extra, N)
+    for n, build in ((12, slide_interaction), (13, slide_forecast), (14, slide_external)):
         build(extra, N)
-        to_appendix(extra.slides[-1], n, 13)
+        to_appendix(extra.slides[-1], n, 14)
     _save(extra, "GridPredict_ek_slaytlar.pptx")
