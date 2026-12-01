@@ -716,6 +716,6 @@ with tab_own:
 st.divider()
 st.caption("Veri: Hebrail, G. & Berard, A. (2006). Individual Household Electric Power Consumption. UCI Machine "
            "Learning Repository, https://doi.org/10.24432/C58K54 (CC BY 4.0). "
-           "Cihaz planı bir simülasyondur: hanede fiziksel bir değişiklik ölçülmedi; enerji tasarrufu, karbon "
-           "azaltımı veya fatura düşüşü iddia edilmez. Günlük tepe ve örnek yoğun pencere dışına "
-           "kaydırılan cihaz enerjisi simüle edilir.")
+           "Cihaz planı bir simülasyondur: hanede fiziksel bir değişiklik ölçülmedi; enerji tasarrufu ve karbon "
+           "azaltımı iddia edilmez. Fatura için yalnızca EPDK tarifesiyle örnek hesap verilir (ölçülmüş tasarruf "
+           "değil). Günlük tepe ve puant dışına kaydırılan cihaz enerjisi simüle edilir.")

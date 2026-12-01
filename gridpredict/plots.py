@@ -719,6 +719,7 @@ def demo_evening(name="demo_evening.png", figsize=(12, 4.2)):
         ax.yaxis.set_major_formatter(COMMA2)
         ax.legend(loc="upper left", fontsize=8.5)
     axes[0].set_ylabel("Ortalama güç (kW)")
+    axes[1].tick_params(labelleft=True)
     fig.tight_layout()
     _save(fig, name)
 

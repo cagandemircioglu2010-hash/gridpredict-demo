@@ -450,7 +450,7 @@ def phone(s, x, y, N):
     card_text(s, x + 1.52, y + 3.05, 1.22, 0.42, [[("Kendi saatim", {"bold": True, "color": INK})]], fill="D5DCE6",
               size=11, pad=0.08, name="Ret", anchor=MSO_ANCHOR.MIDDLE)
     card_text(s, x + 0.26, y + 3.62, 2.48, 1.48, [
-        [("Ertesi gün", {"bold": True, "size": 11, "color": INK_2})],
+        [("Komşu ev · aynı akşam", {"bold": True, "size": 11, "color": INK_2})],
         [("Bugün her zamanki saatiniz (18.00) uygun.", {"size": 12, "bold": True})],
         [("Kaydırmak evinizin tepesini artırabilir.", {"size": 10.5, "color": INK_2})],
     ], fill=WHITE, size=11, pad=0.14, name="Bildirim 2", space_after=2)
@@ -474,8 +474,8 @@ def pitch_title(prs, N):
                                           f"(EPİAŞ, {N['tr_n']} ay)"),
              (f"−%{N['lcl_pct_timer']}", f"100 evlik gruplarda günlük tepe, sabit 22.00 zamanlayıcısına göre "
                                          f"(Londra, {N['lcl_homes']} gerçek ev)"),
-             (f"{N['lcl_shift_ratio']} kat", "rastgele saat dağıtımına göre puanttan daha çok enerji kaydırır "
-                                             "(aynı evler)")]
+             (f"~{N['lcl_per1000_kwh']} kWh", "1.000 evde her gün puanttan geceye kayan yük (Londra verisiyle "
+                                              "simülasyon)")]
     w = (12.13 - 2 * 0.25) / 3
     for i, (big, small) in enumerate(cards):
         x = 0.6 + i * (w + 0.25)
@@ -542,13 +542,14 @@ def pitch_product(prs, N):
 def pitch_demo(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     title(s, "Demo: aynı ev, iki akşam", size=30)
-    text(s, 0.6, 1.18, 12.13, 0.4, "Fransa'da gerçek bir hane · makine 1 kW × 2 saat, her zamanki başlangıç 18.00, "
-         "18.00–24.00 arasında bitmeli · günler kurala göre seçildi (her türün ilk test günü)", size=13, color=INK_2)
+    text(s, 0.6, 1.18, 12.13, 0.4, "Fransa'da gerçek bir hane · makine 1 kW × 2 saat, her zamanki başlangıç 18.00 · "
+         "günler kurala göre seçildi (her türün ilk test günü) · tahmin: Random Forest (7 günlük medyan aynı isabette)",
+         size=13, color=INK_2)
     picture(s, FIG / "demo_evening.png", 0.6, 1.65, 12.13, 4.25, name="Demo grafiği")
     card_text(s, 0.6, 6.05, 12.13, 0.82, [
         [("Canlı dene: ", {"bold": True, "color": BLUE}),
          (f"{DEMO_URL} · kurulum gerektirmeyen çevrimdışı demo: GridPredict_Demo.html · “Siz olsanız?” deyip saati "
-          "kendiniz seçin, sonra gerçeği açın.", {})],
+          "kendiniz seçin, sonra gerçek ölçümleri gösterin.", {})],
     ], fill=BLUE_TINT, size=13.5, name="Canlı demo", anchor=MSO_ANCHOR.MIDDLE)
     footer(s, 4)
     s.notes_slide.notes_text_frame.text = (
@@ -570,8 +571,9 @@ def pitch_evidence(prs, N):
                               f"daha düşük tutar ama puanttan {N['lcl_shift_ratio']} kat az enerji kaydırır."),
         (CARD, "Almanya · 6 ev", f"Kural ayarlanmadan: tahmin 6/6 evde dünün aynı saatinden daha isabetli; "
                                  f"{N['ext_days']} hane-günü."),
-        (AMBER_TINT, "Fransa · tahmin", f"Saatlik hata %{N['mae_reduction_pct']} daha az; saati değiştirmek "
-                                        f"{N['test_days']} günün yalnızca {iyelik_de(N['opp_days'])} değerdi: seçici olmak şart."),
+        (AMBER_TINT, "Fransa · tek hane", f"Saatlik hata %{N['mae_reduction_pct']} daha az; akşam senaryosunda ev "
+                                          f"tepesi {N['test_days']} günün {iyelik_de(N['flex_flexibility_days_worsened'])} yükseldi "
+                                          f"(sabit 22.00: {N['flex_timer_days_worsened']})."),
     ]
     widths = [5.2, 3.3, 3.19]
     x = 0.6
@@ -594,7 +596,7 @@ def pitch_business(prs, N):
     title(s, "Enerjisa için: 1.000 evde ne değişir, pilot ne ister?", dark=True, size=30)
     stats = [(f"~{N['lcl_per1000_kw']} kW", "daha düşük günlük tepe, sabit 22.00'ye göre (10 adet 100 evlik grup)"),
              (f"~{N['lcl_per1000_kwh']} kWh/gün", "puanttan geceye kayan cihaz enerjisi"),
-             (f"~{N['lcl_per1000_tl']} TL/gün", "çok zamanlı tarifedeki hanelerin faturasında (örnek hesap)")]
+             (f"~{N['lcl_per1000_tl']} TL/gün", "daha düşük fatura, yalnızca haneler çok zamanlı tarifedeyse (örnek hesap)")]
     for i, (big, small) in enumerate(stats):
         y = 1.4 + i * 1.32
         card(s, 0.6, y, 5.6, 1.18, fill=NAVY_2, name=f"Değer {i + 1}")
@@ -788,7 +790,7 @@ def slide_turkey_pilot(prs, N):
     card_text(s, xr, 4.45, wr, 2.45, [
         [("Bugün hazır", {"bold": True, "size": 15, "color": AMBER})],
         "Türkçe demo + çevrimdışı HTML sürümü",
-        "2 dakika 39 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
+        "2 dakika 3 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
         "“Kendi verinle dene”: saatlik sayaç CSV'si yalnızca bilgisayarda işlenir",
         [("Örnek hesap: ", {"bold": True, "color": AMBER}),
          (f"çok zamanlı tarifede puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz (EPDK, 4 Nisan 2026, vergiler "

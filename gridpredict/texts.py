@@ -41,11 +41,11 @@ def portal_text(N) -> str:
 **Kanıt.**
 - **Londra, {N['lcl_homes']} gerçek ev:** Akıllı sayaç verisini 100 evlik {N['lcl_feeders']} gruba ayırdık ({N['lcl_feeder_days']} grup-günü; protokol çalıştırılmadan önce yazıldı, kural hiç ayarlanmadı). Sabit 22.00 zamanlayıcısında grubun günlük tepesi ortalama {N['lcl_peak_timer']} kW; GridPredict ile {N['lcl_peak_flexibility']} kW (%{N['lcl_pct_timer']} daha düşük, grup-günlerinin hepsinde). Dürüst not: saatleri tamamen rastgele dağıtmak tepeyi {N['lcl_gap_random_all']} kW daha düşük tutuyor, ama puanttan {N['lcl_shift_ratio']} kat daha az enerji kaydırıyor. İkisini birleştiren koordineli dağıtım pilotun sonraki adımı.
 - **Almanya, 6 ev:** Aynı tahmin ve kural, hiç ayarlanmadan {N['ext_days']} hane-gününde denendi; tahmin 6 evin hepsinde dünün aynı saatinden daha isabetliydi.
-- **Fransa, bir hane (2006–2010):** Tahmin, dünün aynı saatine göre %{N['mae_reduction_pct']} daha az hata yaptı. Saati değiştirmek {N['test_days']} günün yalnızca {iyelik_de(N['opp_days'])} değerdi: bu yüzden ürün seçici.
+- **Fransa, bir hane (2006–2010):** Tahmin, dünün aynı saatine göre %{N['mae_reduction_pct']} daha az hata yaptı. Gündüz senaryosunda saati değiştirmek {N['test_days']} günün yalnızca {iyelik_de(N['opp_days'])} değerdi: ürünün seçici olması bu yüzden.
 
 **Enerjisa için değer (örnek hesap).** 1.000 evde, herkes öneriyi kabul ederse ve makine haftada ~4 gün çalışırsa: sabit zamanlayıcıya göre yaklaşık {N['lcl_per1000_kw']} kW daha düşük günlük tepe (10 adet 100 evlik grup) ve günde ~{N['lcl_per1000_kwh']} kWh puanttan geceye kayan yük. Çok zamanlı tarifedeki haneler için puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz (EPDK, 4 Nisan 2026, vergiler hariç). Günde 8 kWh'e kadar tüketen hanede tek zamanlı fiyat ({N['tl_single_low']} TL) gece fiyatından bile düşük; bu yüzden asıl değer dağıtım şirketi tarafında.
 
-**Demo.** Kurulum gerektirmeyen çevrimdışı HTML demo ve Türkçe Streamlit uygulaması: bir gün seçin, "Siz olsanız?" deyip saati kendiniz belirleyin, sonra gerçeği açın. "Kendi verinle dene" sekmesi saatlik sayaç dosyasıyla yalnızca bilgisayarda yarının tavsiyesini üretir. 2 dakika 39 saniyelik seslendirilmiş tanıtım filmi ayrıca var.
+**Demo.** Çevrim içi: https://gridpredict.streamlit.app · kurulum gerektirmeyen çevrimdışı HTML demo ve Türkçe Streamlit uygulaması: bir gün seçin, "Siz olsanız?" deyip saati kendiniz belirleyin, sonra gerçek ölçümleri gösterin. "Kendi verinle dene" sekmesi saatlik sayaç dosyasıyla yalnızca bilgisayarda yarının tavsiyesini üretir. 2 dakika 3 saniyelik seslendirilmiş tanıtım filmi ayrıca var.
 
 **Sınırlar.** Tüm sonuçlar kaydedilmiş gerçek ölçümler üzerinde simülasyondur; makine her planda aynı enerjiyi tüketir, enerji tasarrufu yoktur. TL rakamları örnek hesaptır; hiçbir fatura gözlenmedi. Karbon etkisi hesaplanmadı (saatlik üretim karışımı gerekir). Türkiye'de hane verisi ve kullanıcı geri bildirimi henüz yok; pilot bunun için.
 
@@ -55,14 +55,14 @@ def portal_text(N) -> str:
 
 ## Kısa sürüm (karakter sınırı varsa)
 
-Türkiye'de akşam puantı her ay gece saatlerinden ortalama {N['tr_puant_gap']} GW daha yüklü; çok zamanlı tarife ise herkesi aynı saate, 22.00'ye itiyor ve yeni bir tepe yaratıyor. GridPredict her gece evin yarınını tahmin edip her haneye kendi saatini söyler; kaydırmak evin tepesini artırıyorsa rutine dokunmaz. Londra'daki {N['lcl_homes']} gerçek evde, 100 evlik grupların günlük tepesi sabit 22.00 zamanlayıcısına göre %{N['lcl_pct_timer']} daha düşük kaldı. Sonuçlar simülasyondur; ölçülmüş tasarruf değil. Sıradaki adım: Türkiye'de 20 hanelik, başarı ölçütleri önceden yazılmış bir pilot.
+Türkiye'de akşam puantı her ay 22.00–24.00'ten ortalama {N['tr_puant_gap']} GW daha yüklü; çok zamanlı tarife ise herkesi aynı saate, 22.00'ye itiyor ve yeni bir tepe yaratıyor. GridPredict her gece evin yarınını tahmin edip her haneye kendi saatini söyler; kaydırmak evin tepesini artırıyorsa rutine dokunmaz. Londra'daki {N['lcl_homes']} gerçek evde, 100 evlik grupların günlük tepesi sabit 22.00 zamanlayıcısına göre %{N['lcl_pct_timer']} daha düşük kaldı. Sonuçlar simülasyondur; ölçülmüş tasarruf değil. Sıradaki adım: Türkiye'de 20 hanelik, başarı ölçütleri önceden yazılmış bir pilot.
 """
 
 
 def script_text(N) -> str:
     return f"""# Demo konuşma metni
 
-Hazırlık: çevrimdışı demo `submission/GridPredict_Demo.html` tarayıcıda açık (ya da çevrim içi Streamlit uygulaması). Seslendirilmiş 2 dakika 39 saniyelik tanıtım filmi ayrıca teslim edilir (`GridPredict_Tanitim.mp4`, altyazı `GridPredict_Tanitim.tr.srt`).
+Hazırlık: çevrimdışı demo `submission/GridPredict_Demo.html` tarayıcıda açık (ya da çevrim içi uygulama https://gridpredict.streamlit.app). Seslendirilmiş 2 dakika 3 saniyelik tanıtım filmi ayrıca teslim edilir (`GridPredict_Tanitim.mp4`, altyazı `GridPredict_Tanitim.tr.srt`).
 
 ## 90 saniyelik canlı anlatım (sunum slaytlarıyla)
 
@@ -70,7 +70,7 @@ Hazırlık: çevrimdışı demo `submission/GridPredict_Demo.html` tarayıcıda 
 "Türkiye'de akşam 17.00 ile 22.00 arası, her ay gece saatlerinden ortalama {N['tr_puant_gap']} gigavat daha yüklü. Çok zamanlı tarife bu yüzden herkese aynı şeyi söylüyor: 22.00'yi bekle. Peki herkes aynı anda başlatırsa ne olur? Yeni bir tepe."
 
 **[0:15–0:35] Çözüm (slayt 3)**
-"GridPredict her gece evin yarınını tahmin ediyor ve her haneye kendi saatini söylüyor: 'Makineni 22.00'de başlat' ya da 'Bugün her zamanki saatin uygun'. Kaydırmak evin kendi tepesini artırıyorsa öneri yok; son karar her zaman hanenin."
+"GridPredict her gece evin yarınını tahmin ediyor ve her haneye kendi saatini söylüyor: 'Makinenizi 22.00'de başlatın' ya da 'Bugün her zamanki saatiniz uygun'. Kaydırmak evin kendi tepesini artırıyorsa öneri yok; son karar her zaman hanenin."
 
 **[0:35–0:55] Demo (slayt 4)**
 "Aynı ev, iki akşam. Birinci gün makine 22.00'ye gidiyor: puanttan iki kilovatsaat çıkıyor, evin tepesi değişmiyor. İkinci gün 22.00 evin tepesini yükseltecekti; uygulama rutine dokunmuyor."
@@ -89,11 +89,11 @@ Hazırlık: çevrimdışı demo `submission/GridPredict_Demo.html` tarayıcıda 
 |---|---|---|
 | 0:00–0:10 | Sayfa açık: "Siz olsanız makineyi ne zaman çalıştırırdınız?" | "Bu Fransa'da gerçek bir hane. Makine her akşam 18.00'de çalışıyor; puant 17.00–22.00." |
 | 0:10–0:25 | Test günü: **14.04.2010** | "Gece yarısı tahmini: öneri 22.00. Puant dışı ve evin tahmini tepesi yükselmiyor." |
-| 0:25–0:40 | "Sizin tercihiniz" → **18.00**, sonra **Gerçek ölçümleri göster** | "Siz rutininizde kaldınız. Gerçeği açıyorum: 22.00'de evin tepesi değişmedi, iki kilovatsaat puanttan çıktı." |
+| 0:25–0:40 | "Sizin tercihiniz" → **18.00**, sonra **Gerçek ölçümleri göster** | "Siz rutininizde kaldınız. Gerçek ölçümleri gösteriyorum: 22.00'de evin tepesi değişmedi, iki kilovatsaat puanttan çıktı." |
 | 0:40–0:55 | Test günü: **17.06.2010** | "Bugün öneri her zamanki saat: 22.00 tahmini tepeyi yükseltecekti. Uygulama seçici." |
-| 0:55–1:00 | Aşağı kaydır: "Pilot ölçeğinde ne kayar?" | "Bin hanede, yüzde otuz kabulle günde {N['sc30_kwh']} kilovatsaat puanttan çıkar." |
+| 0:55–1:00 | Aşağı kaydır: "Pilot ölçeğinde ne kayar?" | "Bin hanede, herkes kabul ederse, günde yaklaşık {N['lcl_per1000_kwh']} kilovatsaat puanttan çıkar (Londra testi)." |
 
-Yedek: Streamlit uygulamasında **Şebeke esnekliği** sekmesi, **Kendi verinle dene** → "Sentetik biçim örneğiyle dene".
+Yedek: Streamlit uygulamasında **Akşam puantı (ana senaryo)** sekmesi, **Kendi verinle dene** → "Sentetik biçim örneğiyle dene".
 
 ---
 
@@ -106,7 +106,7 @@ Bu hanede, hayır. Random Forest dünün aynı saatine göre hatayı yaklaşık 
 Tahmini gece 00.00'da veriyoruz; her girdi en az 24 saat geride ve kaydırmalar satır sayısıyla değil saatle yapılıyor. Veriyi günlere göre kronolojik böldük, modeli testte hiç güncellemedik. Kanıt: test gününün ve sonrasının ölçümlerini rastgele değerlerle değiştirdik, hiçbir tahmin ya da tavsiye değişmedi; demonun gece yarısı ekranı ve indirilen CSV de değişmiyor. Gerçek veride {N['checks_passed']} kontrolün hepsi geçti.
 
 **3. Bu elektrik ya da para tasarrufu sağlıyor mu?**
-Enerji tasarrufu yok: makine her planda aynı 2 kWh'i tüketiyor, değişen yalnızca saati. Fatura için örnek hesap: EPDK'nın 4 Nisan 2026 tarifesinde çok zamanlı mesken için puant {N['tl_puant']}, gece {N['tl_gece']} TL/kWh (vergiler hariç); puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz. Almanya simülasyonunda bu, hane-günü başına yaklaşık {N['tl_de_flex']} TL eder. Tek zamanlı tarifedeki hanede fark yok; günde 8 kWh'e kadar tek zamanlı fiyat ({N['tl_single_low']} TL) gece fiyatından bile düşük. Hiçbir faturayı gözlemedik. Asıl değer dağıtım şirketi tarafında: puant yükü ve evlerin toplam tepesi. Karbon etkisi saatlik üretim karışımına bağlı; onu pilotta ölçmek istiyoruz.
+Enerji tasarrufu yok: makine her planda aynı 2 kWh'i tüketiyor, değişen yalnızca saati. Fatura için örnek hesap: EPDK'nın 4 Nisan 2026 tarifesinde çok zamanlı mesken için puant {N['tl_puant']}, gece {N['tl_gece']} TL/kWh (vergiler hariç); puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz. Almanya simülasyonunda bu, hane-günü başına yaklaşık {N['tl_de_flex']} TL eder. Tek zamanlı tarifedeki hanede fark yok; günde 8 kWh'e kadar tek zamanlı fiyat ({N['tl_single_low']} TL) gece fiyatından bile düşük. Hiçbir faturayı gözlemedik. Asıl değer dağıtım şirketi tarafında: puant yükü ve evlerin toplam tepesi. Karbon etkisi puant ile gece saatleri arasındaki saatlik üretim karışımı farkına bağlı; bunu EPİAŞ'ın saatlik üretim verisiyle hesaplamak gerekiyor (veri giriş istediği için bu başvuruda yapılmadı); 20 hanelik bir pilot karbonu ölçemez.
 
 **4. Neden basit bir zamanlayıcı yetmiyor?**
 Sabit bir 22.00 zamanlayıcısı daha çok enerji kaydırır, ama herkes aynı zamanlayıcıyı kullanırsa yük 22.00'de toplanır ve yeni bir tepe oluşur. Londra'daki 100 evlik gruplarda günlük tepe zamanlayıcıyla ortalama {N['lcl_peak_timer']} kW, GridPredict ile {N['lcl_peak_flexibility']} kW. Saatleri rastgele dağıtmak tepeyi {N['lcl_peak_random_all']} kW'a indirir ama puanttan çok daha az yük kaydırır ({N['lcl_shift_random_all']} kWh'e karşı {N['lcl_shift_flexibility']} kWh). En iyisi muhtemelen ikisinin birleşimi: tahmine göre güvenli saatler arasında evleri dağıtmak; bunu pilotta deneyeceğiz.

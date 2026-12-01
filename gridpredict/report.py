@@ -16,7 +16,7 @@ from .textfmt import saat_e, tr_date, tr_num
 
 
 def tr_int(n: int) -> str:
-    return f"{int(n):,}".replace(",", ".")
+    return f"{int(round(n)):,}".replace(",", ".")
 
 
 def tr_dmy(day: str) -> str:
@@ -331,7 +331,7 @@ def numbers() -> Numbers:
         N.add("lcl_eligible", tr_int(lc["eligible_households"]), src, "eligible_households")
         for p in ("usual", "timer", "random_all", "random_late", "flexibility"):
             N.add(f"lcl_peak_{p}", tr_num(pl[p]["mean_feeder_peak_kw"], 1), src, f"plans.{p}.mean_feeder_peak_kw")
-            N.add(f"lcl_shift_{p}", tr_int(pl[p]["mean_shifted_kwh_per_feeder_day"]), src,
+            N.add(f"lcl_shift_{p}", tr_int(round(pl[p]["mean_shifted_kwh_per_feeder_day"])), src,
                   f"plans.{p}.mean_shifted_kwh_per_feeder_day")
         for o in ("usual", "timer", "random_all"):
             c = cmp_[o]
@@ -349,14 +349,14 @@ def numbers() -> Numbers:
         N.add("lcl_shift_ratio", tr_num(pl["flexibility"]["mean_shifted_kwh_per_feeder_day"]
                                         / pl["random_all"]["mean_shifted_kwh_per_feeder_day"], 1), src,
               "flexibility / random_all shifted kWh")
-        N.add("lcl_per1000_kw", tr_int(10 * cmp_["timer"]["mean_kw"]), src, "10 x feeder gap vs timer (1,000 homes)")
-        N.add("lcl_per1000_kwh", tr_int(10 * pl["flexibility"]["mean_shifted_kwh_per_feeder_day"]), src,
+        N.add("lcl_per1000_kw", tr_int(round(10 * cmp_["timer"]["mean_kw"])), src, "10 x feeder gap vs timer (1,000 homes)")
+        N.add("lcl_per1000_kwh", tr_int(round(10 * pl["flexibility"]["mean_shifted_kwh_per_feeder_day"])), src,
               "10 x flexibility shifted kWh per feeder-day (1,000 homes)")
     tariff_path = config.OUTPUT_DIR / "tariff_illustration.json"
     if tariff_path.exists() and lcl_path.exists():
         diff = json.loads(tariff_path.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]
         lc2 = json.loads(lcl_path.read_text(encoding="utf-8"))
-        N.add("lcl_per1000_tl", tr_int(10 * lc2["plans"]["flexibility"]["mean_shifted_kwh_per_feeder_day"] * diff),
+        N.add("lcl_per1000_tl", tr_int(round(10 * lc2["plans"]["flexibility"]["mean_shifted_kwh_per_feeder_day"] * diff)),
               "feeder_lcl.json + tariff_illustration.json", "10 x shifted kWh per feeder-day x (puant - gece)")
     if tariff_path.exists():
         tf = json.loads(tariff_path.read_text(encoding="utf-8"))
