@@ -144,7 +144,7 @@ with st.sidebar.expander("Cihaz ve alışkanlık", expanded=False):
         scenario = ApplianceScenario(power_kw=power, duration_h=duration, window_start=window[0],
                                      window_end=window[1], fixed_start=fixed)
 is_default = scenario == config.DEFAULT_SCENARIO
-st.sidebar.caption("İpucu: Pencereyi 18–24 yapın; her zamanki saat 18.00 olur. Bu, sunumdaki keşif amaçlı akşam "
+st.sidebar.caption("İpucu: Pencereyi 18–24 yapın; her zamanki saat 18.00 olur. Bu, sunumdaki akşam puantı "
                    "senaryosudur.")
 
 # ------------------------------------------------------------------ header
@@ -201,10 +201,12 @@ with tab_grid:
                     "**1.000 ev**, 100 evlik 10 grup, her grup yaklaşık bir yıl. Her evde 1 kW × 2 saatlik bir çamaşır "
                     "makinesi haftada ~4 gün çalışıyor; puant **17.00–22.00**. Aşağıda grubun ortalama akşam yükü.")
         g1, g2 = st.columns(2)
-        varied = g1.radio("Evlerin her zamanki saati", [False, True], key="grid_habit", horizontal=True,
-                          format_func=lambda v: "Farklı (18.00–21.00)" if v else "Hepsi 18.00 (ana test)")
+        habit = g1.radio("Evlerin her zamanki saati", ["varied", "same"], key="grid_habit", horizontal=True,
+                         format_func=lambda v: {"varied": "Farklı (18.00–21.00)",
+                                                "same": "Hepsi 18.00 (önceden yazılmış test)"}[v])
+        varied = habit == "varied"
         options = [30, 50, 100] if varied else [10, 30, 50, 100]
-        accept = g2.select_slider("Katılım oranı (öneriyi kullanan evler)", options=options, value=100, key="grid_accept",
+        accept = g2.select_slider("Katılım oranı (öneriyi kullanan evler)", options=options, value=50, key="grid_accept",
                                   format_func=lambda a: f"%{a}")
         name = GRID_VARIANTS[(varied, accept)]
         res = SV[name]["plans"]
@@ -232,10 +234,11 @@ with tab_grid:
         st.altair_chart((band + lines).properties(height=330), width="stretch")
         st.caption("Sarı bant: puant (17.00–22.00). Eğri, grubun bütün günlerinin ortalamasıdır; üstteki tepe değerleri "
                    "ise her günün kendi tepesinin ortalaması.")
+        table_plans = {**GRID_PLANS, "even_stagger": "Eşit dağıtım (tahminsiz)"}
         rows = [{"Seçenek": label, "Grubun günlük tepesi (kW)": res[k]["mean_group_peak_kw"],
                  "Bugüne göre (kW)": res[k]["mean_group_peak_kw"] - today,
                  "Puanttan kayan (kWh/gün)": res[k]["mean_shifted_kwh_per_group_day"],
-                 "Kayıp göstergesi (%)": 100 * res[k]["loss_proxy_vs_usual"]} for k, label in GRID_PLANS.items()]
+                 "Kayıp göstergesi (%)": 100 * res[k]["loss_proxy_vs_usual"]} for k, label in table_plans.items()]
         table = pd.DataFrame(rows)
         table["Grubun günlük tepesi (kW)"] = [tr_num(v, 1) for v in table["Grubun günlük tepesi (kW)"]]
         table["Bugüne göre (kW)"] = [tr_num(v, 1, signed=True) for v in table["Bugüne göre (kW)"]]
@@ -244,8 +247,11 @@ with tab_grid:
         st.dataframe(table, hide_index=True)
         co = res["coordinated"]
         kwh = 10 * co["mean_shifted_kwh_per_group_day"]
-        st.info(f"**1.000 evde (10 grup):** GridPredict ile akşam tepesi bugüne göre "
-                   f"{tr_num(10 * (today - co['mean_group_peak_kw']), 0)} kW düşük; günde ~{tr_num(kwh, 0)} kWh "
+        cb = SV[name]["combined_1000"]["plans"]
+        st.info(f"**1.000 evin toplam yükü:** GridPredict ile akşam tepesi bugüne göre "
+                   f"{tr_num(cb['coordinated']['mean_drop_vs_usual_kw'], 0)} kW düşük "
+                   f"({tr_num(cb['usual']['mean_peak_kw'], 0)} → {tr_num(cb['coordinated']['mean_peak_kw'], 0)} kW; "
+                   f"herkes 22.00'de: {tr_num(cb['timer']['mean_peak_kw'], 0)} kW); günde ~{tr_num(kwh, 0)} kWh "
                    f"puanttan kayar (çok zamanlı tarifede ~{tr_num(kwh * TL_DIFF, 0)} TL/gün, EPDK 4 Nisan 2026, "
                    "vergiler hariç; örnek hesap).")
         if res["timer"]["mean_group_peak_kw"] < co["mean_group_peak_kw"]:
@@ -481,7 +487,8 @@ with tab_flex:
               f"Sabit saat: {b['days_worsened']} gün", delta_color="off", delta_arrow="off")
     st.caption("Ölçülen fark, kaydedilmiş hane yükü üzerinde cihaz eklenerek simüle edildi. Öneri ev tepesinin "
                "gerçekten yükselmeyeceğini garanti etmez. Her iki planın enerji tüketimi aynı; bu analiz "
-               "karbon, fatura veya gerçek şebeke tepesindeki değişimi ölçmez. Akşam aralığı örnek amaçlıdır.")
+               "karbon, fatura veya gerçek şebeke tepesindeki değişimi ölçmez. Puant, EPDK çok zamanlı tarifesinin 17.00–22.00 "
+               "dönemidir.")
 
 # ================================================================== tab 2: whole test period
 with tab_period:
@@ -773,8 +780,19 @@ with tab_own:
                 st.error(scenario_error)
             else:
                 adv = own_data.advice_for(series, own_day, scenario)
-                (st.info if adv["fallback"] else st.success)("**Doğrulanmamış tahmin, yüklenen hane için:** "
-                                                             + adv["advice_text"])
+                if adv["complete"]:
+                    ev = flexibility.plans(adv["forecast_kw"])["flexibility"]
+                    ev_text = ("Akşam puantı (ana senaryo, makine 18.00–24.00, her zamanki saat 18.00): bugün her zamanki "
+                               "saatiniz uygun; kaydırmak evin tahmini en yüksek saatlik tüketimini artırıyor."
+                               if ev["start"] == 18 else
+                               f"Akşam puantı (ana senaryo, makine 18.00–24.00, her zamanki saat 18.00): makineyi "
+                               f"{saat_de(ev['start'])} başlatın; puanttan {tr_num(ev['shifted_kwh'], 0)} kWh çıkar, evin "
+                               "tahmini en yüksek saatlik tüketimi artmaz.")
+                    st.success("**Doğrulanmamış tahmin, yüklenen hane için:** " + ev_text)
+                    st.info("Kenar çubuğundaki cihaz senaryosu için (varsayılan: gündüz, 10.00–18.00): "
+                            + adv["advice_text"])
+                else:
+                    st.info("**Doğrulanmamış tahmin, yüklenen hane için:** " + adv["advice_text"])
                 if adv["fallback_reason"]:
                     st.warning(adv["fallback_reason"])
                 st.caption("Bu tahminin bu hane için doğruluğu ölçülmedi. Yöntem Fransa'daki hanede geliştirildi ve "
@@ -793,14 +811,8 @@ with tab_own:
                     tooltip=[alt.Tooltip("t:T", format="%d.%m.%Y %H.%M", title="Saat"),
                              alt.Tooltip("kW:Q", format=".3f"), "Seri:N"])
                 st.altair_chart(own_chart.properties(height=280), width="stretch")
-                if adv["complete"]:
-                    with st.expander("Yoğun saatlerden yük kaydırma örneği"):
-                        fplan = flexibility.plans(adv["forecast_kw"])["flexibility"]
-                        st.info("Sabit örnek senaryo: 1 kW × 2 saat, 18.00–24.00 çalışma izni; "
-                                "puant 17.00–22.00. "
-                                f"Önerilen {hhmm(fplan['start'])}; pencere dışına "
-                                f"{tr_num(fplan['shifted_kwh'], 1)} kWh taşınır (doğrulanmamış tahmin).")
                 if adv["forecast_peaks_by_start"]:
+                    st.caption("Kenar çubuğundaki cihaz senaryosu için başlangıç saatine göre tahmini günlük tepe:")
                     st.dataframe(tr_table(pd.DataFrame({
                         "Başlangıç": [hhmm(x) for x in adv["forecast_peaks_by_start"]],
                         "Tahmini günlük tepe (kW)": list(adv["forecast_peaks_by_start"].values()),

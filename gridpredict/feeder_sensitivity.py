@@ -16,6 +16,11 @@ Each variant changes one assumption of the main test and reports the same plans:
 * ``varied_accept_30`` / ``varied_accept_50``: varied usual starts and 30 % / 50 % participation together.
 * ``small_cycle``: a 1 kWh cycle (0.5 kW x 2 h, a typical washing-machine cycle) instead of 2 kWh.
 
+Every variant also reports a forecast-free baseline, ``even_stagger``: participating homes that run the appliance are
+spread evenly over the starts 18-22 by home number, rotated by one slot each day (no forecast, no safety check).
+Besides the 100-home group peaks, each variant reports the true peak of all 1,000 homes added together
+(``combined_1000``), on the days when all ten groups are complete.
+
 Data, homes, forecasts, usage draws (seed 7), random starts (seed 11), greedy order (seed 5) and the bootstrap
 (2,000 resamples, seed 3) are those of ``feeder_coord``.
 
@@ -44,7 +49,7 @@ from .feeder_lcl import (
     to_cube,
 )
 
-PLANS = ("usual", "timer", "random_all", "flexibility", "coordinated")
+PLANS = ("usual", "timer", "random_all", "even_stagger", "flexibility", "coordinated")
 STARTS = tuple(range(18, 23))
 TOL = config.TIE_TOLERANCE_KW
 B0, B1 = flexibility.BUSY_START, flexibility.BUSY_END
@@ -106,6 +111,7 @@ def run_variant(cube, cal, fc, *, intent=True, accept=1.0, varied_usual=False, p
     ok = np.isfinite(cube).all(axis=2) & np.isfinite(fc).all(axis=2)
     rows = []
     prof = {p: np.zeros(24) for p in PLANS}
+    comb, n_groups = {}, {}
     for f in range(N_FEEDERS):
         idx = np.arange(f * HOMES_PER_FEEDER, (f + 1) * HOMES_PER_FEEDER)
         for d in range(7, len(cal)):
@@ -115,6 +121,8 @@ def run_variant(cube, cal, fc, *, intent=True, accept=1.0, varied_usual=False, p
             users = [int(h) for h in members if use[h, d]]
             parts = [int(h) for h in members if part[h]]
             starts = {p: {h: int(usual[h]) for h in users} for p in PLANS}
+            for rank, h in enumerate(h for h in users if part[h]):
+                starts["even_stagger"][h] = STARTS[(rank + d) % len(STARTS)]
             for h in users:
                 if part[h]:
                     starts["timer"][h] = flexibility.TIMER_START
@@ -134,9 +142,11 @@ def run_variant(cube, cal, fc, *, intent=True, accept=1.0, varied_usual=False, p
                     starts["coordinated"][h] = assigned[h]
             actual = cube[members, d, :].sum(axis=0)
             row = {"feeder": f + 1, "date": str(cal[d].date())}
+            n_groups[d] = n_groups.get(d, 0) + 1
             for p in PLANS:
                 total = actual + sum((block(s, power) for s in starts[p].values()), np.zeros(24))
                 prof[p] += total
+                comb.setdefault(d, {q: np.zeros(24) for q in PLANS})[p] += total
                 row[f"{p}_peak_kw"] = float(total.max())
                 row[f"{p}_loss"] = float((total ** 2).sum())
                 row[f"{p}_shifted_kwh"] = float(sum(busy(int(usual[h]), power) - busy(s, power)
@@ -150,13 +160,18 @@ def run_variant(cube, cal, fc, *, intent=True, accept=1.0, varied_usual=False, p
         return float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
 
     comp = {}
-    for other in ("usual", "timer", "random_all", "flexibility"):
+    for other in ("usual", "timer", "random_all", "even_stagger", "flexibility"):
         diff = (days[f"{other}_peak_kw"] - days["coordinated_peak_kw"]).to_numpy()
         lo, hi = ci(diff)
         comp[other] = {"mean_kw": float(diff.mean()), "ci95_low_kw": lo, "ci95_high_kw": hi,
                        "group_days_coordinated_lower": int((diff > 1e-6).sum()),
                        "group_days_coordinated_higher": int((diff < -1e-6).sum())}
     base_loss = days["usual_loss"].mean()
+    full = [d for d, n in n_groups.items() if n == N_FEEDERS]
+    cpk = {p: np.array([comb[d][p].max() for d in full]) for p in PLANS}
+    combined = {"days": len(full), "plans": {p: {"mean_peak_kw": float(cpk[p].mean()),
+                                                 "mean_drop_vs_usual_kw": float((cpk["usual"] - cpk[p]).mean())}
+                                             for p in PLANS}}
     return {
         "settings": {"intent_known": intent, "acceptance": accept, "varied_usual_start": varied_usual,
                      "power_kw": power, "participating_homes": int(part.sum())},
@@ -167,6 +182,7 @@ def run_variant(cube, cal, fc, *, intent=True, accept=1.0, varied_usual=False, p
                       "mean_group_profile_kw": [float(v) for v in prof[p] / len(days)]}
                   for p in PLANS},
         "others_minus_coordinated": comp,
+        "combined_1000": combined,
     }
 
 

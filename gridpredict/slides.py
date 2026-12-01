@@ -270,7 +270,7 @@ def slide_interaction(prs, N):
                   fill=fill, size=13, name=head, space_after=3)
     footer(s, 2, note=f"{N['demo_date']}: test döneminin ilk günü (kurala göre seçildi) · simülasyon · bu senaryo yalnızca "
                       f"evin tepesine bakar; çok zamanlı tarifede 14.00 daha ucuz ({N['tl_cycle_14']} / {N['tl_cycle_16']} TL), "
-                      "puant hedefi slayt 4'te")
+                      "puant hedefi: ana sunum slayt 4 ve Ek 7")
     s.notes_slide.notes_text_frame.text = (
         f"Demo test dönemindeki ilk günle açılıyor: {N['demo_date']}. Solda gece yarısı bildiğimiz tek şey var: tahmin. "
         "Tavsiye net: makineyi her zamanki saatte, 16.00'da çalıştırabilirsiniz, çünkü daha erken başlatmak tahmini "
@@ -471,8 +471,8 @@ def pitch_title(prs, N):
         [("GridPredict her eve, kendi yükünü tahmin ederek ve evleri dağıtarak, ", {"color": WHITE}),
          ("kendi saatini", {"bold": True, "color": AMBER}), (" söyler.", {"color": WHITE})],
     ], size=21, space_after=10)
-    cards = [(f"+{N['tr_puant_gap']} GW", f"Türkiye'de puant (17–22), 22.00–24.00'ten her ay daha yüklü "
-                                          f"(EPİAŞ, {N['tr_n']} ay)"),
+    cards = [(f"+{N['tr_puant_gap']} GW", f"Türkiye'de puant (17–22), 22.00–24.00'ten daha yüklü: {N['tr_n']} ayın "
+                                          "her birinden seçilen bir hafta içi gün (EPİAŞ)"),
              (f"{N['co_peak_coordinated']} kW", f"100 evlik grubun günlük tepesi; rastgele saat {N['co_peak_random_all']}, "
                                                f"herkes 22.00'de {N['co_peak_timer']} (Londra, yeni 1.000 ev, önceden "
                                                "yazılmış test)"),
@@ -502,7 +502,8 @@ def pitch_problem(prs, N):
     text(s, 0.6, 5.9, 6.9, 0.9, f"EPİAŞ günlük raporları, her ay bir hafta içi gün ({N['tr_first']} – {N['tr_last']}; "
          "tatil ve Ramazan hariç). Ulusal yük; yerel dağıtım bölgesinden farklı olabilir.", size=11.5, color=MUTED)
     xr, wr = 7.85, 4.88
-    _numbered(s, xr, 1.45, "1", "Puant gerçek", f"17.00–22.00 her ay 22.00–24.00'ten ortalama {N['tr_puant_gap']} GW "
+    _numbered(s, xr, 1.45, "1", "Puant gerçek",
+              f"Her ayın seçilen gününde 17.00–22.00, 22.00–24.00'ten ortalama {N['tr_puant_gap']} GW "
               "daha yüklü.", text_color=INK, w=wr - 0.6)
     _numbered(s, xr, 2.55, "2", "Tarife tek başına yetmiyor",
               f"Puant {N['tl_puant']}, gece {N['tl_gece']} TL/kWh. Evlerin saatleri farklıyken herkes 22.00'ye kayarsa "
@@ -528,7 +529,7 @@ def pitch_product(prs, N):
     xr, wr = 4.6, 8.13
     text(s, xr, 1.35, wr, 0.4, "Nasıl çalışır?", size=19, bold=True, color=BLUE)
     _numbered(s, xr, 1.9, "1", "Gece 00.00", "evin yarınki 24 saatini, son 7 günün aynı saatlerinden tahmin eder "
-              "(eğitim gerekmez, ev başına günde ~3 ms).", color=BLUE, text_color=INK, w=wr - 0.6)
+              f"(eğitim gerekmez; ev başına gecede ~{N['ms_per_home']} ms, ölçüldü).", color=BLUE, text_color=INK, w=wr - 0.6)
     _numbered(s, xr, 2.85, "2", "Şebeke sinyali", "dağıtım şirketinin yoğun saatleri (bugün puant 17.00–22.00).",
               color=BLUE, text_color=INK, w=wr - 0.6)
     _numbered(s, xr, 3.55, "3", "Koordineli öneri", "her eve yalnızca kendi en yüksek saatlik tüketimini artırmayan saatler "
@@ -574,12 +575,13 @@ def pitch_evidence(prs, N):
          f"her grup ~{N['co_days_per_group']} gün · protokol ve başarı ölçütü çalıştırılmadan önce kaydedildi", size=13, color=INK_2)
     picture(s, FIG / "slide_feeder_coord.png", 0.6, 1.6, 12.13, 4.2, name="Londra grafiği")
     cards = [
-        (BLUE_TINT, "Önceden yazılan ölçüt geçti", f"Tepe rastgele saatten {N['co_gap_random_all']} kW daha düşük (%95 GA "
+        (BLUE_TINT, "Önceden yazılan ölçüt geçti", f"Tepe rastgele saatten {N['co_gap_random_all']} kW daha düşük (%95 güven aralığı "
                                                    f"{N['co_gap_random_all_lo']}–{N['co_gap_random_all_hi']}) ve puanttan "
                                                    f"%{N['co_shift_vs_random_pct']} daha çok kaydırma; sabit 22.00'ye göre "
                                                    f"{N['co_gap_timer']} kW (%{N['co_pct_timer']}) daha düşük."),
-        (CARD, "İlk 1.000 ev + Almanya", f"Hane kuralı tek başına da sabit 22.00'den {N['lcl_gap_timer']} kW düşük; "
-                                         f"Almanya'da 6 evde tahmin 6/6 evde daha isabetli."),
+        (CARD, "Tahmin ne katıyor?", f"Tahminsiz eşit dağıtım {N['sv_base_peak_even_stagger']} kW; koordineli öneri "
+                                     f"{N['sv_base_gap_even']} kW daha düşük, %{N['sv_base_shift_vs_even_pct']} daha çok kaydırır "
+                                     "(sonradan)."),
         (AMBER_TINT, "Duyarlılık (sonradan)", f"Evlerin saatleri farklıyken de en düşük tepe "
                                               f"({N['sv_varied_usual_peak_coordinated']} kW; herkes 22.00: "
                                               f"{N['sv_varied_usual_peak_timer']}). Katılım düşükken (%30; herkes "
@@ -605,8 +607,8 @@ def pitch_business(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     background(s, NAVY)
     title(s, "Enerjisa için: değer, katılım arttıkça büyür", dark=True, size=30)
-    text(s, 0.6, 1.25, 6.0, 0.62, "1.000 evde akşam tepesi, bugüne göre (10 × 100 ev, evlerin her zamanki saati "
-         "18.00–21.00 arası)", size=13.5, color=SOFT)
+    text(s, 0.6, 1.25, 6.0, 0.62, "1.000 evin toplam akşam tepesi, bugüne göre (Londra'daki gerçek yükler; evlerin "
+         "her zamanki saati 18.00–21.00 arası)", size=13.5, color=SOFT)
     rows = [("%30", N["sv_varied_accept_30_drop1000_coordinated"], N["sv_varied_accept_30_drop1000_timer"]),
             ("%50", N["sv_varied_accept_50_drop1000_coordinated"], N["sv_varied_accept_50_drop1000_timer"]),
             ("%100", N["sv_varied_usual_drop1000_coordinated"], None)]
@@ -626,15 +628,16 @@ def pitch_business(prs, N):
         f"Az katılımda herhangi bir kaydırma işe yarar; katılım arttıkça herkesin aynı saati yeni bir tepe yaratır, "
         f"koordinasyon gerekir. %100 katılımda günde ~{N['sv_varied_usual_kwh1000_coordinated']} kWh puanttan "
         f"kayar (çok zamanlı tarifede ~{N['sv_varied_usual_tl1000_coordinated']} TL/gün).",
-        f"Önceden yazılmış ana testte (herkes 18.00'de, %100 katılım) fark sabit 22.00'ye göre ~{N['co_per1000_kw']} kW. "
-        "Duyarlılık analizi sonradan eklendi; hepsi simülasyon.",
+        f"Önceden yazılmış ana testte (herkes 18.00'de, %100 katılım) 1.000 evin tepesi koordineli öneriyle "
+        f"{N['sv_base_c_peak_coordinated']} kW, herkes 22.00'de {N['sv_base_c_peak_timer']} kW. Katılım ve saat varyantları "
+        "sonradan eklendi; hepsi simülasyon.",
     ], size=11.5, color=SOFT, space_after=5)
     xr, wr = 6.95, 5.78
     card_text(s, xr, 1.3, wr, 2.95, [
         [("Nasıl uygulanır?", {"bold": True, "size": 15, "color": AMBER})],
         "Sinyal: dağıtım şirketinin (Başkent, AYEDAŞ, Toroslar) gün öncesi yoğun saatleri.",
         "Kanal: perakende şirketinin uygulaması ya da SMS; hane her öneriyi reddedebilir.",
-        "Veri: akıllı sayaç ya da panoya takılan ölçer; açık rıza (KVKK). Hesaplama ev başına günde ~3 ms.",
+        f"Veri: akıllı sayaç ya da panoya takılan ölçer; açık rıza (KVKK). Hesaplama ev başına gecede ~{N['ms_per_home']} ms.",
         "Teşvik: kabul edilen kaydırmaya puan ya da indirim; tutarı ve donanım maliyeti pilotta belirlenecek.",
     ], fill=NAVY_2, size=12.5, color=WHITE, name="Uygulama", space_after=4)
     card_text(s, xr, 4.4, wr, 2.42, [
@@ -643,7 +646,7 @@ def pitch_business(prs, N):
         "Başarı ölçütleri önceden yazılı: kabul ≥ %30, ev tepesi artmasın, puant payı düşsün.",
         "Sonra: gerçek bir dağıtım hattında koordineli saat dağıtımı.",
     ], fill=NAVY_2, size=12.5, color=WHITE, name="Pilot", space_after=4)
-    footer(s, 6, dark=True, note="Londra akıllı sayaçları, yeni 1.000 ev · tepe = 10 grubun günlük tepelerinin toplamı · "
+    footer(s, 6, dark=True, note="Londra akıllı sayaçları, yeni 1.000 ev · tepe = 1.000 evin toplam yükünün günlük tepesi · "
                                  "EPDK tarifesi 4 Nisan 2026, vergiler hariç · ayrıntı: Ek 9–10")
     s.notes_slide.notes_text_frame.text = (
         "Dağıtım şirketi için asıl soru: kaç ev katılırsa ne değişir? Evlerin her zamanki saatleri farklıyken, bin evde "
@@ -682,21 +685,20 @@ def appendix_grid(prs, N):
     picture(s, FIG / "slide_aggregate_profile.png", 0.6, 1.62, 7.5, 3.66, name="Toplam yük grafiği")
     card_text(s, 0.6, 5.42, 7.5, 1.45, [
         [("Toplam günlük tepe (ortalama): ", {"bold": True}),
-         (f"her zamanki 18.00 {N['agg_usual']} · sabit 22.00 {N['agg_timer']} · yalnız ev tepesi {N['agg_peak']} · "
-          f"GridPredict {N['agg_flex']} kW.", {})],
+         (f"her zamanki 18.00 {N['agg_usual']} · sabit 22.00 {N['agg_timer']} · yalnız ev tepesi {N['agg_peak']} "
+          f"(puanttan daha az kaydırır) · GridPredict {N['agg_flex']} kW.", {})],
         [("Sabit 22.00 − GridPredict: ", {"bold": True}),
          (f"{N['agg_gap']} kW, %95 GA [{N['agg_ci_lo']}; {N['agg_ci_hi']}]; {N['agg_days']} günün "
           f"{iyelik_de(N['agg_lower'])} daha düşük, {iyelik_de(N['agg_higher'])} daha yüksek. Zamanlayıcıda toplam tepe "
           f"{N['agg_timer_22']}/{N['agg_days']} günde 22.00–24.00'te.", {})],
         [("Sınır: ", {"bold": True, "color": AMBER_DARK}),
          ("gerçek bir dağıtım hattı değil, küçük bir ev grubu; ölçüt sonuçlar görüldükten sonra eklendi, kural "
-          f"değiştirilmedi. Yalnız ev tepesi toplamda biraz daha düşük ama puanttan daha az kaydırır ({N['de_kwh_peak']} "
-          f"/ {N['de_kwh_flexibility']} kWh/hane-günü).", {})],
+          "değiştirilmedi.", {})],
     ], fill=CARD, size=11.5, name="Toplam yük özeti", space_after=3)
     text(s, 8.45, 1.18, 4.3, 0.4, "Önerilen ürün akışı", size=17, bold=True, color=BLUE)
     steps = [
         ("Ölçüm", "akıllı sayaç ya da panoya takılan ölçer; saatlik veri, hane onayıyla"),
-        ("00.00 tahmin", "son 7 günün medyanı; eğitim yok, ev başına günde ~3 ms (bu dizüstünde ölçüldü)"),
+        ("00.00 tahmin", f"son 7 günün medyanı; eğitim yok, ev başına gecede ~{N['ms_per_home']} ms (bu dizüstünde ölçüldü)"),
         ("Şebeke sinyali", "dağıtım şirketinin gün öncesi yoğun saatleri; bugün puant 17.00–22.00 varsayılıyor"),
         ("Öneri", "yalnızca evin tahmini tepesini yükseltmeyen bir saat varsa: uygulama ya da SMS"),
         ("Geri bildirim", "kabul / ret ve ölçülen tepe kaydedilir; pilotun göstergeleri bunlar"),
@@ -756,7 +758,7 @@ def appendix_tariff(prs, N):
           {})],
     ], fill=CARD, size=11.5, name="Okuma", space_after=4)
     footer(s, 9, label="Ek 9/13", note="EPDK, Elektrik Faturalarına Esas Tarife Tabloları (4 Nisan 2026) · ölçek: Londra, yeni "
-                                     "1.000 ev, makine haftada ~4 gün, tepe = 10 grubun günlük tepelerinin toplamı · TL "
+                                     "1.000 ev, makine haftada ~4 gün, tepe = 1.000 evin toplam yükünün günlük tepesi · TL "
                                      "yuvarlanmamış fiyatlarla hesaplandı")
     s.notes_slide.notes_text_frame.text = (
         f"Jüri 'Bunun parasal karşılığı ne?' diye sorarsa: çok zamanlı tarifede puant {N['tl_puant']}, gece {N['tl_gece']} "
@@ -768,9 +770,10 @@ def appendix_tariff(prs, N):
 def appendix_sensitivity(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     title(s, "Ek 10 · Duyarlılık: koordineli öneri hangi varsayımlara dayanıyor?", size=28)
-    text(s, 0.6, 1.15, 12.13, 0.4, "Aynı yeni 1.000 Londra evi · 100 evlik grubun günlük tepesi, ortalama (kW) · sonuçlar "
-         "görüldükten sonra eklendi, kurallar değişmedi · en düşük değer kalın", size=13, color=INK_2)
-    plans = ("usual", "timer", "random_all", "flexibility", "coordinated")
+    text(s, 0.6, 1.15, 12.13, 0.4, "Aynı yeni 1.000 Londra evi · 100 evlik grubun günlük tepesi, ortalama (kW) · sonradan "
+         "eklendi, kurallar değişmedi · katılmayan evler her zamanki saatinde kalır · en düşük değer mavi", size=12.5,
+         color=INK_2)
+    plans = ("usual", "timer", "random_all", "even_stagger", "flexibility", "coordinated")
     variants = [("Ana test: herkes 18.00, %100 katılım", "base"),
                 ("Kimin çalıştıracağı bilinmeden", "no_intent"),
                 ("Saatler farklı (18–21), %100", "varied_usual"),
@@ -786,17 +789,13 @@ def appendix_sensitivity(prs, N):
         best = min(float(x.replace(",", ".")) for x in vals)
         rows.append([label] + [[(x, {"bold": True, "color": BLUE})] if float(x.replace(",", ".")) == best else x
                                for x in vals])
-    table(s, 0.6, 1.62, [3.6, 1.25, 1.35, 1.25, 1.3, 1.35], rows,
-          ["Varsayım", "Bugün", "Sabit 22.00", "Rastgele", "Hane kuralı", "Koordineli"], size=12, row_h=0.4,
-          name="Duyarlılık")
-    card_text(s, 10.95, 1.62, 1.78, 4.0, [
-        [("Katılımcı:", {"bold": True})],
-        "yalnızca katılan evlerin saati değişir; diğerleri her zamanki saatinde kalır.",
-    ], fill=CARD, size=11, name="Not")
+    table(s, 0.6, 1.62, [3.43, 1.35, 1.45, 1.35, 1.75, 1.4, 1.4], rows,
+          ["Varsayım", "Bugün", "Sabit 22.00", "Rastgele", "Eşit (tahminsiz)", "Hane kuralı", "Koordineli"], size=12,
+          row_h=0.4, name="Duyarlılık")
     card_text(s, 0.6, 5.85, 12.13, 0.9, [
         [("Okuma: ", {"bold": True}),
-         ("Kimin çalıştıracağı bilinmese de sonuç aynı. Evlerin saatleri farklıyken herkesin 22.00'si tepeyi bugünden "
-          "yükseltir, hane kuralı tek başına yetmez; koordinasyon en düşük tepeyi verir. ", {}),
+         ("Kimin çalıştıracağı bilinmese de sonuç aynı. Tahminsiz eşit dağıtım her satırda koordineli önerinin gerisinde: "
+          "tahmin işe yarıyor. Saatler farklıyken herkesin 22.00'si tepeyi bugünden yükseltir. ", {}),
          ("Zayıf yan: ", {"bold": True, "color": AMBER_DARK}),
          ("katılım düşükken (%30; herkes 18.00'deyse %50) katılanları 22.00'ye almak eşit ya da daha iyi; "
           "koordinasyonun değeri katılımla büyür.", {})],
@@ -865,7 +864,7 @@ def slide_turkey_pilot(prs, N):
     card_text(s, xr, 4.45, wr, 2.45, [
         [("Bugün hazır", {"bold": True, "size": 15, "color": AMBER})],
         "Türkçe demo + çevrimdışı HTML sürümü",
-        "2 dakika 28 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
+        "2 dakika 32 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
         "“Kendi verinle dene”: saatlik sayaç CSV'si yalnızca bilgisayarda işlenir",
         [("Örnek hesap: ", {"bold": True, "color": AMBER}),
          (f"çok zamanlı tarifede puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz (EPDK, 4 Nisan 2026, vergiler "
@@ -967,7 +966,7 @@ def appendix_method(prs, N):
     text(s, xr, y + 0.42, wr, 0.95, [
         f"Eğitim {N['train_first']} – {N['train_last']} ({N['train_split_days']} gün)",
         f"Doğrulama {N['validation_first']} – {N['validation_last']} ({N['validation_split_days']} gün)",
-        f"Test {N['test_first']} – {N['test_last']} ({N['test_cal_days']} takvim günü; {N['test_days']} tam gün puanlandı)",
+        f"Test {N['test_first']} – {N['test_last']} ({N['test_split_days']} gün; {N['test_days']} tam gün puanlandı)",
     ], size=13, color=INK, space_after=1)
     card_text(s, xr, 5.85, wr, 1.0, [[
         ("Sızıntı testi: ", {"bold": True, "color": GOOD}),

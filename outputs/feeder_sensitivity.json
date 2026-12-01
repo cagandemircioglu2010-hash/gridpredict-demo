@@ -1,6 +1,6 @@
 {
   "note": "Sonradan eklenen duyarlılık analizi; önceden kaydedilmedi. Kurallar değiştirilmedi.",
-  "protocol": "Sensitivity of the coordinated result on the same 1,000 holdout London homes (added AFTER the pre-registered\ntest in ``feeder_coord``; not pre-registered, the rules themselves are unchanged).\n\nEach variant changes one assumption of the main test and reports the same plans:\n\n* ``base``: the main test, recomputed (must reproduce ``feeder_coord``).\n* ``no_intent``: the coordinator does not know which homes will run the appliance tomorrow. Every\n  participating home gets a slot; in the greedy step each home's block counts with the usage probability\n  (4/7). Only homes that actually run use their slot.\n* ``accept_10`` / ``accept_30`` / ``accept_50``: only this share of homes takes part (drawn once per home,\n  seed 13). The others keep their usual start in every plan; the coordinator adds their expected usual\n  block (4/7 x appliance at the usual start) to the group forecast. Participants declare tomorrow's use\n  (an \"I will run it tomorrow\" button), as in the main test.\n* ``varied_usual``: each home's usual start is drawn once from 18, 19, 20 or 21 (seed 17) instead of all\n  homes at 18.00. Safety and shifted energy are measured against each home's own usual start.\n* ``varied_accept_30`` / ``varied_accept_50``: varied usual starts and 30 % / 50 % participation together.\n* ``small_cycle``: a 1 kWh cycle (0.5 kW x 2 h, a typical washing-machine cycle) instead of 2 kWh.\n\nData, homes, forecasts, usage draws (seed 7), random starts (seed 11), greedy order (seed 5) and the bootstrap\n(2,000 resamples, seed 3) are those of ``feeder_coord``.",
+  "protocol": "Sensitivity of the coordinated result on the same 1,000 holdout London homes (added AFTER the pre-registered\ntest in ``feeder_coord``; not pre-registered, the rules themselves are unchanged).\n\nEach variant changes one assumption of the main test and reports the same plans:\n\n* ``base``: the main test, recomputed (must reproduce ``feeder_coord``).\n* ``no_intent``: the coordinator does not know which homes will run the appliance tomorrow. Every\n  participating home gets a slot; in the greedy step each home's block counts with the usage probability\n  (4/7). Only homes that actually run use their slot.\n* ``accept_10`` / ``accept_30`` / ``accept_50``: only this share of homes takes part (drawn once per home,\n  seed 13). The others keep their usual start in every plan; the coordinator adds their expected usual\n  block (4/7 x appliance at the usual start) to the group forecast. Participants declare tomorrow's use\n  (an \"I will run it tomorrow\" button), as in the main test.\n* ``varied_usual``: each home's usual start is drawn once from 18, 19, 20 or 21 (seed 17) instead of all\n  homes at 18.00. Safety and shifted energy are measured against each home's own usual start.\n* ``varied_accept_30`` / ``varied_accept_50``: varied usual starts and 30 % / 50 % participation together.\n* ``small_cycle``: a 1 kWh cycle (0.5 kW x 2 h, a typical washing-machine cycle) instead of 2 kWh.\n\nEvery variant also reports a forecast-free baseline, ``even_stagger``: participating homes that run the appliance are\nspread evenly over the starts 18-22 by home number, rotated by one slot each day (no forecast, no safety check).\nBesides the 100-home group peaks, each variant reports the true peak of all 1,000 homes added together\n(``combined_1000``), on the days when all ten groups are complete.\n\nData, homes, forecasts, usage draws (seed 7), random starts (seed 11), greedy order (seed 5) and the bootstrap\n(2,000 resamples, seed 3) are those of ``feeder_coord``.",
   "variants": {
     "base": {
       "settings": {
@@ -105,6 +105,37 @@
             49.84177752494388
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 85.61202977629213,
+          "mean_shifted_kwh_per_group_day": 34.04634831460674,
+          "loss_proxy_vs_usual": -0.08384712007380801,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            71.29526432752826,
+            83.57933061932572,
+            81.92224325912905,
+            78.42591882000015,
+            71.43261881845498,
+            49.767901120449494
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 89.05974662735956,
           "mean_shifted_kwh_per_group_day": 78.35786516853932,
@@ -190,12 +221,48 @@
           "group_days_coordinated_lower": 2958,
           "group_days_coordinated_higher": 563
         },
+        "even_stagger": {
+          "mean_kw": 4.115323315730337,
+          "ci95_low_kw": 3.9537693116081463,
+          "ci95_high_kw": 4.272505266409411,
+          "group_days_coordinated_lower": 2763,
+          "group_days_coordinated_higher": 754
+        },
         "flexibility": {
           "mean_kw": 7.5630401667977525,
-          "ci95_low_kw": 7.3540051211559,
-          "ci95_high_kw": 7.779235754582163,
+          "ci95_low_kw": 7.373130650272472,
+          "ci95_high_kw": 7.770366282125703,
           "group_days_coordinated_lower": 3037,
           "group_days_coordinated_higher": 437
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 1183.2121039665728,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 1054.6969747014043,
+            "mean_drop_vs_usual_kw": 128.51512926516853
+          },
+          "random_all": {
+            "mean_peak_kw": 849.292963519382,
+            "mean_drop_vs_usual_kw": 333.919140447191
+          },
+          "even_stagger": {
+            "mean_peak_kw": 848.0350365376404,
+            "mean_drop_vs_usual_kw": 335.1770674289326
+          },
+          "flexibility": {
+            "mean_peak_kw": 885.080943802809,
+            "mean_drop_vs_usual_kw": 298.13116016376404
+          },
+          "coordinated": {
+            "mean_peak_kw": 797.8689607174157,
+            "mean_drop_vs_usual_kw": 385.3431432491574
+          }
         }
       }
     },
@@ -302,6 +369,37 @@
             49.84177752494388
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 85.61202977629213,
+          "mean_shifted_kwh_per_group_day": 34.04634831460674,
+          "loss_proxy_vs_usual": -0.08384712007380801,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            71.29526432752826,
+            83.57933061932572,
+            81.92224325912905,
+            78.42591882000015,
+            71.43261881845498,
+            49.767901120449494
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 89.05974662735956,
           "mean_shifted_kwh_per_group_day": 78.35786516853932,
@@ -387,12 +485,48 @@
           "group_days_coordinated_lower": 2905,
           "group_days_coordinated_higher": 604
         },
+        "even_stagger": {
+          "mean_kw": 3.82522444,
+          "ci95_low_kw": 3.6622519533546343,
+          "ci95_high_kw": 3.9838679501004215,
+          "group_days_coordinated_lower": 2719,
+          "group_days_coordinated_higher": 801
+        },
         "flexibility": {
           "mean_kw": 7.272941291067417,
-          "ci95_low_kw": 7.072983622478933,
-          "ci95_high_kw": 7.478480927632023,
+          "ci95_low_kw": 7.086712918735956,
+          "ci95_high_kw": 7.473172133383427,
           "group_days_coordinated_lower": 2980,
           "group_days_coordinated_higher": 499
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 1183.2121039665728,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 1054.6969747014043,
+            "mean_drop_vs_usual_kw": 128.51512926516853
+          },
+          "random_all": {
+            "mean_peak_kw": 849.292963519382,
+            "mean_drop_vs_usual_kw": 333.919140447191
+          },
+          "even_stagger": {
+            "mean_peak_kw": 848.0350365376404,
+            "mean_drop_vs_usual_kw": 335.1770674289326
+          },
+          "flexibility": {
+            "mean_peak_kw": 885.080943802809,
+            "mean_drop_vs_usual_kw": 298.13116016376404
+          },
+          "coordinated": {
+            "mean_peak_kw": 795.7232556640452,
+            "mean_drop_vs_usual_kw": 387.4888483025281
+          }
         }
       }
     },
@@ -499,6 +633,37 @@
             39.698519097977545
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 114.95165505544944,
+          "mean_shifted_kwh_per_group_day": 3.8398876404494384,
+          "loss_proxy_vs_usual": -0.017002375501899425,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            111.57475870955078,
+            113.78775758561783,
+            61.78179382092688,
+            58.284907584044966,
+            51.29357387463483,
+            39.70048539011238
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 114.5171988758427,
           "mean_shifted_kwh_per_group_day": 8.76741573033708,
@@ -584,12 +749,48 @@
           "group_days_coordinated_lower": 1795,
           "group_days_coordinated_higher": 979
         },
+        "even_stagger": {
+          "mean_kw": 0.5089519667134832,
+          "ci95_low_kw": 0.4637816856804777,
+          "ci95_high_kw": 0.5546307660112357,
+          "group_days_coordinated_lower": 1847,
+          "group_days_coordinated_higher": 809
+        },
         "flexibility": {
           "mean_kw": 0.07449578710674148,
-          "ci95_low_kw": 0.06035537347331453,
-          "ci95_high_kw": 0.08953719185674153,
+          "ci95_low_kw": 0.059236328431179736,
+          "ci95_high_kw": 0.08926660183778068,
           "group_days_coordinated_lower": 441,
           "group_days_coordinated_higher": 188
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 1183.2121039665728,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 1119.1783961014044,
+            "mean_drop_vs_usual_kw": 64.03370786516854
+          },
+          "random_all": {
+            "mean_peak_kw": 1141.0304691483145,
+            "mean_drop_vs_usual_kw": 42.18163481825843
+          },
+          "even_stagger": {
+            "mean_peak_kw": 1141.1043034123595,
+            "mean_drop_vs_usual_kw": 42.10780055421349
+          },
+          "flexibility": {
+            "mean_peak_kw": 1135.9225646480338,
+            "mean_drop_vs_usual_kw": 47.289539318539326
+          },
+          "coordinated": {
+            "mean_peak_kw": 1135.0316152129215,
+            "mean_drop_vs_usual_kw": 48.18048875365169
+          }
         }
       }
     },
@@ -696,6 +897,37 @@
             41.87379999685397
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 108.0422084257865,
+          "mean_shifted_kwh_per_group_day": 10.215730337078652,
+          "loss_proxy_vs_usual": -0.040774908307117275,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            103.07532050730352,
+            107.41388118112333,
+            66.03095112429764,
+            62.53322219078653,
+            55.54385477351119,
+            41.8260471878652
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 106.54132331342697,
           "mean_shifted_kwh_per_group_day": 23.895505617977527,
@@ -781,12 +1013,48 @@
           "group_days_coordinated_lower": 2375,
           "group_days_coordinated_higher": 891
         },
+        "even_stagger": {
+          "mean_kw": 1.6422674158707864,
+          "ci95_low_kw": 1.5555725978511237,
+          "ci95_high_kw": 1.7284674072577249,
+          "group_days_coordinated_lower": 2480,
+          "group_days_coordinated_higher": 751
+        },
         "flexibility": {
           "mean_kw": 0.1413823035112359,
-          "ci95_low_kw": 0.12046172237148878,
-          "ci95_high_kw": 0.16389075216362356,
+          "ci95_low_kw": 0.12025120689044941,
+          "ci95_high_kw": 0.16245549182865157,
           "group_days_coordinated_lower": 779,
           "group_days_coordinated_higher": 336
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 1183.2121039665728,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 1012.9368230676964,
+            "mean_drop_vs_usual_kw": 170.27528089887642
+          },
+          "random_all": {
+            "mean_peak_kw": 1074.4153146370788,
+            "mean_drop_vs_usual_kw": 108.79678932949439
+          },
+          "even_stagger": {
+            "mean_peak_kw": 1074.8219185660112,
+            "mean_drop_vs_usual_kw": 108.39018540056182
+          },
+          "flexibility": {
+            "mean_peak_kw": 1056.4623961092698,
+            "mean_drop_vs_usual_kw": 126.74970785730338
+          },
+          "coordinated": {
+            "mean_peak_kw": 1054.5628258823035,
+            "mean_drop_vs_usual_kw": 128.64927808426964
+          }
         }
       }
     },
@@ -893,6 +1161,37 @@
             44.17857527775286
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 100.82119269682585,
+          "mean_shifted_kwh_per_group_day": 17.09859550561798,
+          "loss_proxy_vs_usual": -0.06078375379341061,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            93.90116320393278,
+            100.53944297887622,
+            70.62055786587065,
+            67.10934578629217,
+            60.12840533530887,
+            44.124361794606784
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 98.2122483142135,
           "mean_shifted_kwh_per_group_day": 39.56741573033708,
@@ -978,12 +1277,48 @@
           "group_days_coordinated_lower": 2508,
           "group_days_coordinated_higher": 852
         },
+        "even_stagger": {
+          "mean_kw": 2.8369879231460673,
+          "ci95_low_kw": 2.711555584810393,
+          "ci95_high_kw": 2.966352400681882,
+          "group_days_coordinated_lower": 2633,
+          "group_days_coordinated_higher": 737
+        },
         "flexibility": {
           "mean_kw": 0.22804354053370784,
-          "ci95_low_kw": 0.20038085036165723,
-          "ci95_high_kw": 0.2578832595484551,
+          "ci95_low_kw": 0.19941563320084268,
+          "ci95_high_kw": 0.25672114521418543,
           "group_days_coordinated_lower": 1110,
           "group_days_coordinated_higher": 471
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 1183.2121039665728,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 900.2326769952249,
+            "mean_drop_vs_usual_kw": 282.9794269713483
+          },
+          "random_all": {
+            "mean_peak_kw": 1004.938955072472,
+            "mean_drop_vs_usual_kw": 178.27314889410113
+          },
+          "even_stagger": {
+            "mean_peak_kw": 1005.4480449595505,
+            "mean_drop_vs_usual_kw": 177.76405900702247
+          },
+          "flexibility": {
+            "mean_peak_kw": 973.5693539727528,
+            "mean_drop_vs_usual_kw": 209.64274999382022
+          },
+          "coordinated": {
+            "mean_peak_kw": 970.344792163764,
+            "mean_drop_vs_usual_kw": 212.86731180280896
+          }
         }
       }
     },
@@ -1090,6 +1425,37 @@
             49.84177752494388
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 85.61202977629213,
+          "mean_shifted_kwh_per_group_day": 21.549719101123596,
+          "loss_proxy_vs_usual": -0.020965636523270215,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            71.29526432752826,
+            83.57933061932572,
+            81.92224325912905,
+            78.42591882000015,
+            71.43261881845498,
+            49.767901120449494
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 94.37788960469102,
           "mean_shifted_kwh_per_group_day": 76.25168539325843,
@@ -1175,12 +1541,48 @@
           "group_days_coordinated_lower": 3409,
           "group_days_coordinated_higher": 117
         },
+        "even_stagger": {
+          "mean_kw": 5.6382943809269666,
+          "ci95_low_kw": 5.532287336095506,
+          "ci95_high_kw": 5.747107401565309,
+          "group_days_coordinated_lower": 3381,
+          "group_days_coordinated_higher": 115
+        },
         "flexibility": {
           "mean_kw": 14.404154209325842,
-          "ci95_low_kw": 14.228392089297753,
-          "ci95_high_kw": 14.58529050417837,
+          "ci95_low_kw": 14.236086072800562,
+          "ci95_high_kw": 14.585144088520366,
           "group_days_coordinated_lower": 3521,
           "group_days_coordinated_higher": 36
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 912.915969116854,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 1054.6969747014043,
+            "mean_drop_vs_usual_kw": -141.78100558455057
+          },
+          "random_all": {
+            "mean_peak_kw": 849.292963519382,
+            "mean_drop_vs_usual_kw": 63.623005597471916
+          },
+          "even_stagger": {
+            "mean_peak_kw": 848.0350365376404,
+            "mean_drop_vs_usual_kw": 64.88093257921349
+          },
+          "flexibility": {
+            "mean_peak_kw": 943.7110196452246,
+            "mean_drop_vs_usual_kw": -30.795050528370794
+          },
+          "coordinated": {
+            "mean_peak_kw": 781.7066629396066,
+            "mean_drop_vs_usual_kw": 131.20930617724719
+          }
         }
       }
     },
@@ -1287,6 +1689,37 @@
             41.87379999685397
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 90.74550898800562,
+          "mean_shifted_kwh_per_group_day": 6.357865168539326,
+          "loss_proxy_vs_usual": -0.00743690147033782,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            73.43739915898895,
+            87.84000477662904,
+            87.03010842766841,
+            82.1070985952811,
+            64.182618818455,
+            41.8260471878652
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 86.09441095418539,
           "mean_shifted_kwh_per_group_day": 22.705337078651684,
@@ -1372,12 +1805,48 @@
           "group_days_coordinated_lower": 3418,
           "group_days_coordinated_higher": 77
         },
+        "even_stagger": {
+          "mean_kw": 4.897919663117978,
+          "ci95_low_kw": 4.827868252773877,
+          "ci95_high_kw": 4.96821945372823,
+          "group_days_coordinated_lower": 3464,
+          "group_days_coordinated_higher": 43
+        },
         "flexibility": {
           "mean_kw": 0.24682162929775292,
-          "ci95_low_kw": 0.21942157944943821,
-          "ci95_high_kw": 0.2756417972155899,
+          "ci95_low_kw": 0.2188834973293541,
+          "ci95_high_kw": 0.2743854350681181,
           "group_days_coordinated_lower": 1118,
           "group_days_coordinated_higher": 448
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 912.915969116854,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 830.4285870969101,
+            "mean_drop_vs_usual_kw": 82.48738201994382
+          },
+          "random_all": {
+            "mean_peak_kw": 892.4024354084271,
+            "mean_drop_vs_usual_kw": 20.513533708426962
+          },
+          "even_stagger": {
+            "mean_peak_kw": 892.476879236517,
+            "mean_drop_vs_usual_kw": 20.439089880337082
+          },
+          "flexibility": {
+            "mean_peak_kw": 844.1796854016854,
+            "mean_drop_vs_usual_kw": 68.73628371516855
+          },
+          "coordinated": {
+            "mean_peak_kw": 843.2985786651684,
+            "mean_drop_vs_usual_kw": 69.61739045168541
+          }
         }
       }
     },
@@ -1484,6 +1953,37 @@
             44.17857527775286
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 88.99250168620787,
+          "mean_shifted_kwh_per_group_day": 11.027247191011236,
+          "loss_proxy_vs_usual": -0.012318980845044791,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            73.30032050730355,
+            86.49590365303351,
+            84.79611966362347,
+            81.15288511213498,
+            66.55368623418529,
+            44.124361794606784
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 83.06180224553371,
           "mean_shifted_kwh_per_group_day": 38.55196629213483,
@@ -1569,12 +2069,48 @@
           "group_days_coordinated_lower": 3457,
           "group_days_coordinated_higher": 85
         },
+        "even_stagger": {
+          "mean_kw": 6.6580362368258434,
+          "ci95_low_kw": 6.560197460415731,
+          "ci95_high_kw": 6.75370484215941,
+          "group_days_coordinated_lower": 3451,
+          "group_days_coordinated_higher": 65
+        },
         "flexibility": {
           "mean_kw": 0.7273367961516854,
-          "ci95_low_kw": 0.6544320477935397,
-          "ci95_high_kw": 0.8002613541074438,
+          "ci95_low_kw": 0.6544216615323035,
+          "ci95_high_kw": 0.8006954840772469,
           "group_days_coordinated_lower": 1661,
           "group_days_coordinated_higher": 806
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 912.915969116854,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 841.0564494382021,
+            "mean_drop_vs_usual_kw": 71.85951967865167
+          },
+          "random_all": {
+            "mean_peak_kw": 877.5675449747191,
+            "mean_drop_vs_usual_kw": 35.34842414213484
+          },
+          "even_stagger": {
+            "mean_peak_kw": 877.3520421542134,
+            "mean_drop_vs_usual_kw": 35.56392696264045
+          },
+          "flexibility": {
+            "mean_peak_kw": 813.1098567393258,
+            "mean_drop_vs_usual_kw": 99.8061123775281
+          },
+          "coordinated": {
+            "mean_peak_kw": 807.070022471629,
+            "mean_drop_vs_usual_kw": 105.84594664522471
+          }
         }
       }
     },
@@ -1681,6 +2217,37 @@
             44.13222696314611
           ]
         },
+        "even_stagger": {
+          "mean_group_peak_kw": 74.43888623654493,
+          "mean_shifted_kwh_per_group_day": 17.02317415730337,
+          "loss_proxy_vs_usual": -0.031640620971825184,
+          "mean_group_profile_kw": [
+            31.01549213137644,
+            25.807651402921355,
+            22.68102724685389,
+            21.539056180280966,
+            21.65627275297754,
+            23.96664522584271,
+            30.7339014017416,
+            38.73256039241572,
+            41.74405449061807,
+            41.79509466056185,
+            41.21100449252822,
+            40.75653033603935,
+            41.81253117679775,
+            41.36585645710675,
+            40.521824719241586,
+            41.73638651396051,
+            47.037940448932794,
+            54.070698593848284,
+            65.62798904662935,
+            72.23579129348316,
+            70.57097921418527,
+            67.07296938179779,
+            60.08205702070212,
+            44.09528876089892
+          ]
+        },
         "flexibility": {
           "mean_group_peak_kw": 72.0115449427809,
           "mean_shifted_kwh_per_group_day": 40.154775280898875,
@@ -1766,12 +2333,48 @@
           "group_days_coordinated_lower": 2954,
           "group_days_coordinated_higher": 551
         },
+        "even_stagger": {
+          "mean_kw": 3.1547887648314608,
+          "ci95_low_kw": 3.049272677535112,
+          "ci95_high_kw": 3.264688376805477,
+          "group_days_coordinated_lower": 2915,
+          "group_days_coordinated_higher": 592
+        },
         "flexibility": {
           "mean_kw": 0.7274474710674159,
-          "ci95_low_kw": 0.6544508125386235,
-          "ci95_high_kw": 0.804932349120786,
+          "ci95_low_kw": 0.6530383067373595,
+          "ci95_high_kw": 0.8020071258953653,
           "group_days_coordinated_lower": 1813,
           "group_days_coordinated_higher": 1092
+        }
+      },
+      "combined_1000": {
+        "days": 356,
+        "plans": {
+          "usual": {
+            "mean_peak_kw": 899.521092730618,
+            "mean_drop_vs_usual_kw": 0.0
+          },
+          "timer": {
+            "mean_peak_kw": 771.0460870648875,
+            "mean_drop_vs_usual_kw": 128.47500566573032
+          },
+          "random_all": {
+            "mean_peak_kw": 734.933918575,
+            "mean_drop_vs_usual_kw": 164.587174155618
+          },
+          "even_stagger": {
+            "mean_peak_kw": 734.5866292345505,
+            "mean_drop_vs_usual_kw": 164.93446349606742
+          },
+          "flexibility": {
+            "mean_peak_kw": 704.5428848393258,
+            "mean_drop_vs_usual_kw": 194.97820789129213
+          },
+          "coordinated": {
+            "mean_peak_kw": 696.8111124044943,
+            "mean_drop_vs_usual_kw": 202.7099803261236
+          }
         }
       }
     }

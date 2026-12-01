@@ -392,15 +392,17 @@ def numbers() -> Numbers:
         if tariff_file.exists():
             diff_tl = json.loads(tariff_file.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]
         for v, res in sv.items():
-            pl = res["plans"]
+            pl, cb = res["plans"], res["combined_1000"]["plans"]
             usual = pl["usual"]["mean_group_peak_kw"]
-            for p in ("usual", "timer", "random_all", "flexibility", "coordinated"):
+            for p in ("usual", "timer", "random_all", "even_stagger", "flexibility", "coordinated"):
                 peak = pl[p]["mean_group_peak_kw"]
                 N.add(f"sv_{v}_peak_{p}", tr_num(peak, 1), src, f"variants.{v}.plans.{p}.mean_group_peak_kw")
                 N.add(f"sv_{v}_shift_{p}", tr_int(round(pl[p]["mean_shifted_kwh_per_group_day"])), src,
                       f"variants.{v}.plans.{p}.mean_shifted_kwh_per_group_day")
-                N.add(f"sv_{v}_drop1000_{p}", tr_int(round(10 * (usual - peak))), src,
-                      f"10 x (variants.{v}.plans.usual - {p}) mean_group_peak_kw (positive = lower than today)")
+                N.add(f"sv_{v}_c_peak_{p}", tr_int(round(cb[p]["mean_peak_kw"])), src,
+                      f"variants.{v}.combined_1000.plans.{p}.mean_peak_kw (peak of all 1,000 homes added together)")
+                N.add(f"sv_{v}_drop1000_{p}", tr_int(round(cb[p]["mean_drop_vs_usual_kw"])), src,
+                      f"variants.{v}.combined_1000.plans.{p}.mean_drop_vs_usual_kw (positive = lower than today)")
                 N.add(f"sv_{v}_pct_{p}", tr_num(100 * abs(peak / usual - 1), 0), src,
                       f"|variants.{v}.plans.{p} / usual - 1| x 100")
             co = pl["coordinated"]["mean_shifted_kwh_per_group_day"]
@@ -412,9 +414,28 @@ def numbers() -> Numbers:
             r = res["others_minus_coordinated"]["random_all"]
             N.add(f"sv_{v}_gap_random", tr_num(r["mean_kw"], 1, signed=True), src,
                   f"variants.{v}.others_minus_coordinated.random_all.mean_kw")
-        N.add("sv_rise1000_timer", tr_int(round(10 * (sv["varied_usual"]["plans"]["timer"]["mean_group_peak_kw"]
-                                                      - sv["varied_usual"]["plans"]["usual"]["mean_group_peak_kw"]))),
-              src, "10 x (varied_usual timer - usual) mean_group_peak_kw")
+            e = res["others_minus_coordinated"]["even_stagger"]
+            N.add(f"sv_{v}_gap_even", tr_num(e["mean_kw"], 1), src, f"variants.{v}.others_minus_coordinated.even_stagger.mean_kw")
+            N.add(f"sv_{v}_gap_even_lo", tr_num(e["ci95_low_kw"], 1), src,
+                  f"variants.{v}.others_minus_coordinated.even_stagger.ci95_low_kw")
+            N.add(f"sv_{v}_gap_even_hi", tr_num(e["ci95_high_kw"], 1), src,
+                  f"variants.{v}.others_minus_coordinated.even_stagger.ci95_high_kw")
+            N.add(f"sv_{v}_shift_vs_even_pct", tr_num(100 * (pl["coordinated"]["mean_shifted_kwh_per_group_day"]
+                                                             / pl["even_stagger"]["mean_shifted_kwh_per_group_day"] - 1), 0),
+                  src, "coordinated / even_stagger shifted kWh - 1")
+            N.add(f"sv_{v}_loss_coordinated", tr_num(-100 * pl["coordinated"]["loss_proxy_vs_usual"], 1), src,
+                  f"variants.{v}.plans.coordinated.loss_proxy_vs_usual (-%)")
+        N.add("sv_rise1000_timer", tr_int(round(-sv["varied_usual"]["combined_1000"]["plans"]["timer"]["mean_drop_vs_usual_kw"])),
+              src, "-variants.varied_usual.combined_1000.plans.timer.mean_drop_vs_usual_kw")
+        N.add("sv_c_days", tr_int(sv["base"]["combined_1000"]["days"]), src, "variants.base.combined_1000.days")
+        N.add("sv_perhome_kw", tr_num(sv["varied_usual"]["combined_1000"]["plans"]["coordinated"]["mean_drop_vs_usual_kw"]
+                                      / 1000, 2), src, "variants.varied_usual.combined_1000 coordinated drop / 1,000 homes")
+    timing_path = config.OUTPUT_DIR / "timing.json"
+    if timing_path.exists():
+        tm = json.loads(timing_path.read_text(encoding="utf-8"))
+        N.add("ms_per_home", tr_num(tm["ms_per_home_night_total"], 1), "timing.json", "ms_per_home_night_total")
+        N.add("ms_group", tr_num(tm["ms_per_100_home_group_coordination"], 1), "timing.json",
+              "ms_per_100_home_group_coordination")
     tariff_path = config.OUTPUT_DIR / "tariff_illustration.json"
     if tariff_path.exists() and lcl_path.exists():
         diff = json.loads(tariff_path.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]

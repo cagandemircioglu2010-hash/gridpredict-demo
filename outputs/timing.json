@@ -1,0 +1,10 @@
+{
+  "ms_per_home_night_forecast_and_rule": 0.6335275000310503,
+  "ms_per_100_home_group_coordination": 2.593249999335967,
+  "ms_per_home_night_total": 0.6594600000244099,
+  "homes_in_group": 100,
+  "repeats": 7,
+  "machine": "arm64 · arm",
+  "python": "3.11.6",
+  "note": "Bu bilgisayarda ölçüldü; başka donanımda farklı olur. Tahmin + hane kuralı her ev için, koordinasyon 100 evlik grup için bir kez çalışır."
+}
