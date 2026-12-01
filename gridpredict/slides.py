@@ -476,7 +476,7 @@ def pitch_title(prs, N):
              (f"{N['co_peak_coordinated']} kW", f"100 evlik grubun günlük tepesi; rastgele saat {N['co_peak_random_all']}, "
                                                f"herkes 22.00'de {N['co_peak_timer']} (Londra, yeni 1.000 ev, önceden "
                                                "yazılmış test)"),
-             (f"−%{N['sv_varied_usual_pct_coordinated']}", "tepe, bugüne göre, evlerin saatleri farklıyken; herkes "
+             (f"−%{N['sv_varied_usual_pct_coordinated']}", "tepe, bugüne göre, evlerin saatleri farklıyken ve %100 katılımda; herkes "
                                                          f"22.00'ye geçse +%{N['sv_varied_usual_pct_timer']} "
                                                          "(duyarlılık analizi)")]
     w = (12.13 - 2 * 0.25) / 3
@@ -496,7 +496,7 @@ def pitch_title(prs, N):
 
 def pitch_problem(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
-    title(s, "Sorun: puant ağır, tarife ise herkesi aynı saate itiyor", size=30)
+    title(s, "Sorun: puant geceden ağır, tarife ise herkesi aynı saate itiyor", size=30)
     card(s, 0.6, 1.35, 6.9, 4.45, fill=WHITE, name="EPİAŞ kartı")
     picture(s, FIG / "slide_turkey_monthly.png", 0.7, 1.45, 6.7, 4.25, name="EPİAŞ grafiği")
     text(s, 0.6, 5.9, 6.9, 0.9, f"EPİAŞ günlük raporları, her ay bir hafta içi gün ({N['tr_first']} – {N['tr_last']}; "
@@ -629,7 +629,7 @@ def pitch_business(prs, N):
     text(s, 0.6, 5.08, 6.0, 1.75, [
         f"Az katılımda herhangi bir kaydırma işe yarar; katılım arttıkça herkesin aynı saati yeni bir tepe yaratır, "
         f"koordinasyon gerekir. %100 katılımda günde ~{N['sv_varied_usual_kwh1000_coordinated']} kWh puanttan "
-        f"kayar (çok zamanlı tarifede ~{N['sv_varied_usual_tl1000_coordinated']} TL/gün).",
+        f"kayar (hanelerin faturasında, çok zamanlı tarifede ~{N['sv_varied_usual_tl1000_coordinated']} TL/gün).",
         f"Karbon etkisi pratikte sıfır: puant {N['co2_puant']}, 22.00–24.00 {N['co2_gece']} g CO₂e/kWh (Ek 11). "
         f"Önceden yazılmış testin senaryosunda (herkes 18.00'de, %100 katılım; 1.000 evin toplamı sonradan hesaplandı) "
         "tepe koordineli öneriyle "
@@ -828,8 +828,9 @@ def appendix_carbon(prs, N):
         (BLUE_TINT, "Sonuç", f"Puant {N['co2_puant']}, 22.00–24.00 {N['co2_gece']} g CO₂e/kWh: kaydırılan her kWh "
                              f"{N['co2_delta']} g ({N['co2_delta_pct'].replace('+', '+%')}). 1.000 evde günde "
                              f"{N['co2_kg_day']} kg; pratikte sıfır."),
-        (CARD, "Neden", f"Akşam puantında barajlı hidro devrede (lisanslı üretimin %{N['co2_hyd_puant']}'sı); gece kömür ve "
-                       f"linyit payı biraz artıyor. {N['co2_months_dirtier']}/12 ayda gece daha kirli."),
+        (CARD, "Neden", f"Gece doğal gazın payı %{N['co2_gas_puant']} → %{N['co2_gas_gece']} düşüyor, kömür ve linyitin "
+                       f"payı %{N['co2_coal_puant']} → %{N['co2_coal_gece']} artıyor; hidro iki pencerede de "
+                       f"%{N['co2_hyd_puant']}. {N['co2_months_dirtier']}/12 ayda gece daha kirli."),
         (AMBER_TINT, "Sınır", "Yalnızca lisanslı üretim: lisanssız güneş tabloda yok, gündüz olduğundan kirli görünüyor. "
                               f"Kömür ağırlıklı katsayılarla fark {N['co2_delta_heavy']} g/kWh."),
     ]
@@ -842,7 +843,8 @@ def appendix_carbon(prs, N):
     s.notes_slide.notes_text_frame.text = (
         "Karbonu sorarlarsa: hesapladık ve olumlu çıkmadı. EPİAŞ'ın bir yıllık saatlik üretim verisinde akşam puantının "
         f"ortalama yoğunluğu {N['co2_puant']}, gece 22 ile 24 arası {N['co2_gece']} gram. Yani puanttan geceye kaydırmak "
-        "iklim için nötr, hatta biraz olumsuz. Çünkü akşam puantını büyük ölçüde barajlar karşılıyor. GridPredict'in değeri "
+        "iklim için nötr, hatta biraz olumsuz. Çünkü gece doğal gazın payı azalıyor, kömür ve linyitin payı artıyor. "
+        "GridPredict'in değeri "
         "karbon değil, şebeke tepesi ve hat kaybı. Sinyal değiştirilebilir; ama hangi saatin gerçekten temiz olduğunu "
         "göstermek için lisanssız güneşi de içeren saatlik veri gerekir.")
 

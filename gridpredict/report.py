@@ -446,6 +446,12 @@ def numbers() -> Numbers:
         N.add("co2_t_year", tr_num(sc["t_co2e_per_year"], 1, signed=True), src, "scale_1000_homes.varied_usual.t_co2e_per_year")
         N.add("co2_hyd_puant", tr_int(round(100 * cb["generation_share_by_window"]["puant_17_22"]["hyd"])), src,
               "generation_share_by_window.puant_17_22.hyd")
+        sh = cb["generation_share_by_window"]
+        for key, name in (("puant", "puant_17_22"), ("gece", "gece_22_24")):
+            N.add(f"co2_gas_{key}", tr_num(100 * (sh[name]["gas"] + sh[name]["oil"]), 1), src,
+                  f"generation_share_by_window.{name}.gas + oil")
+            N.add(f"co2_coal_{key}", tr_num(100 * (sh[name]["lig"] + sh[name]["coal"]), 1), src,
+                  f"generation_share_by_window.{name}.lig + coal")
         N.add("co2_sun_gunduz", tr_num(100 * cb["generation_share_by_window"]["gunduz_10_16"]["sun"], 0), src,
               "generation_share_by_window.gunduz_10_16.sun")
         N.add("co2_hours", tr_int(cb["hours"]), src, "hours")
