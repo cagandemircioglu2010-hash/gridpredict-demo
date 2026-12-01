@@ -263,7 +263,7 @@ with tab_grid:
         st.info(f"**1.000 evin toplam yükü:** GridPredict ile akşam tepesi bugüne göre "
                    f"{tr_num(cb['coordinated']['mean_drop_vs_usual_kw'], 0)} kW düşük "
                    f"({tr_num(cb['usual']['mean_peak_kw'], 0)} → {tr_num(cb['coordinated']['mean_peak_kw'], 0)} kW; "
-                   f"herkes 22.00'de: {tr_num(cb['timer']['mean_peak_kw'], 0)} kW); günde ~{tr_num(kwh, 0)} kWh "
+                   f"katılanlar 22.00'de: {tr_num(cb['timer']['mean_peak_kw'], 0)} kW); günde ~{tr_num(kwh, 0)} kWh "
                    f"puanttan kayar (çok zamanlı tarifede ~{f'{kwh * TL_DIFF:,.0f}'.replace(',', '.')} TL/gün, EPDK 4 Nisan 2026, "
                    "vergiler hariç; örnek hesap).")
         if res["timer"]["mean_group_peak_kw"] < co["mean_group_peak_kw"]:
@@ -763,11 +763,13 @@ with tab_own:
     st.download_button("Biçim örneğini indir (SENTETİK, gerçek hane değil)", own_data.sample_text().encode("utf-8"),
                        file_name="ornek_sayac_verisi_SENTETIK.csv", mime="text/csv", key="own_sample_download")
     use_sample = st.checkbox("Sentetik biçim örneğiyle dene", value=False, key="own_sample")
+    st.warning("Çevrim içi demoda örnek veriyi kullanın. Gerçek sayaç CSV’lerini yalnızca bilgisayarınızda "
+               "çalıştırdığınız GridPredict’e yükleyin. Çevrim içi yüklemelerde dosya Streamlit sunucusuna iletilir.")
     st.markdown(UPLOADER_TR_CSS, unsafe_allow_html=True)
     upload = st.file_uploader("Saatlik sayaç CSV'si", type=["csv"], key="own_file",
-                              help="Dosya yalnızca bu oturumun belleğinde işlenir; diske ya da raporlara yazılmaz.")
-    st.caption("Gizlilik: yüklenen dosya bu tarayıcı oturumunun belleğinde kalır; diske, `outputs/` klasörüne, "
-               "raporlara ya da teslim paketine yazılmaz.")
+                              help="Dosya, uygulamanın çalıştığı bilgisayarın Python belleğinde işlenir.")
+    st.caption("GridPredict yüklenen dosyayı Python oturumunun belleğinde işler. Uygulama dosyayı diske kaydetmez "
+               "ve raporlara veya teslim paketine eklemez.")
     raw = upload.getvalue() if upload is not None else (own_data.sample_text() if use_sample else None)
     if raw is None:
         st.info("Bir dosya yükleyin ya da sentetik örneği seçin.")
