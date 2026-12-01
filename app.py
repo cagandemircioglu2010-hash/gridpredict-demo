@@ -45,8 +45,19 @@ PUBLISHED_LABEL = ("Yayımlanan deney · varsayılan senaryo (1 kW, 2 saat, 10.0
                    "eşitlikte en erken saat)")
 
 
+def _data_version(*names: str) -> str:
+    """Content hash of result files: cached loaders take it as an argument, so a redeploy with new outputs never
+    serves results cached from an older deployment (st.cache_data keys on the function's code, not on the files)."""
+    import hashlib
+    h = hashlib.sha256()
+    for name in names:
+        path = config.OUTPUT_DIR / name
+        h.update(path.read_bytes() if path.exists() else b"<missing>")
+    return h.hexdigest()
+
+
 @st.cache_data(show_spinner=False)
-def _load():
+def _load(version: str):
     res = app_logic.load_results()
     context = pd.read_csv(config.OUTPUT_DIR / "hourly_context.csv", parse_dates=["timestamp"], index_col="timestamp")
     checks = json.loads((config.OUTPUT_DIR / "verification.json").read_text(encoding="utf-8"))
@@ -56,7 +67,8 @@ def _load():
 
 
 try:
-    pred, daily, M, DAYS, STATUS, CONTEXT, CHECKS, QUALITY = _load()
+    pred, daily, M, DAYS, STATUS, CONTEXT, CHECKS, QUALITY = _load(_data_version(
+        "metrics.json", "verification.json", "data_quality.json", "predictions_test.csv", "daily_test.csv"))
 except FileNotFoundError:
     st.error("Sonuç dosyaları bulunamadı. Önce terminalde `.venv/bin/python -m gridpredict run` komutunu çalıştırın.")
     st.stop()
@@ -182,7 +194,7 @@ GRID_VARIANTS = {(False, 100): "base", (False, 50): "accept_50", (False, 30): "a
 
 
 @st.cache_data(show_spinner=False)
-def _load_grid():
+def _load_grid(version: str):
     path = config.OUTPUT_DIR / "feeder_sensitivity.json"
     if not path.exists():
         return None, None
@@ -193,7 +205,7 @@ def _load_grid():
 
 with tab_grid:
     st.subheader("Dağıtım şirketi ekranı: 100 evlik bir grubun akşamı")
-    SV, TL_DIFF = _load_grid()
+    SV, TL_DIFF = _load_grid(_data_version("feeder_sensitivity.json", "tariff_illustration.json"))
     if SV is None:
         st.info("Londra sonuçları bu kurulumda yok (outputs/feeder_sensitivity.json).")
     else:
@@ -234,7 +246,7 @@ with tab_grid:
         st.altair_chart((band + lines).properties(height=330), width="stretch")
         st.caption("Sarı bant: puant (17.00–22.00). Eğri, grubun bütün günlerinin ortalamasıdır; üstteki tepe değerleri "
                    "ise her günün kendi tepesinin ortalaması.")
-        table_plans = {**GRID_PLANS, "even_stagger": "Eşit dağıtım (tahminsiz)"}
+        table_plans = {k: v for k, v in {**GRID_PLANS, "even_stagger": "Eşit dağıtım (tahminsiz)"}.items() if k in res}
         rows = [{"Seçenek": label, "Grubun günlük tepesi (kW)": res[k]["mean_group_peak_kw"],
                  "Bugüne göre (kW)": res[k]["mean_group_peak_kw"] - today,
                  "Puanttan kayan (kWh/gün)": res[k]["mean_shifted_kwh_per_group_day"],
