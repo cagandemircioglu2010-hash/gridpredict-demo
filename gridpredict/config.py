@@ -87,8 +87,8 @@ METHOD_KIND_TR = {
     "previous_day": "önceden ilan edilen taban",
     "previous_week": "önceden ilan edilen taban",
     "random_forest": "önceden ilan edilen ana model",
-    "same_hour_mean_7d": "geriye dönük kıyas (v1.2)",
-    "same_hour_median_7d": "geriye dönük kıyas (v1.2)",
+    "same_hour_mean_7d": "sonradan eklenen kıyas",
+    "same_hour_median_7d": "sonradan eklenen kıyas",
     "random_forest_plus": "keşif",
 }
 

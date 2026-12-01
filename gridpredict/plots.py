@@ -609,7 +609,7 @@ def aggregate_profile(name="aggregate_profile.png", figsize=(10, 4.4), title=Tru
         ax.set_title(f"Almanya, 2017 · her gün ölçümü olan evlerin toplamı (ortalama {tr_num(agg['mean_homes'], 1)} ev, "
                      f"{agg['days']} gün)", fontsize=11.5)
     fig.text(0.01, -0.03, "Her evde aynı 1 kW × 2 saat cihaz; yükler toplandı. Gerçek bir dağıtım hattı değil, küçük bir ev "
-             "grubu. Bu ölçüt v1.5'te, ev başına sonuçlar görüldükten sonra eklendi; kural değiştirilmedi.",
+             "grubu. Bu ölçüt, ev başına sonuçlar görüldükten sonra eklendi; kural değiştirilmedi.",
              fontsize=8, color=MUTED)
     _save(fig, name)
 
@@ -650,12 +650,58 @@ def feeder_lcl(name="feeder_lcl.png", figsize=(11, 4.2), title=True):
         ax.grid(axis="x", visible=False)
         ax.set_title(lab, fontsize=11.5)
     if title:
-        fd = f"{lc['feeder_days']:,}".replace(",", ".")
-        fig.suptitle(f"Londra, 2013 · {lc['feeders']} grup × {lc['homes_per_feeder']} gerçek ev · {fd} grup-günü · "
+        fd = round(lc['feeder_days'] / lc['feeders'])
+        fig.suptitle(f"Londra, 2013 · {lc['feeders']} grup × {lc['homes_per_feeder']} gerçek ev · her grup ~{fd} gün · "
                      "her evde 1 kW × 2 saat cihaz, haftada ~4 gün", x=0.01, ha="left", fontsize=10.5, color=INK_2)
     fig.text(0.01, -0.04, "Veri: Low Carbon London akıllı sayaçları (UK Power Networks; Tindemans 2023, 4TU, CC BY 4.0). "
              "Protokol çalıştırılmadan önce yazıldı (gridpredict/feeder_lcl.py). Grup = 100 ev, haritalanmış bir hat değil.",
              fontsize=8, color=MUTED)
+    fig.tight_layout()
+    _save(fig, name)
+
+
+def feeder_coord(name="feeder_coord.png", figsize=(11, 4.2), title=True):
+    """Holdout: 1,000 new London homes; the coordinated rule against every other plan."""
+    path = config.OUTPUT_DIR / "feeder_coord.json"
+    if not path.exists():
+        return
+    co = json.loads(path.read_text(encoding="utf-8"))
+    pl = co["plans"]
+    plans = [("usual", "Her zamanki 18.00", "#c4cbd4", "--"), ("timer", "Sabit 22.00", "#7d8b9c", "-"),
+             ("random_all", "Rastgele saat", COLORS["same_hour_mean_7d"], ":"),
+             ("coordinated", "GridPredict (koordineli)", COLORS["random_forest"], "-")]
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=figsize, gridspec_kw={"width_ratios": [1.6, 1, 1]})
+    ax1.axvspan(16.5, 21.5, color=COLORS["previous_day"], alpha=0.08, lw=0)
+    ax1.text(19, 0.03, "puant 17–22", transform=ax1.get_xaxis_transform(), ha="center", va="bottom", fontsize=9,
+             color=COLORS["previous_day"])
+    for key, label, color, ls in plans:
+        ax1.plot(range(24), pl[key]["mean_group_profile_kw"], color=color, lw=2.3, ls=ls, label=label)
+    _hour_axis(ax1)
+    ax1.set_xlim(12, 23.5)
+    ax1.set_ylabel("100 evin toplam yükü (kW, ortalama gün)")
+    ax1.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}"))
+    ax1.legend(loc="upper left", fontsize=8.5)
+    ax1.set_title("Ortalama akşam", fontsize=11.5)
+    for ax, key, lab in ((ax2, "mean_group_peak_kw", "Günlük tepe, ortalama (kW)"),
+                         (ax3, "mean_shifted_kwh_per_group_day", "Puanttan kayan enerji\n(kWh/gün)")):
+        vals = [pl[k][key] for k, _, _, _ in plans]
+        bars = ax.bar(range(4), vals, color=[c for _, _, c, _ in plans], width=0.66)
+        for b, v in zip(bars, vals, strict=True):
+            ax.text(b.get_x() + b.get_width() / 2, v * 1.02, tr_num(v, 0), ha="center", va="bottom", fontsize=10,
+                    fontweight="bold", color=INK)
+        ax.set_xticks(range(4), ["Her\nzamanki", "Sabit\n22.00", "Rastgele", "Grid-\nPredict"], fontsize=9)
+        ax.set_ylim(0, max(vals) * 1.22)
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}"))
+        ax.grid(axis="x", visible=False)
+        ax.set_title(lab, fontsize=11.5)
+    if title:
+        gd = round(co['group_days'] / 10)
+        fig.suptitle(f"Londra, 2013 · yeni 1.000 ev (önceki testte kullanılmadı) · 10 grup × 100 ev · her grup ~{gd} gün · "
+                     "protokol önceden yazıldı", x=0.01, ha="left", fontsize=10.5, color=INK_2)
+    fig.text(0.01, -0.04, "Koordineli öneri: her ev yalnızca kendi tahmini en yüksek saatlik tüketimini artırmayan saatler "
+             "arasından; evler, "
+             "grubun tahmini toplam tepesini en düşük tutacak şekilde dağıtılır. Veri: Low Carbon London (UKPN; Tindemans 2023, "
+             "CC BY 4.0).", fontsize=8, color=MUTED)
     fig.tight_layout()
     _save(fig, name)
 
@@ -724,7 +770,7 @@ def demo_evening(name="demo_evening.png", figsize=(12, 4.2)):
     _save(fig, name)
 
 
-def turkey_monthly(name="turkey_monthly.png", figsize=(11, 4.8), title=True):
+def turkey_monthly(name="turkey_monthly.png", figsize=(11, 4.8), title=True, note=True, fs=1.0):
     """12 months of EPİAŞ hourly consumption: the shape of each day, its peak hour, and puant vs 22-24."""
     path = config.OUTPUT_DIR / "turkey_demand_monthly.json"
     if not path.exists():
@@ -735,39 +781,44 @@ def turkey_monthly(name="turkey_monthly.png", figsize=(11, 4.8), title=True):
     labels = [f"{months[int(d['date'][5:7]) - 1]} {d['date'][2:4]}" for d in days]
     rel = np.array([np.array(d["hours_gw"]) / max(d["hours_gw"]) for d in days])
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=figsize, gridspec_kw={"width_ratios": [3.2, 1]}, sharey=True)
+    for ax in (ax1, ax2):
+        ax.tick_params(labelsize=9 * fs)
+        ax.xaxis.label.set_size(10 * fs)
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("load", ["#eef3fa", "#9ec5f4", "#2a78d6", "#123f7a"])
     im = ax1.imshow(rel, aspect="auto", cmap=cmap, vmin=0.6, vmax=1.0, extent=(-0.5, 23.5, len(days) - 0.5, -0.5))
-    cb = fig.colorbar(im, ax=ax1, orientation="horizontal", fraction=0.045, pad=0.16, aspect=40)
+    cb = fig.colorbar(im, ax=ax1, orientation="horizontal", fraction=0.045, pad=0.16 if fs <= 1 else 0.25, aspect=40)
     cb.set_ticks([0.6, 0.8, 1.0], labels=["%60", "%80", "%100 (günün en yüksek saati)"])
-    cb.ax.tick_params(labelsize=8, length=0)
+    cb.ax.tick_params(labelsize=8 * fs, length=0)
     cb.outline.set_visible(False)
     a, b = tm["puant_window"]
     ax1.add_patch(plt.Rectangle((a - 0.5, -0.5), b - a, len(days), fill=False, edgecolor=COLORS["previous_day"], lw=2.2))
-    ax1.text((a + b - 1) / 2, -0.75, "puant 17.00–22.00", ha="center", va="bottom", fontsize=9.5,
+    ax1.text((a + b - 1) / 2, -0.75, "puant 17.00–22.00", ha="center", va="bottom", fontsize=9.5 * fs,
              color=COLORS["previous_day"], fontweight="bold")
     for i, d in enumerate(days):
-        ax1.scatter([d["peak_hour"]], [i], s=46, color="white", edgecolor=INK, linewidth=1.2, zorder=3)
+        ax1.scatter([d["peak_hour"]], [i], s=46 * fs, color="white", edgecolor=INK, linewidth=1.2, zorder=3)
     ax1.set_yticks(range(len(days)), labels)
-    ax1.set_xticks(range(0, 24, 3), [hhmm(h) for h in range(0, 24, 3)])
-    ax1.set_xlabel("Saat (beyaz nokta: günün en yüksek saati)")
+    step = 3 if fs <= 1 else 6
+    ax1.set_xticks(range(0, 24, step), [hhmm(h) for h in range(0, 24, step)])
+    ax1.set_xlabel("Saat (beyaz nokta: günün en yüksek saati)", fontsize=10 * fs)
     ax1.grid(False)
     gap = [d["puant_mean_gw"] - d["late_mean_gw"] for d in days]
     ax2.barh(range(len(days)), gap, color=COLORS["previous_day"], height=0.62)
     for i, g in enumerate(gap):
-        ax2.text(g + 0.1, i, tr_num(g, 1), va="center", fontsize=8.5, color=INK)
+        ax2.text(g + 0.1, i, tr_num(g, 1), va="center", fontsize=8.5 * fs, color=INK)
     ax2.set_xlim(0, max(gap) * 1.3)
-    ax2.set_xlabel("Puant − 22.00–24.00 (GW)")
+    ax2.set_xlabel("Puant − 22.00–24.00 (GW)", fontsize=10 * fs)
     ax2.grid(axis="y", visible=False)
-    ax2.set_title("Puant daha yüklü:\n12 ayın 12'sinde", fontsize=10.5)
+    ax2.set_title("Puant daha yüklü:\n12 ayın 12'sinde", fontsize=10.5 * fs)
     if title:
         fig.suptitle(f"Türkiye, {tm['n_days']} ay: günün zirvesi {tm['days_peak_in_puant']} ayda puantta, "
                      f"{tm['days_peak_daytime']} ayda gündüz", x=0.01, ha="left", fontsize=12, fontweight="bold", color=INK)
     dmy = lambda x: pd.Timestamp(x).strftime("%d.%m.%Y")  # noqa: E731
-    fig.text(0.01, -0.03, "Kaynak: EPİAŞ Türkiye Elektrik Piyasası Günlük Raporları, her ay ortadaki bir hafta içi gün "
-             "(tatil ve Ramazan hariç) "
-             f"({dmy(tm['first_date'])} – {dmy(tm['last_date'])}), saatlik tüketim. Renk: o günün en yüksek saatine oranla talep.",
-             fontsize=8, color=MUTED)
+    if note:
+        fig.text(0.01, -0.03, "Kaynak: EPİAŞ Türkiye Elektrik Piyasası Günlük Raporları, her ay ortadaki bir hafta içi gün "
+                 "(tatil ve Ramazan hariç) "
+                 f"({dmy(tm['first_date'])} – {dmy(tm['last_date'])}), saatlik tüketim. Renk: o günün en yüksek saatine oranla "
+                 "talep.", fontsize=8, color=MUTED)
     fig.tight_layout()
     _save(fig, name)
 
@@ -856,8 +907,10 @@ def make_all_figures() -> None:
     turkey_monthly()
     aggregate_profile()
     feeder_lcl()
+    feeder_coord()
+    feeder_coord(name="slide_feeder_coord.png", figsize=(12.4, 4.3), title=False)
     demo_evening()
     feeder_lcl(name="slide_feeder_lcl.png", figsize=(12.4, 4.3), title=False)
     aggregate_profile(name="slide_aggregate_profile.png", figsize=(8.6, 4.2), title=False)
-    turkey_monthly(name="slide_turkey_monthly.png", figsize=(7.2, 4.4), title=False)
+    turkey_monthly(name="slide_turkey_monthly.png", figsize=(6.7, 4.25), title=False, note=False, fs=1.3)
     print(f"[gridpredict] figures written to {config.FIGURE_DIR}")

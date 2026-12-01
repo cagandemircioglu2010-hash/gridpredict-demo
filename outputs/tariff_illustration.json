@@ -42,28 +42,5 @@
       "flexibility": 4.044215986290938
     }
   },
-  "scenario_1000_homes": [
-    {
-      "homes": 1000,
-      "acceptance": 0.1,
-      "shifted_kwh_per_day": 125.05712109672507,
-      "mean_puant_reduction_kw": 25.011424219345013,
-      "tl_per_day": 404.4215986290938
-    },
-    {
-      "homes": 1000,
-      "acceptance": 0.3,
-      "shifted_kwh_per_day": 375.1713632901752,
-      "mean_puant_reduction_kw": 75.03427265803504,
-      "tl_per_day": 1213.2647958872815
-    },
-    {
-      "homes": 1000,
-      "acceptance": 0.5,
-      "shifted_kwh_per_day": 625.2856054836253,
-      "mean_puant_reduction_kw": 125.05712109672507,
-      "tl_per_day": 2022.107993145469
-    }
-  ],
-  "scenario_assumptions": "Almanya'daki esneklik kuralının hane-günü başına ortalama kaydırması (1.251 kWh); öneri kabul edilen her hanede günde bir çevrim; puant 5 saat. Kabul oranı bilinmiyor."
+  "scale_note": "1.000 evlik ölçek ve katılım oranları Londra testlerinden gelir (feeder_coord.json, feeder_sensitivity.json); TL karşılığı report.py'de bu tablodaki puant - gece farkıyla hesaplanır."
 }

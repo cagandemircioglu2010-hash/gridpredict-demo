@@ -352,6 +352,69 @@ def numbers() -> Numbers:
         N.add("lcl_per1000_kw", tr_int(round(10 * cmp_["timer"]["mean_kw"])), src, "10 x feeder gap vs timer (1,000 homes)")
         N.add("lcl_per1000_kwh", tr_int(round(10 * pl["flexibility"]["mean_shifted_kwh_per_feeder_day"])), src,
               "10 x flexibility shifted kWh per feeder-day (1,000 homes)")
+    coord_path = config.OUTPUT_DIR / "feeder_coord.json"
+    if coord_path.exists():
+        co = json.loads(coord_path.read_text(encoding="utf-8"))
+        src, pl, cmp_ = "feeder_coord.json", co["plans"], co["others_minus_coordinated"]
+        N.add("co_group_days", tr_int(co["group_days"]), src, "group_days")
+        N.add("co_days_per_group", tr_int(round(co["group_days"] / 10)), src, "group_days / 10 groups")
+        for p in ("usual", "timer", "random_all", "flexibility", "coordinated"):
+            N.add(f"co_peak_{p}", tr_num(pl[p]["mean_group_peak_kw"], 1), src, f"plans.{p}.mean_group_peak_kw")
+            N.add(f"co_shift_{p}", tr_int(round(pl[p]["mean_shifted_kwh_per_group_day"])), src,
+                  f"plans.{p}.mean_shifted_kwh_per_group_day")
+            N.add(f"co_loss_{p}", tr_num(-100 * pl[p]["loss_proxy_vs_usual"], 1), src, f"plans.{p}.loss_proxy_vs_usual (-%)")
+        for o in ("usual", "timer", "random_all", "flexibility"):
+            c = cmp_[o]
+            N.add(f"co_gap_{o}", tr_num(c["mean_kw"], 1), src, f"others_minus_coordinated.{o}.mean_kw")
+            N.add(f"co_gap_{o}_lo", tr_num(c["ci95_low_kw"], 1), src, f"others_minus_coordinated.{o}.ci95_low_kw")
+            N.add(f"co_gap_{o}_hi", tr_num(c["ci95_high_kw"], 1), src, f"others_minus_coordinated.{o}.ci95_high_kw")
+            N.add(f"co_lower_{o}", tr_int(c["group_days_coordinated_lower"]), src,
+                  f"others_minus_coordinated.{o}.group_days_coordinated_lower")
+        N.add("co_pct_timer", tr_num(100 * cmp_["timer"]["mean_kw"] / pl["timer"]["mean_group_peak_kw"], 0), src,
+              "timer gap / timer peak")
+        N.add("co_shift_vs_random_pct", tr_num(100 * (pl["coordinated"]["mean_shifted_kwh_per_group_day"]
+                                                      / pl["random_all"]["mean_shifted_kwh_per_group_day"] - 1), 0), src,
+              "coordinated / random_all shifted kWh - 1")
+        N.add("co_per1000_kw", tr_int(round(10 * cmp_["timer"]["mean_kw"])), src, "10 x group gap vs timer")
+        N.add("co_per1000_kwh", tr_int(round(10 * pl["coordinated"]["mean_shifted_kwh_per_group_day"])), src,
+              "10 x coordinated shifted kWh per group-day")
+        tariff_file = config.OUTPUT_DIR / "tariff_illustration.json"
+        if tariff_file.exists():
+            diff = json.loads(tariff_file.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]
+            N.add("co_per1000_tl", tr_int(round(10 * pl["coordinated"]["mean_shifted_kwh_per_group_day"] * diff)),
+                  "feeder_coord.json + tariff_illustration.json", "10 x shifted kWh x (puant - gece)")
+    sens_path = config.OUTPUT_DIR / "feeder_sensitivity.json"
+    if sens_path.exists():
+        sv = json.loads(sens_path.read_text(encoding="utf-8"))["variants"]
+        src = "feeder_sensitivity.json"
+        diff_tl = None
+        tariff_file = config.OUTPUT_DIR / "tariff_illustration.json"
+        if tariff_file.exists():
+            diff_tl = json.loads(tariff_file.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]
+        for v, res in sv.items():
+            pl = res["plans"]
+            usual = pl["usual"]["mean_group_peak_kw"]
+            for p in ("usual", "timer", "random_all", "flexibility", "coordinated"):
+                peak = pl[p]["mean_group_peak_kw"]
+                N.add(f"sv_{v}_peak_{p}", tr_num(peak, 1), src, f"variants.{v}.plans.{p}.mean_group_peak_kw")
+                N.add(f"sv_{v}_shift_{p}", tr_int(round(pl[p]["mean_shifted_kwh_per_group_day"])), src,
+                      f"variants.{v}.plans.{p}.mean_shifted_kwh_per_group_day")
+                N.add(f"sv_{v}_drop1000_{p}", tr_int(round(10 * (usual - peak))), src,
+                      f"10 x (variants.{v}.plans.usual - {p}) mean_group_peak_kw (positive = lower than today)")
+                N.add(f"sv_{v}_pct_{p}", tr_num(100 * abs(peak / usual - 1), 0), src,
+                      f"|variants.{v}.plans.{p} / usual - 1| x 100")
+            co = pl["coordinated"]["mean_shifted_kwh_per_group_day"]
+            N.add(f"sv_{v}_kwh1000_coordinated", tr_int(round(10 * co)), src,
+                  f"10 x variants.{v}.plans.coordinated.mean_shifted_kwh_per_group_day")
+            if diff_tl is not None:
+                N.add(f"sv_{v}_tl1000_coordinated", tr_int(round(10 * co * diff_tl)),
+                      "feeder_sensitivity.json + tariff_illustration.json", "10 x shifted kWh x (puant - gece)")
+            r = res["others_minus_coordinated"]["random_all"]
+            N.add(f"sv_{v}_gap_random", tr_num(r["mean_kw"], 1, signed=True), src,
+                  f"variants.{v}.others_minus_coordinated.random_all.mean_kw")
+        N.add("sv_rise1000_timer", tr_int(round(10 * (sv["varied_usual"]["plans"]["timer"]["mean_group_peak_kw"]
+                                                      - sv["varied_usual"]["plans"]["usual"]["mean_group_peak_kw"]))),
+              src, "10 x (varied_usual timer - usual) mean_group_peak_kw")
     tariff_path = config.OUTPUT_DIR / "tariff_illustration.json"
     if tariff_path.exists() and lcl_path.exists():
         diff = json.loads(tariff_path.read_text(encoding="utf-8"))["puant_minus_gece_tl_per_kwh"]
@@ -382,11 +445,6 @@ def numbers() -> Numbers:
         for plan in ("timer", "peak", "flexibility"):
             N.add(f"de_kwh_{plan}", tr_num(pooled[plan]["shifted_kwh"] / pooled["days"], 2), "external_validation.json",
                   f"pooled_household_days.{plan}.shifted_kwh / days")
-        sc = {round(s["acceptance"] * 100): s for s in tf["scenario_1000_homes"]}
-        for a in (10, 30, 50):
-            N.add(f"sc{a}_kwh", tr_int(sc[a]["shifted_kwh_per_day"]), src, f"scenario_1000_homes[{a}%].shifted_kwh_per_day")
-            N.add(f"sc{a}_kw", tr_int(sc[a]["mean_puant_reduction_kw"]), src, f"scenario_1000_homes[{a}%].mean_puant_reduction_kw")
-            N.add(f"sc{a}_tl", tr_int(sc[a]["tl_per_day"]), src, f"scenario_1000_homes[{a}%].tl_per_day")
     if ext_path.exists():
         ext_p = json.loads(ext_path.read_text(encoding="utf-8"))["pooled_household_days"]
         N.add("ext_harm_ratio", tr_num(ext_p["timer"]["days_worsened"] / ext_p["flexibility"]["days_worsened"], 1),
@@ -397,7 +455,7 @@ def numbers() -> Numbers:
 FINGERPRINT_FILES = ("metrics.json", "verification.json", "splits.json", "validation.json", "data_quality.json",
                      "daily_test.csv", "test_days.csv", "sensitivity.csv", "walk_forward.csv", "flexibility_test.csv", "external_validation.json",
                      "turkey_demand_monthly.json", "tariff_illustration.json",
-                     "feeder_lcl.json")
+                     "feeder_lcl.json", "feeder_coord.json", "feeder_sensitivity.json")
 
 
 def outputs_fingerprint() -> str:

@@ -113,8 +113,8 @@ day = st.sidebar.selectbox(
 method = st.sidebar.radio(
     "Tahmin yöntemi", DEMO_METHODS, index=0, key="method",
     format_func=lambda m: config.METHOD_LABELS_TR[m] + {"random_forest": " (ana model)",
-                                                        "same_hour_median_7d": " (geriye dönük kıyas)",
-                                                        "same_hour_mean_7d": " (geriye dönük kıyas)",
+                                                        "same_hour_median_7d": " (sonradan eklenen kıyas)",
+                                                        "same_hour_mean_7d": " (sonradan eklenen kıyas)",
                                                         "previous_day": " (taban)", "previous_week": " (taban)"}[m])
 policy = st.sidebar.radio(
     "Öneri kuralı", list(config.POLICIES), index=0, key="policy", format_func=lambda p: config.POLICY_LABELS_TR[p],
@@ -149,18 +149,20 @@ st.sidebar.caption("İpucu: Pencereyi 18–24 yapın; her zamanki saat 18.00 olu
 
 # ------------------------------------------------------------------ header
 st.title("⚡ GridPredict")
-st.markdown("**Evlerde elektrik talebi tahmini ve cihaz planlama.** Fransa'daki bir hanenin gerçek ölçümleriyle "
-            "ertesi günün 24 saatini gece yarısı tahmin ediyor, çamaşır makinesi gibi esnek bir cihazın saatini "
-            "değiştirmeye değip değmeyeceğini söylüyoruz.")
+st.markdown("**Akşam puantını evler arasında akıllıca dağıtan gece tavsiyesi.** Her gece evin yarınki 24 saatini "
+            "tahmin ediyor, dağıtım şirketinin yoğun saatlerine bakıyor ve evleri, kendi en yüksek saatlik "
+            "tüketimlerini artırmayan farklı saatlere dağıtıyoruz. İlk sekme dağıtım şirketinin gördüğü tablo (Londra'da gerçek "
+            "akıllı sayaç verisi), ikinci sekme tek bir hanenin akşamı (Fransa'da gerçek bir hane). Tüm sonuçlar "
+            "kaydedilmiş yük üzerinde simülasyondur.")
 if scenario is not None and not is_default:
     st.warning(f"Özel senaryo açık: {tr_num(scenario.power_kw, 1)} kW × {scenario.duration_h} saat, "
                f"{hhmm(scenario.window_start)}–{hhmm(scenario.window_end)}, her zamanki saat "
                f"{hhmm(scenario.fixed_start)}. Bu sayfadaki öneriler ve sonuçlar bu senaryo için yeniden hesaplandı; "
                "sunumdaki sayılar varsayılan senaryoya aittir.")
 
-tab_flex, tab_day, tab_period, tab_leak, tab_data, tab_own = st.tabs(
-    ["Akşam puantı (ana senaryo)", "Gündüz: evin kendi tepesi", "Tüm test dönemi (geriye dönük)", "Sızıntı kontrolü",
-     "Veri ve yöntem", "Kendi verinle dene"])
+tab_grid, tab_flex, tab_day, tab_period, tab_leak, tab_data, tab_own = st.tabs(
+    ["Dağıtım şirketi (100 evlik grup)", "Akşam puantı: tek ev", "Gündüz: evin kendi tepesi",
+     "Tüm test dönemi (geriye dönük)", "Sızıntı kontrolü", "Veri ve yöntem", "Kendi verinle dene"])
 
 view = app_logic.day_view(RES, day, method, scenario or config.DEFAULT_SCENARIO, policy)
 known, rev = view["known_at_midnight"], view["revealed"]
@@ -169,6 +171,95 @@ status = known["status"]
 x_hour = alt.X("hour:Q", title="Saat", scale=alt.Scale(domain=[0, 23]),
                axis=alt.Axis(values=list(range(0, 24, 2)), labelExpr=HOUR))
 y_axis = alt.Axis(labelExpr=NUM)
+
+# ================================================================== tab 0: distribution company
+GRID_PLANS = {"usual": "Bugün (her zamanki saat)", "timer": "Sabit 22.00 zamanlayıcı", "random_all": "Rastgele saat (18–22)",
+              "flexibility": "Hane kuralı (tek başına)", "coordinated": "GridPredict koordineli"}
+GRID_COLORS = {"Bugün (her zamanki saat)": MUTED, "Sabit 22.00 zamanlayıcı": ORANGE, "Rastgele saat (18–22)": AQUA,
+               "Hane kuralı (tek başına)": VIOLET, "GridPredict koordineli": BLUE}
+GRID_VARIANTS = {(False, 100): "base", (False, 50): "accept_50", (False, 30): "accept_30", (False, 10): "accept_10",
+                 (True, 100): "varied_usual", (True, 50): "varied_accept_50", (True, 30): "varied_accept_30"}
+
+
+@st.cache_data(show_spinner=False)
+def _load_grid():
+    path = config.OUTPUT_DIR / "feeder_sensitivity.json"
+    if not path.exists():
+        return None, None
+    sv = json.loads(path.read_text(encoding="utf-8"))["variants"]
+    diff = json.loads((config.OUTPUT_DIR / "tariff_illustration.json").read_text(encoding="utf-8"))
+    return sv, diff["puant_minus_gece_tl_per_kwh"]
+
+
+with tab_grid:
+    st.subheader("Dağıtım şirketi ekranı: 100 evlik bir grubun akşamı")
+    SV, TL_DIFF = _load_grid()
+    if SV is None:
+        st.info("Londra sonuçları bu kurulumda yok (outputs/feeder_sensitivity.json).")
+    else:
+        st.markdown("Londra'da gerçek akıllı sayaç verisi (Low Carbon London, 2013): önceki testte kullanılmayan "
+                    "**1.000 ev**, 100 evlik 10 grup, her grup yaklaşık bir yıl. Her evde 1 kW × 2 saatlik bir çamaşır "
+                    "makinesi haftada ~4 gün çalışıyor; puant **17.00–22.00**. Aşağıda grubun ortalama akşam yükü.")
+        g1, g2 = st.columns(2)
+        varied = g1.radio("Evlerin her zamanki saati", [False, True], key="grid_habit", horizontal=True,
+                          format_func=lambda v: "Farklı (18.00–21.00)" if v else "Hepsi 18.00 (ana test)")
+        options = [30, 50, 100] if varied else [10, 30, 50, 100]
+        accept = g2.select_slider("Katılım oranı (öneriyi kullanan evler)", options=options, value=100, key="grid_accept",
+                                  format_func=lambda a: f"%{a}")
+        name = GRID_VARIANTS[(varied, accept)]
+        res = SV[name]["plans"]
+        today = res["usual"]["mean_group_peak_kw"]
+        cols = st.columns(5)
+        for col, (key, label) in zip(cols, GRID_PLANS.items(), strict=True):
+            peak = res[key]["mean_group_peak_kw"]
+            delta = None if key == "usual" else f"{tr_num(peak - today, 1, signed=True)} kW bugüne göre"
+            col.metric(f"Grup tepesi · {label}", f"{tr_num(peak, 1)} kW", delta, delta_color="inverse")
+        prof = pd.DataFrame([{"Saat": h, "kW": v, "Seçenek": GRID_PLANS[k]}
+                             for k in GRID_PLANS for h, v in enumerate(res[k]["mean_group_profile_kw"])])
+        band = alt.Chart(pd.DataFrame({"a": [17], "b": [22]})).mark_rect(color="#fdf0cc", opacity=0.8).encode(
+            x="a:Q", x2="b:Q")
+        lines = alt.Chart(prof).mark_line(strokeWidth=2.5).encode(
+            x=alt.X("Saat:Q", title="Saat", scale=alt.Scale(domain=[0, 23]),
+                    axis=alt.Axis(values=list(range(0, 24, 2)), labelExpr=HOUR)),
+            y=alt.Y("kW:Q", title="Grubun ortalama yükü (kW)", axis=y_axis),
+            color=alt.Color("Seçenek:N", scale=alt.Scale(domain=list(GRID_COLORS), range=list(GRID_COLORS.values())),
+                            legend=alt.Legend(orient="bottom", title=None)),
+            tooltip=["Seçenek", "Saat", alt.Tooltip("kW:Q", format=".1f")])
+        st.altair_chart((band + lines).properties(height=330), width="stretch")
+        st.caption("Sarı bant: puant (17.00–22.00). Eğri, grubun bütün günlerinin ortalamasıdır; üstteki tepe değerleri "
+                   "ise her günün kendi tepesinin ortalaması.")
+        rows = [{"Seçenek": label, "Grubun günlük tepesi (kW)": res[k]["mean_group_peak_kw"],
+                 "Bugüne göre (kW)": res[k]["mean_group_peak_kw"] - today,
+                 "Puanttan kayan (kWh/gün)": res[k]["mean_shifted_kwh_per_group_day"],
+                 "Kayıp göstergesi (%)": 100 * res[k]["loss_proxy_vs_usual"]} for k, label in GRID_PLANS.items()]
+        table = pd.DataFrame(rows)
+        table["Grubun günlük tepesi (kW)"] = [tr_num(v, 1) for v in table["Grubun günlük tepesi (kW)"]]
+        table["Bugüne göre (kW)"] = [tr_num(v, 1, signed=True) for v in table["Bugüne göre (kW)"]]
+        table["Puanttan kayan (kWh/gün)"] = [tr_num(v, 0) for v in table["Puanttan kayan (kWh/gün)"]]
+        table["Kayıp göstergesi (%)"] = [tr_num(v, 1, signed=True) for v in table["Kayıp göstergesi (%)"]]
+        st.dataframe(table, hide_index=True)
+        co = res["coordinated"]
+        kwh = 10 * co["mean_shifted_kwh_per_group_day"]
+        st.info(f"**1.000 evde (10 grup):** GridPredict ile akşam tepesi bugüne göre "
+                   f"{tr_num(10 * (today - co['mean_group_peak_kw']), 0)} kW düşük; günde ~{tr_num(kwh, 0)} kWh "
+                   f"puanttan kayar (çok zamanlı tarifede ~{tr_num(kwh * TL_DIFF, 0)} TL/gün, EPDK 4 Nisan 2026, "
+                   "vergiler hariç; örnek hesap).")
+        if res["timer"]["mean_group_peak_kw"] < co["mean_group_peak_kw"]:
+            st.warning("Bu katılımda katılan evlerin hepsini 22.00'ye almak grubun tepesini "
+                       f"{tr_num(co['mean_group_peak_kw'] - res['timer']['mean_group_peak_kw'], 1)} kW daha çok düşürüyor; "
+                       "ama evin kendi en yüksek tüketimini gözetmiyor. Koordinasyonun değeri katılım arttıkça büyür.")
+        elif varied and accept == 100:
+            st.warning("Evlerin saatleri farklıyken herkesin 22.00'ye geçmesi grubun tepesini bugünkünden yükseltiyor: "
+                       "tarife tek başına yeni bir tepe yaratır.")
+        if name == "base":
+            st.caption("Önceden yazılmış test (gridpredict/feeder_coord.py; protokol ve başarı ölçütü sonuçtan önce "
+                       "kaydedildi). Hanenin yarın çalıştıracağını bilmeden de sonuç neredeyse aynı: "
+                       f"{tr_num(SV['no_intent']['plans']['coordinated']['mean_group_peak_kw'], 1)} kW.")
+        else:
+            st.caption("Duyarlılık analizi: aynı evler, sonuçlar görüldükten sonra eklendi; kurallar değişmedi "
+                       "(gridpredict/feeder_sensitivity.py). Katılmayan evler her zamanki saatinde kalır.")
+        st.caption("Kaynak: Tindemans (2023), Low Carbon London smart meter data, 4TU, CC BY 4.0 (UK Power Networks). "
+                   "Grup, haritalanmış bir dağıtım hattı değildir. Cihaz her planda aynı enerjiyi tüketir; simülasyon.")
 
 # ================================================================== tab 1: one day
 with tab_day:
@@ -334,7 +425,7 @@ with tab_day:
 
 # ================================================================== flexibility scenario
 with tab_flex:
-    st.subheader("Akşam puantında makineyi ne zaman çalıştırmalı?")
+    st.subheader("Tek ev: akşam puantında makineyi ne zaman çalıştırmalı?")
     st.markdown(
         "Dağıtım şirketi çok zamanlı tarifenin **puant** döneminde (**17.00–22.00**) tüketimi azaltmak istiyor. "
         "1 kW'lık makine 2 saat çalışacak; hane 18.00–24.00 arasında seçim yapabilir, her zamanki başlangıç 18.00. "

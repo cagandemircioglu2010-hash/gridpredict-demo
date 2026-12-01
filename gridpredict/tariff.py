@@ -57,11 +57,6 @@ def build(out_dir: Path = config.OUTPUT_DIR) -> dict:
     for name, plans, days in (("france", m["plans"], m["plans"]["flexibility"]["n_days"]),
                               ("germany", ext, ext["days"])):
         per_day[name] = {key: plans[key]["shifted_kwh"] * diff / days for key in ("timer", "peak", "flexibility")}
-    kwh_per_day = ext["flexibility"]["shifted_kwh"] / ext["days"]
-    scenario = [{"homes": 1000, "acceptance": a, "shifted_kwh_per_day": 1000 * a * kwh_per_day,
-                 "mean_puant_reduction_kw": 1000 * a * kwh_per_day / 5,
-                 "tl_per_day": 1000 * a * kwh_per_day * diff}
-                for a in (0.1, 0.3, 0.5)]
     out = {
         "note": "Örnek hesap, ölçülmüş tasarruf değil. Cihaz her planda aynı enerjiyi tüketir; fark yalnızca çok "
                 "zamanlı tarifedeki hanelerin faturasında oluşur. Karbon hesaplanmadı (saatlik üretim karışımı "
@@ -74,10 +69,8 @@ def build(out_dir: Path = config.OUTPUT_DIR) -> dict:
         "cycle_cost_tl": {"usual_18": cycle_cost_tl(18), "timer_22": cycle_cost_tl(22),
                           "day_scenario_16": cycle_cost_tl(16), "day_scenario_14": cycle_cost_tl(14)},
         "tl_per_household_day": per_day,
-        "scenario_1000_homes": scenario,
-        "scenario_assumptions": "Almanya'daki esneklik kuralının hane-günü başına ortalama kaydırması "
-                                f"({kwh_per_day:.3f} kWh); öneri kabul edilen her hanede günde bir çevrim; "
-                                "puant 5 saat. Kabul oranı bilinmiyor.",
+        "scale_note": "1.000 evlik ölçek ve katılım oranları Londra testlerinden gelir (feeder_coord.json, "
+                      "feeder_sensitivity.json); TL karşılığı report.py'de bu tablodaki puant - gece farkıyla hesaplanır.",
     }
     (out_dir / "tariff_illustration.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
                                                       encoding="utf-8")

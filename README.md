@@ -1,6 +1,7 @@
 # GridPredict · canlı demo
 
-Akşam puantını evler arasında akıllıca dağıtan gece tavsiyesi. Bu depo yalnızca çevrim içi demonun çalışması
+Akşam puantını evler arasında akıllıca dağıtan gece tavsiyesi. İlk sekme dağıtım şirketinin ekranıdır: Londra'da 100 evlik
+grupların akşam yükü, katılım oranına göre. Bu depo yalnızca çevrim içi demonun çalışması
 için gereken dosyaları içerir: Streamlit uygulaması (`app.py`), `gridpredict` paketi, hazır sonuç dosyaları
 (`outputs/`) ve sentetik biçim örneği (`samples/`). Model eğitimi ve ham veri bu depoda yoktur.
 
