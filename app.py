@@ -209,11 +209,15 @@ with tab_grid:
         name = GRID_VARIANTS[(varied, accept)]
         res = SV[name]["plans"]
         today = res["usual"]["mean_group_peak_kw"]
+        st.markdown("**Grubun günlük tepesi, ortalama**")
         cols = st.columns(5)
-        for col, (key, label) in zip(cols, GRID_PLANS.items(), strict=True):
+        short = {"usual": "Bugün", "timer": "Sabit 22.00", "random_all": "Rastgele saat", "flexibility": "Hane kuralı",
+                 "coordinated": "GridPredict koordineli"}
+        for col, key in zip(cols, GRID_PLANS, strict=True):
             peak = res[key]["mean_group_peak_kw"]
-            delta = None if key == "usual" else f"{tr_num(peak - today, 1, signed=True)} kW bugüne göre"
-            col.metric(f"Grup tepesi · {label}", f"{tr_num(peak, 1)} kW", delta, delta_color="inverse")
+            # Streamlit reads the arrow from a leading ASCII '-', so the sign is written with '-' here.
+            delta = None if key == "usual" else f"{peak - today:+.1f} kW bugüne göre".replace(".", ",")
+            col.metric(short[key], f"{tr_num(peak, 1)} kW", delta, delta_color="inverse", help=GRID_PLANS[key])
         prof = pd.DataFrame([{"Saat": h, "kW": v, "Seçenek": GRID_PLANS[k]}
                              for k in GRID_PLANS for h, v in enumerate(res[k]["mean_group_profile_kw"])])
         band = alt.Chart(pd.DataFrame({"a": [17], "b": [22]})).mark_rect(color="#fdf0cc", opacity=0.8).encode(
