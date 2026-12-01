@@ -508,7 +508,8 @@ def pitch_problem(prs, N):
     _numbered(s, xr, 2.55, "2", "Tarife tek başına yetmiyor",
               f"Puant {N['tl_puant']}, gece {N['tl_gece']} TL/kWh. Evlerin saatleri farklıyken herkes 22.00'ye kayarsa "
               f"100 evlik grubun tepesi bugünkünden %{N['sv_varied_usual_pct_timer']} yüksek "
-              f"({N['sv_varied_usual_peak_usual']} → {N['sv_varied_usual_peak_timer']} kW, Londra verisi). Risk, "
+              f"({N['sv_varied_usual_peak_usual']} → {N['sv_varied_usual_peak_timer']} kW; Londra'daki gerçek yüklerle "
+              "simülasyon). Risk, "
               "zamanlayıcılı cihazlar ve elektrikli araçlar yaygınlaştıkça büyür.", text_color=INK, w=wr - 0.6)
     _numbered(s, xr, 4.85, "3", "Yoğun saat sabit değil",
               f"Günün en yüksek saati {N['tr_n']} ayın {iyelik_de(N['tr_peak_day'])} gündüz: sinyali dağıtım şirketi "
@@ -590,7 +591,8 @@ def pitch_evidence(prs, N):
     widths = [5.2, 3.3, 3.19]
     x = 0.6
     for (fill, head, body), w in zip(cards, widths, strict=True):
-        card_text(s, x, 5.92, w, 0.98, [[(head + ": ", {"bold": True}), (body, {})]], fill=fill, size=11.5, name=head,
+        card_text(s, x, 5.92, w, 0.98, [[(head + (" " if head.endswith("?") else ": "), {"bold": True}), (body, {})]], fill=fill,
+                  size=11.5, name=head,
                   pad=0.12)
         x += w + 0.22
     footer(s, 5, note="Tindemans (2023), Low Carbon London, 4TU, CC BY 4.0 · protokol: feeder_coord.py (commit 59b89cc, "
@@ -628,7 +630,8 @@ def pitch_business(prs, N):
         f"Az katılımda herhangi bir kaydırma işe yarar; katılım arttıkça herkesin aynı saati yeni bir tepe yaratır, "
         f"koordinasyon gerekir. %100 katılımda günde ~{N['sv_varied_usual_kwh1000_coordinated']} kWh puanttan "
         f"kayar (çok zamanlı tarifede ~{N['sv_varied_usual_tl1000_coordinated']} TL/gün).",
-        f"Önceden yazılmış ana testte (herkes 18.00'de, %100 katılım) 1.000 evin tepesi koordineli öneriyle "
+        f"Önceden yazılmış testin senaryosunda (herkes 18.00'de, %100 katılım; 1.000 evin toplamı sonradan hesaplandı) "
+        "tepe koordineli öneriyle "
         f"{N['sv_base_c_peak_coordinated']} kW, herkes 22.00'de {N['sv_base_c_peak_timer']} kW. Katılım ve saat varyantları "
         "sonradan eklendi; hepsi simülasyon.",
     ], size=11.5, color=SOFT, space_after=5)
@@ -766,7 +769,7 @@ def appendix_tariff(prs, N):
                                      "1.000 ev, makine haftada ~4 gün, tepe = 1.000 evin toplam yükünün günlük tepesi · TL "
                                      "yuvarlanmamış fiyatlarla hesaplandı")
     s.notes_slide.notes_text_frame.text = (
-        f"Jüri 'Bunun parasal karşılığı ne?' diye sorarsa: çok zamanlı tarifede puant {N['tl_puant']}, gece {N['tl_gece']} "
+        f"'Bunun parasal karşılığı ne?' sorusuna: çok zamanlı tarifede puant {N['tl_puant']}, gece {N['tl_gece']} "
         f"lira. Puanttan geceye kayan her kilovatsaat {N['tl_diff']} lira daha ucuz. Almanya simülasyonunda kural hane-günü "
         f"başına ortalama {N['tl_de_flex']} lira eder; sabit zamanlayıcı {N['tl_de_timer']} lira eder ama bütün evleri aynı "
         "saate toplar. Bu bir örnek hesap; ölçülmüş tasarruf değil ve karbonu hesaplamadık.")
@@ -794,7 +797,7 @@ def appendix_sensitivity(prs, N):
         rows.append([label] + [[(x, {"bold": True, "color": BLUE})] if float(x.replace(",", ".")) == best else x
                                for x in vals])
     table(s, 0.6, 1.62, [3.43, 1.35, 1.45, 1.35, 1.75, 1.4, 1.4], rows,
-          ["Varsayım", "Bugün", "Sabit 22.00", "Rastgele", "Eşit (tahminsiz)", "Hane kuralı", "Koordineli"], size=12,
+          ["Varsayım", "Bugün", "Sabit 22.00", "Rastgele", "Eşit (tahminsiz)", "Esneklik k.", "Koordineli"], size=12,
           row_h=0.4, name="Duyarlılık")
     card_text(s, 0.6, 5.85, 12.13, 0.9, [
         [("Okuma: ", {"bold": True}),
@@ -868,7 +871,7 @@ def slide_turkey_pilot(prs, N):
     card_text(s, xr, 4.45, wr, 2.45, [
         [("Bugün hazır", {"bold": True, "size": 15, "color": AMBER})],
         "Türkçe demo + çevrimdışı HTML sürümü",
-        "2 dakika 32 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
+        "2 dakika 33 saniyelik seslendirilmiş, altyazılı tanıtım filmi",
         "“Kendi verinle dene”: saatlik sayaç CSV'si yalnızca bilgisayarda işlenir",
         [("Örnek hesap: ", {"bold": True, "color": AMBER}),
          (f"çok zamanlı tarifede puanttan geceye kayan her kWh {N['tl_diff']} TL daha ucuz (EPDK, 4 Nisan 2026, vergiler "
@@ -994,11 +997,11 @@ def appendix_forecast(prs, N):
     picture(s, FIG / "test_metrics.png", 0.6, 1.35, 6.9, 2.75, name="Beş yöntem")
     picture(s, FIG / "slide_mae_by_hour.png", 0.6, 4.2, 6.9, 2.7, name="Saate göre hata")
     rows = [
-        ["Dünün aynı saati", N["mae5_previous_day"], "taban (önceden)"],
-        ["Geçen haftanın aynı saati", N["mae5_previous_week"], "taban (önceden)"],
-        ["Son 7 gün ortalaması", N["mae5_same_hour_mean_7d"], "sonradan eklendi"],
-        ["Son 7 gün medyanı", N["mae5_same_hour_median_7d"], "sonradan eklendi"],
-        ["Random Forest", N["mae5_random_forest"], "ana model (önceden)"],
+        ["Dünün aynı saati", N["mae_previous_day"], "taban (önceden)"],
+        ["Geçen haftanın aynı saati", N["mae_previous_week"], "taban (önceden)"],
+        ["Son 7 gün ortalaması", N["mae_same_hour_mean_7d"], "sonradan eklendi"],
+        ["Son 7 gün medyanı", N["mae_same_hour_median_7d"], "sonradan eklendi"],
+        ["Random Forest", N["mae_random_forest"], "ana model (önceden)"],
     ]
     table(s, 7.85, 1.4, [2.25, 1.0, 1.63], rows, ["Yöntem", "MAE (kW)", "Tür"], size=12, row_h=0.38,
           name="MAE tablosu")
@@ -1041,7 +1044,7 @@ def appendix_robustness(prs, N):
     ], size=14, space_after=10)
     footer(s, 4, label="Ek 4/13")
     s.notes_slide.notes_text_frame.text = (
-        "Jüri 'belki test dönemi şanslıydı' diyebilir. Bunu yanıtlamak için 2008'den itibaren her çeyrekte modeli "
+        "'Belki test dönemi şanslıydı' denebilir. Bunu yanıtlamak için 2008'den itibaren her çeyrekte modeli "
         f"o ana kadarki veriyle yeniden eğittik. Random Forest {N['wf_folds']} çeyreğin {N['wf_rf_wins_pd']}'inde dünün "
         f"aynı saatinden daha iyi. Planlama ise yalnızca {N['wf_sched_pos']} çeyrekte kazanç sağlıyor. Dürüst not: ağaç "
         "derinliğini daha sonraki bir dönemde seçtik; bu yüzden bu test geriye dönük bir kontrol.")

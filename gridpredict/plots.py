@@ -687,8 +687,8 @@ def feeder_coord(name="feeder_coord.png", figsize=(11, 4.2), title=True):
         vals = [pl[k][key] for k, _, _, _ in plans]
         bars = ax.bar(range(4), vals, color=[c for _, _, c, _ in plans], width=0.66)
         for b, v in zip(bars, vals, strict=True):
-            ax.text(b.get_x() + b.get_width() / 2, v * 1.02, tr_num(v, 0), ha="center", va="bottom", fontsize=10,
-                    fontweight="bold", color=INK)
+            ax.text(b.get_x() + b.get_width() / 2, v * 1.02, tr_num(v, 1 if key == "mean_group_peak_kw" else 0), ha="center",
+                    va="bottom", fontsize=10, fontweight="bold", color=INK)
         ax.set_xticks(range(4), ["Her\nzamanki", "Sabit\n22.00", "Rastgele", "Grid-\nPredict"], fontsize=9)
         ax.set_ylim(0, max(vals) * 1.22)
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}"))

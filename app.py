@@ -124,8 +124,8 @@ day = st.sidebar.selectbox(
           "test günü."))
 method = st.sidebar.radio(
     "Tahmin yöntemi", DEMO_METHODS, index=0, key="method",
-    format_func=lambda m: config.METHOD_LABELS_TR[m] + {"random_forest": " (ana model)",
-                                                        "same_hour_median_7d": " (sonradan eklenen kıyas)",
+    format_func=lambda m: config.METHOD_LABELS_TR[m] + {"random_forest": " (araştırma modeli)",
+                                                        "same_hour_median_7d": " (üründeki yöntem; aynı isabet)",
                                                         "same_hour_mean_7d": " (sonradan eklenen kıyas)",
                                                         "previous_day": " (taban)", "previous_week": " (taban)"}[m])
 policy = st.sidebar.radio(
@@ -186,9 +186,9 @@ y_axis = alt.Axis(labelExpr=NUM)
 
 # ================================================================== tab 0: distribution company
 GRID_PLANS = {"usual": "Bugün (her zamanki saat)", "timer": "Sabit 22.00 zamanlayıcı", "random_all": "Rastgele saat (18–22)",
-              "flexibility": "Hane kuralı (tek başına)", "coordinated": "GridPredict koordineli"}
+              "flexibility": "Esneklik kuralı (tek başına)", "coordinated": "GridPredict koordineli"}
 GRID_COLORS = {"Bugün (her zamanki saat)": MUTED, "Sabit 22.00 zamanlayıcı": ORANGE, "Rastgele saat (18–22)": AQUA,
-               "Hane kuralı (tek başına)": VIOLET, "GridPredict koordineli": BLUE}
+               "Esneklik kuralı (tek başına)": VIOLET, "GridPredict koordineli": BLUE}
 GRID_VARIANTS = {(False, 100): "base", (False, 50): "accept_50", (False, 30): "accept_30", (False, 10): "accept_10",
                  (True, 100): "varied_usual", (True, 50): "varied_accept_50", (True, 30): "varied_accept_30"}
 
@@ -225,7 +225,7 @@ with tab_grid:
         today = res["usual"]["mean_group_peak_kw"]
         st.markdown("**Grubun günlük tepesi, ortalama**")
         cols = st.columns(5)
-        short = {"usual": "Bugün", "timer": "Sabit 22.00", "random_all": "Rastgele saat", "flexibility": "Hane kuralı",
+        short = {"usual": "Bugün", "timer": "Sabit 22.00", "random_all": "Rastgele saat", "flexibility": "Esneklik kuralı",
                  "coordinated": "GridPredict koordineli"}
         for col, key in zip(cols, GRID_PLANS, strict=True):
             peak = res[key]["mean_group_peak_kw"]
@@ -728,7 +728,7 @@ with tab_data:
         "ortalaması (en az 4/7 geçerli değer).\n"
         f"- Random Forest: 100 ağaç, sabit tohum; derinlik doğrulamada seçildi ({M['selected_depth']}).\n"
         "- Kıyaslar: dünün aynı saati ve geçen haftanın aynı saati (önceden ilan edildi); son 7 günün aynı saat "
-        "ortalaması ve medyanı (v1.2'de geriye dönük eklendi).\n"
+        "ortalaması ve medyanı (test sonuçları bilindikten sonra eklendi).\n"
         "- Mavi bant: doğrulama hatalarından saat saat kurulan, %80 kapsamayı hedefleyen ampirik bir hata bandı; "
         f"testte gerçekleşen kapsama %{tr_num(100 * M['interval']['empirical_test_coverage'], 1)}. Biçimsel bir garanti "
         "taşımaz.\n"
