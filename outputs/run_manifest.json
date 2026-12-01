@@ -1,6 +1,6 @@
 {
-  "gridpredict_version": "1.5.0",
-  "run_seconds": 36.1,
+  "gridpredict_version": "1.6.1",
+  "run_seconds": 39.0,
   "python": "3.11.6",
   "platform": "macOS-26.7.1-arm64-arm-64bit",
   "numpy": "2.4.6",

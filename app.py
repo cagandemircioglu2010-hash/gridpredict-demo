@@ -264,7 +264,7 @@ with tab_grid:
                    f"{tr_num(cb['coordinated']['mean_drop_vs_usual_kw'], 0)} kW düşük "
                    f"({tr_num(cb['usual']['mean_peak_kw'], 0)} → {tr_num(cb['coordinated']['mean_peak_kw'], 0)} kW; "
                    f"herkes 22.00'de: {tr_num(cb['timer']['mean_peak_kw'], 0)} kW); günde ~{tr_num(kwh, 0)} kWh "
-                   f"puanttan kayar (çok zamanlı tarifede ~{tr_num(kwh * TL_DIFF, 0)} TL/gün, EPDK 4 Nisan 2026, "
+                   f"puanttan kayar (çok zamanlı tarifede ~{f'{kwh * TL_DIFF:,.0f}'.replace(',', '.')} TL/gün, EPDK 4 Nisan 2026, "
                    "vergiler hariç; örnek hesap).")
         if res["timer"]["mean_group_peak_kw"] < co["mean_group_peak_kw"]:
             st.warning("Bu katılımda katılan evlerin hepsini 22.00'ye almak grubun tepesini "

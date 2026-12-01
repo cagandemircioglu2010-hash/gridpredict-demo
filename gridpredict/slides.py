@@ -607,7 +607,7 @@ def pitch_business(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     background(s, NAVY)
     title(s, "Enerjisa için: değer, katılım arttıkça büyür", dark=True, size=30)
-    text(s, 0.6, 1.25, 6.0, 0.62, "1.000 evin toplam akşam tepesi, bugüne göre (Londra'daki gerçek yükler; evlerin "
+    text(s, 0.6, 1.25, 6.0, 0.62, "1.000 evin toplam yükünün günlük tepesi, bugüne göre (Londra'daki gerçek yükler; evlerin "
          "her zamanki saati 18.00–21.00 arası)", size=13.5, color=SOFT)
     rows = [("%30", N["sv_varied_accept_30_drop1000_coordinated"], N["sv_varied_accept_30_drop1000_timer"]),
             ("%50", N["sv_varied_accept_50_drop1000_coordinated"], N["sv_varied_accept_50_drop1000_timer"]),
@@ -676,6 +676,11 @@ def appendix_flexibility(prs, N):
           {})],
     ], size=13, name="Esneklik okuma notu", space_after=4)
     footer(s, 7, label="Ek 7/13")
+    s.notes_slide.notes_text_frame.text = (
+        "Fransa'daki hanede aynı akşam senaryosu: makine 18.00 ile 24.00 arasında çalışabilir, her zamanki saat 18.00. "
+        "Sabit 22.00 zamanlayıcısı en çok enerjiyi puanttan çıkarır ama evin tepesini en sık yükseltir. Esneklik kuralı, "
+        "tahmine göre evin tepesini yükseltmeyen saatler arasından seçer; daha az kaydırır, evi daha az zorlar. Tek bir "
+        "evde bu fark istatistiksel olarak net değil; asıl sonuç Londra'daki ev gruplarında.")
 
 def appendix_grid(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
@@ -770,9 +775,8 @@ def appendix_tariff(prs, N):
 def appendix_sensitivity(prs, N):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     title(s, "Ek 10 · Duyarlılık: koordineli öneri hangi varsayımlara dayanıyor?", size=28)
-    text(s, 0.6, 1.15, 12.13, 0.4, "Aynı yeni 1.000 Londra evi · 100 evlik grubun günlük tepesi, ortalama (kW) · sonradan "
-         "eklendi, kurallar değişmedi · katılmayan evler her zamanki saatinde kalır · en düşük değer mavi", size=12.5,
-         color=INK_2)
+    text(s, 0.6, 1.15, 12.13, 0.4, "Aynı yeni 1.000 Londra evi · grubun günlük tepesi (kW) · sonradan eklendi, kurallar aynı · "
+         "katılım yaklaşık: %10/30/50 → 113/300/503 ev · en düşük mavi", size=12, color=INK_2)
     plans = ("usual", "timer", "random_all", "even_stagger", "flexibility", "coordinated")
     variants = [("Ana test: herkes 18.00, %100 katılım", "base"),
                 ("Kimin çalıştıracağı bilinmeden", "no_intent"),
